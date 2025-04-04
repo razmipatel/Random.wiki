@@ -1,52 +1,25 @@
+Testing Steps for New Azure Connector in SailPoint Dev
+Confirm new App Registration is in place in AIB Test Entra ID tenant.
 
+Ensure required API permissions are granted and admin consent is complete.
 
-Connector Details
-Versions in Use:
+Configure the Azure connector in SailPoint Dev with valid credentials.
 
-Two connector versions currently active.
+Validate connectivity between the connector and Entra ID.
 
-C-IEM version manages platform-level operations.
+Run schema discovery to verify attribute availability.
 
-SailPoint connector version: 8.4 (no patches applied).
+Aggregate users from Entra ID and validate attribute mappings.
 
-Dependency:
+Test B2B Guest user creation from SailPoint and confirm successful provisioning.
 
-The connector version is tightly coupled with the SailPoint platform version.
+Test user updates from SailPoint and verify changes in Entra ID.
 
-Key Discussion Points & Observations
-PowerShell Script Dependency:
+Test de-provisioning of a user and validate expected behavior in Entra ID.
 
-Action Required: Evaluate current PowerShell script functionality.
+Review provisioning logs and error messages for issues or anomalies.
 
-Goal: Decommission and remove scripting if feasible to reduce operational complexity and improve maintainability.
+Simulate common error scenarios and verify SailPoint handles them correctly.
 
-iRequest as Workflow Engine:
-
-Decision made to retain iRequest for specific request workflows.
-
-Rationale: Replacing it entirely may not offer significant value in some scenarios.
-
-Cost and Strategy Alignment:
-
-Transitioning to SailPoint (where possible) is expected to be more cost-effective and aligns with AIB strategies and values.
-
-API Concerns:
-
-Current State:
-
-Existing API implementation includes out-of-the-box features and custom workflows.
-
-Custom workflows pose security concerns due to their ability to execute arbitrary actions.
-
-Next Steps:
-
-Develop a new, secure API tailored to this use case.
-
-Plugin Development:
-
-A new plugin will be required to support the API-based model.
-
-Form Design Considerations:
-
-Future forms should be API-independent to the extent possible and aim to minimise customisations.
+Document and share test outcomes with the team.
 
