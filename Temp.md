@@ -1,3 +1,23 @@
+Subject: Quick Input on Federated Credentials for Meniga Integration
+
+Hi Team,
+
+Federated credentials were discussed during previous calls with Meniga, and we’re now looking at enabling this approach—allowing them to use an IdP of their choice for their SPN/Managed Identity.
+
+We’re considering moving ahead with the implementation during the Meniga workshop on Thursday/Friday, so would appreciate your input on any security risks, monitoring strategies, or policy controls we should be aware of.
+
+For context, we’ve reviewed:
+
+[Identify and Prevent Abuse of UAMI Federated Credentials](https://www.cloud-architekt.net/identify-prevent-abuse-uami-fedcreds/)
+
+[Microsoft Guidance on Blocking Workload Federation via Policy](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-block-using-azure-policy)
+
+Let us know if anything stands out or if you'd recommend a specific approach.
+
+Thanks,
+[Your Name]
+
+==============================
 Dear Security Team,
 
 I hope this message finds you well.
