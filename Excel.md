@@ -3,3 +3,5 @@
 
 =VLOOKUP(B2, 'sub-mga-tst-neu-001'!B:C, 2, FALSE)
 
+=XLOOKUP(TRIM(B2), 'sub-mga-tst-neu-001'!B:B, 'sub-mga-tst-neu-001'!C:C, "Not Found")
+
