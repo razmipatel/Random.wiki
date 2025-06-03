@@ -14,3 +14,22 @@ ContainerRegistryRepositoryEvents
     SourceSystem,
     _ResourceId
 | order by TimeGenerated desc
+
+
+
+let targetSPObjectId = "b8d58fe9-d1c7-479b-aac5-581b3689bb02";
+ContainerRegistryRepositoryEvents
+| where TimeGenerated >= ago(30d)
+| where AuthenticationType == "aad"
+| where ClientPrincipalId == targetSPObjectId
+| project 
+    TimeGenerated,
+    RegistryName,
+    RepositoryName,
+    OperationName,
+    ResourceId,
+    ClientPrincipalId,
+    ClientPrincipalName,
+    SourceSystem,
+    _ResourceId
+| order by TimeGenerated desc
