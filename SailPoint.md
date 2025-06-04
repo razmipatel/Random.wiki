@@ -1,4 +1,16 @@
-SailPoint SME – Custom API Connector Development
+I. Support design and development of a custom SailPoint API connector for B2B users and Azure RBAC cloud groups, ensuring fit within AIB’s existing SailPoint deployment.
+
+II. Provide high-level and low-level design documentation aligned with AIB’s project framework.
+
+III. Support integration of the connector with iRequest, working with KTSL/BMC teams.
+
+IV. Work with Infosys to enable automated access reviews leveraging the connector’s features.
+
+V. Identify and mitigate risks associated with the connector’s implementation.
+
+VI. Support testing, deployment, and adoption activities to ensure quality and compliance.
+
+VII. Facilitate knowledge transfer and support ongoing lifecycle management.
 
 Provide Subject Matter Expertise (SME) knowledge, direction, and leadership for designing and developing a custom SailPoint API connector to manage B2B users and Azure RBAC cloud groups in line with AIB’s Cloud Foundation delivery standards.
 
