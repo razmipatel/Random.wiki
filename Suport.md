@@ -1,27 +1,33 @@
-Subject: Support Request: ACR Pull Fails with “Access Denied” for Service Principal
+Subject: Support Request: ACR Pull Fails from On-Prem Jenkins with SP Despite Working from Other Locations
 
 Hello Support Team,
 
-We’re encountering issues with our ACR pull operations using a service principal (AIB-SP-CloudBees-PES-DEV) for the container registry acrpeslzdevneu001.azurecr.io. Despite assigning explicit AcrPull and Contributor roles, the pull operation consistently fails with:
+We are encountering an issue where our Jenkins pipelines are failing to pull Docker images from Azure Container Registry (ACR). The following error occurs during the image pull step:
 
 css
 Copy
 Edit
 error pulling image configuration: download failed after attempts=1: denied: {"errors":[{"code":"DENIED","message":"requested access to the resource is denied"}]}
-Here’s what we’ve tried so far:
+Key Details:
 
-Verified that the service principal has AcrPull and Contributor roles assigned at the registry scope.
+The Service Principal (SP) (b8d58fe9-d1c7-479b-aac5-581b3689bb02) has the AcrPush role assigned, which includes both push and pull permissions, per [Azure Docs](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-roles).
 
-Confirmed that other images from the same registry pull successfully.
+The same SP can successfully pull images from a local machine when connected via VPN.
 
-Double-checked that the target image (aib_msf/mb4-assisted-sales-support:0.11.0) exists and is accessible.
+However, the same pull operation fails when triggered through Jenkins on-prem.
 
-We would appreciate your assistance in troubleshooting this persistent “access denied” error, as it seems inconsistent with other successful pulls from the same registry.
+Other ACR operations (including push, delete, and even pulling the image when it already exists locally) work fine from the same on-prem Jenkins.
 
-Please let us know if you need logs, further context, or access to our environment.
+Environment:
 
-Thanks for your support!
+ACR name: acrpeslzdevneu001
 
-Best regards,
+SP: b8d58fe9-d1c7-479b-aac5-581b3689bb02
+
+Request:
+Could you please investigate this issue at your earliest convenience? It’s currently blocking us from deploying updates to our environment.
+
+Let us know if you need logs, additional context, or any other details to assist in troubleshooting.
+
+Thanks in advance!
 Razmi
-
