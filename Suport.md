@@ -1,33 +1,22 @@
-Subject: Support Request: ACR Pull Fails from On-Prem Jenkins with SP Despite Working from Other Locations
+Hello Marian,
 
-Hello Support Team,
+Thank you for your detailed response.
 
-We are encountering an issue where our Jenkins pipelines are failing to pull Docker images from Azure Container Registry (ACR). The following error occurs during the image pull step:
+I wanted to clarify that, as far as I understand, the App Registration and the Enterprise Application are essentially the same object—both identified by the same Application ID and Object ID in Azure AD.
 
-css
-Copy
-Edit
-error pulling image configuration: download failed after attempts=1: denied: {"errors":[{"code":"DENIED","message":"requested access to the resource is denied"}]}
-Key Details:
+When assigning roles or reviewing role assignments, I only see one object (the service principal corresponding to the application) returned in searches, which further supports that there’s no duplicate or separate entity here.
 
-The Service Principal (SP) (b8d58fe9-d1c7-479b-aac5-581b3689bb02) has the AcrPush role assigned, which includes both push and pull permissions, per [Azure Docs](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-roles).
+Here are the key points:
 
-The same SP can successfully pull images from a local machine when connected via VPN.
+App Registration ID / Object ID: a54bb309-d837-4276-b022-1871cb7284d6
 
-However, the same pull operation fails when triggered through Jenkins on-prem.
+Enterprise Application Object ID: a54bb309-d837-4276-b022-1871cb7284d6
 
-Other ACR operations (including push, delete, and even pulling the image when it already exists locally) work fine from the same on-prem Jenkins.
+When I search for this name in Azure, there is only one object visible for role assignments.
 
-Environment:
+Please let me know if you would like me to share additional screenshots or logs to help confirm this.
 
-ACR name: acrpeslzdevneu001
+Thank you for your support and collaboration on this.
 
-SP: b8d58fe9-d1c7-479b-aac5-581b3689bb02
-
-Request:
-Could you please investigate this issue at your earliest convenience? It’s currently blocking us from deploying updates to our environment.
-
-Let us know if you need logs, additional context, or any other details to assist in troubleshooting.
-
-Thanks in advance!
+Kind regards,
 Razmi
