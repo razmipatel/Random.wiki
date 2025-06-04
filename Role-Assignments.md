@@ -6,30 +6,22 @@ So, when assigning roles for resource access, you always assign them to the serv
 🛠️ Using Azure CLI to Check RBAC Assignments
 To list RBAC role assignments for a given service principal:
 
-bash
-Copy
-Edit
+
 az role assignment list --assignee <servicePrincipalObjectId> --output table
 Example:
 
-bash
-Copy
-Edit
+
 az role assignment list --assignee a54bb309-d837-4276-b022-1871cb7284d6 --output table
 This lists all the roles assigned to the SP (regardless of whether you’re viewing it from the App Registration blade or Enterprise Apps blade in the portal).
 
 🛠️ Assigning RBAC Roles via Azure CLI
 To assign a role to the service principal (not the Enterprise Application object), you can use:
 
-bash
-Copy
-Edit
+
 az role assignment create --assignee <servicePrincipalObjectId> --role "<roleName>" --scope <resourceScope>
 Example:
 
-bash
-Copy
-Edit
+
 az role assignment create \
   --assignee a54bb309-d837-4276-b022-1871cb7284d6 \
   --role "AcrPull" \
