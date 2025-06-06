@@ -1,22 +1,45 @@
-Subject: Request for Security Team Guidance: Secret Rotation and Credential Inventory
+Meeting Discussion Points
 
-Hi Security Team,
+🔹 Context & Background
 
-I’m following up on a recent discussion with the Identity team about secret rotation and credential inventory for service principals in Entra ID. The Identity team mentioned that your team has published the wiki article detailing the 30-day rotation frequency, and they suggested I reach out to you for guidance on how best to align our approach with security standards.
+Brian Farrely has raised questions regarding security and governance within the Cloud Foundation project.
 
-Currently, we’re using CyberArk as our secrets management solution for on-prem applications. However, for our cloud workloads (including Azure Key Vault), we’re trying to establish a clear path forward—especially considering the 30-day rotation standard highlighted in the Azure Key Vault wiki article.
+Entra and Azure activity logs are integrated with QRadar.
 
-Could you please share your recommendations or best practices for:
+🔹 Technical Clarifications
+1️⃣ User Activity Logging
 
-Implementing the 30-day rotation frequency for secrets and credentials in Azure Key Vault.
+Can we detail user activity in Entra and Azure for 30-60 days?
 
-Any special considerations or challenges for using CyberArk in conjunction with cloud-native solutions like Azure Key Vault.
+How granular is the logging? (e.g., sign-ins, admin actions, resource-level operations)
 
-Additional security considerations (e.g., certificate management for services like Kafka, Confluent, or app-specific connectors such as SailPoint).
+2️⃣ Monitoring & Alerts
 
-Let me know if there’s any documentation or input you’d like us to provide to support this discussion.
+Which teams are responsible for monitoring Defender for Cloud alerts?
 
-Thanks in advance for your help!
+Are there active alerting rules configured in QRadar?
 
-Best regards,
-Razmi
+Who creates, reviews, and updates these rules?
+
+Who is responsible for responding to these alerts?
+
+🔹 Governance & Documentation
+
+Is there any design documentation available for QRadar and Azure integrations?
+
+If yes, can we review it to understand the architecture and data flow?
+
+If no, should we create documentation to support governance and troubleshooting?
+
+🔹 Next Steps & Collaboration
+
+Identify key contacts for QRadar management and Defender for Cloud monitoring.
+
+Establish a process for periodic review of the alerting rules and incident response.
+
+Discuss whether improvements or additional integrations are needed for better visibility and compliance.
+
+Action Items
+✅ Gather any existing documentation or diagrams (QRadar-Azure integrations, alerting workflows).
+✅ Assign follow-ups for who manages the rules and how updates are communicated.
+✅ Agree on a process for periodic security and governance reviews.
