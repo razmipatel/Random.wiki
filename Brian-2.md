@@ -1,6 +1,10 @@
 Hi Team,
 
-Following up on our recent discussions, I wanted to share a few additional points related to PAM controls, event monitoring, and external/B2B user access within the Azure Landing Zone:
+
+Expanding on the previous thread, I’m sharing this update with a wider group, including members of the Identity and Security teams, to ensure alignment across stakeholders working on PAM controls and the Azure Landing Zone.
+
+Following our recent discussions, here are a few additional points related to Azure event monitoring, B2B/external access, and a clarification on threat actor risks:
+
 
 1. Azure Event Monitoring and Alerting
 The current logging and event collection setup for the Azure Landing Zone is documented here:
