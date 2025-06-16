@@ -1,3 +1,21 @@
+DOMAIN: IDENTITY & ACCESS MANAGEMENT (IAM)
+Check item	Description	AIB TEAM OWNER	AIB OWNER CONTACT	Documentation Link / Evidence
+Tenant Access Control	List of Entra ID roles, Global Admins, PIM activation setup, conditional access policies	XXX	XXX	Evidence link
+Subscription Ownership & Roles	Subscription owner, contributor, reader roles documented and assigned through PIM	XXX	XXX	Evidence link
+Azure RBAC Model	Defined RBAC model for resource groups and subscriptions, aligned with least privilege principles	XXX	XXX	Evidence link
+Azure RBAC Groups (AAD Groups)	RBAC assignments managed via Entra ID groups; groups mapped to roles	XXX	XXX	Evidence link
+PIM Configuration	PIM roles, approval workflows, assignment duration, notifications configured	XXX	XXX	Evidence link
+Break Glass Accounts	Documented and tested emergency accounts with conditional access exemptions	XXX	XXX	Evidence link
+Service Principals Inventory	Inventory of all SPNs with permissions, expiry, ownership and purpose documented	XXX	XXX	Evidence link
+Credential Rotation for SPNs	Credential rotation policy and schedule (client secrets and certificates)	XXX	XXX	Evidence link
+Managed Identity Usage	List of system-assigned and user-assigned managed identities used and their access permissions	XXX	XXX	Evidence link
+External Identities Management	Guest access policies, B2B collaboration settings, lifecycle and review process	XXX	XXX	Evidence link
+Identity Governance	Access reviews, access certifications, policy assignment compliance (incl. automated reviews)	XXX	XXX	Evidence link
+Logging & Monitoring	Sign-in logs, audit logs, and privileged operations reporting through Defender / Sentinel	XXX	XXX	Evidence link
+Compliance with CIS / Benchmarks	Entra ID & RBAC aligned with compliance frameworks (e.g., CIS, ISO27001)	XXX	XXX	Evidence link
+Identity Incident Procedures	Defined process for identity breach, credential compromise, or elevated access abuse	XXX	XXX	Evidence link
+
+
 <html>
 <body>
 <!--StartFragment--><h2 data-start="278" data-end="349">✅ <strong data-start="283" data-end="349">AIB – SERVICE TRANSITION TO RUN: IDENTITY MANAGEMENT CHECKLIST</strong></h2>
