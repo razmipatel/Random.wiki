@@ -1,121 +1,126 @@
-# High-Level Design (HLD): Integration of iRequest, SailPoint, and CyberArk
+# High-Level Design (HLD): SailPoint and Entra ID Integration via iRequest
 
 ---
 
 ## 1. Solution Design Summary
 
-This High-Level Design outlines the architecture and integration between **iRequest**, **SailPoint**, and **CyberArk** to automate the full lifecycle of privileged identities and ensure robust access controls for both personal and non-personal accounts.
+This High-Level Design outlines the integration of **SailPoint** and **Entra ID** using **iRequest** (built on BMC Remedy) as the interface for request initiation and approval workflow. The goal is to automate the provisioning and lifecycle of B2B identities and their access to cloud-only Azure RBAC groups using custom SailPoint API integrations.
 
-The objective is to eliminate manual provisioning and lifecycle processes by leveraging APIs and automation, while ensuring compliance, auditability, and alignment with AIB's Identity Governance and Privileged Access Management strategy.
-
-> _This design focuses on enhancing the PUR (Privileged User Request) form and related workflows._
+This project excludes CyberArk and privileged AZZ account creation. The scope is limited to Entra ID identity management and PIM-enabled group access for standard and B2B users.
 
 ---
 
-## 2. Solution Overview
+## 2. Components and Capabilities
 
-The integrated solution will deliver:
+### Entra ID Service Principal
+- A new Service Principal will be created to support delegated permissions for API-based operations in Entra ID.
 
-- Automated request-to-fulfilment capabilities across iRequest, SailPoint, and CyberArk
-- Auditable approval workflows (multi-stage capable) via iRequest
-- REST API-based integration for seamless fulfilment of provisioning
-- CyberArk integration for privileged account safekeeping and management
-- Real-time updates and state tracking across identity repositories
-- Lifecycle event visibility (Joiner/Mover/Leaver) across all privileged accounts
+### SailPoint Custom Connector
+The connector will support the following:
+1. **B2B User Management**:
+   - Guest user invitations (via Entra B2B APIs)
+   - Group membership management (add/remove)
+   - Account status checks
+   - Removal of B2B users
+2. **PIM-Enabled Cloud-Only Group Management**:
+   - Management of Azure RBAC groups used in the Enterprise Landing Zone (ELZ)
+   - Group additions/removals enforced via PIM (Privileged Identity Management)
 
-### Scope
-- Infrastructure privileged access (non-Tier 2)
-- B2B and standard user lifecycle for privileged groups (AZZ, ADM, etc.)
-- Centralised logging of all actions via iRequest and SailPoint
-- Integration domains: PRD, TST, ADC, TEST, Dealers
+Custom API integrations will be developed in collaboration with SailPoint Professional Services.
+
+### iRequest Integration
+- iRequest will serve as the UI/approval layer and integrate with SailPoint APIs.
+- Two new request forms and one updated form will support the end-to-end request and fulfilment process.
+
+---
+
+## 3. Forms in Scope
+
+### 1. **External Partner Azure Access (EPAA) Form**
+- Enables request and approval for guest user (B2B) invites from pre-approved partner domains.
+- Allows bulk addition (up to 10 users per request).
+- Supports removal of existing B2B users in Entra ID.
+- Triggered via iRequest; fulfilled via SailPoint custom APIs.
+
+### 2. **Azure Enterprise Landing Zone Request (AELZ) Form**
+- Enables request for RBAC access to Azure subscriptions and workloads.
+- Applies only to non-privileged, PIM-enabled groups.
+- Requestor selects:
+  - User (Staff ID or B2B user)
+  - Value Stream
+  - Group name (via dropdown mapped to Entra groups)
+- Requires approval based on group and access scope.
+- Post-approval, the request is fulfilled using SailPoint APIs.
+
+### 3. **Privileged User Request (PUR) Form** _(Updated)_
+- Enhanced to support requests for privileged AZZ groups.
+- Will use dynamic group drop-downs and updated request logic to comply with RBAC and PIM policies.
+
+---
+
+## 4. Architecture Diagram
+
+_A diagram showing the flow between iRequest, SailPoint, Entra ID, and target Azure RBAC groups should be inserted here._
+
+---
+
+## 5. Key Requirements
+
+### Business Requirements
+- Streamlined and auditable guest user onboarding
+- Policy-based access assignment to cloud-only groups
+- Centralised control of request/approval workflows
+
+### Technical Requirements
+- Secure API-based integration between SailPoint and Entra ID
+- Custom connector development with support for invite, group management, and account deletion
+- iRequest-to-SailPoint integration via REST APIs
+
+### Functional Requirements
+- Form-level logic for B2B and RBAC access
+- Support for conditional access group policies
+- PIM group enforcement for all ELZ access
+
+---
+
+## 6. Scope
+
+### In Scope
+- B2B guest management in Entra ID
+- PIM-based cloud group access for standard and B2B users
+- iRequest integration with SailPoint
+- Form development for EPAA and AELZ
+- Updating PUR form
 
 ### Out of Scope
-- DR environment
+- CyberArk
+- Privileged AZZ Account provisioning
 - Tier 2 privileged access
+- DR deployment
 
 ---
 
-## 3. Architecture Diagram
+## 7. Dependencies & Risks
 
-> _Add a component diagram here illustrating data flow between:_
-> - Users
-> - iRequest
-> - SailPoint
-> - CyberArk
-> - Target Systems (e.g. AD, Azure AD)
+- **DEP01**: Availability of new Service Principal with required Entra ID API permissions
+- **DEP02**: Development of SailPoint custom connector by SailPoint Professional Services
+- **DEP03**: iRequest platform readiness and form logic testing
 
 ---
 
-## 4. Business Requirements (BR)
+## 8. Assumptions
 
-- **BR01**: Standardise privileged access request handling
-- **BR02**: Support flexible approval workflows (single/multi-stage)
-- **BR03**: Tag privileged assets and entitlements appropriately
-- **BR04**: Provide comprehensive audit logs and ownership tracking
-- **BR05**: Centralise user request logs for privileged access
-- **BR06**: Ensure security-aligned onboarding to PAM systems
-
----
-
-## 5. Technical Requirements (TR)
-
-- **TR01**: Bi-directional integration between ITSM (iRequest) and IGA (SailPoint)
-- **TR02**: PAM integration for provisioning, attestation, and decommissioning (CyberArk)
-- **TR03**: Support provisioning across all target systems
-- **TR04**: Custom connectors for non-standard environments
-- **TR05**: Secure, standards-based API integration
-
----
-
-## 6. Functional Requirements (FR)
-
-- **FR01**: Support privileged account request workflows via iRequest
-- **FR02**: Automate provisioning of privileged accounts via SailPoint and CyberArk
-- **FR03**: Provide consistent and policy-based privilege decisions
-- **FR04**: Entitlement mapping and enforcement
-- **FR05**: Real-time attestation and removal logic
-
----
-
-## 7. Non-Functional Requirements (NFR)
-
-- **NFR01**: System availability (99.9%)
-- **NFR02**: Data protection and encryption at rest and in transit
-- **NFR03**: Response time for requests (<5s SLA)
-- **NFR04**: Compliance with internal IT Security Standards
-
----
-
-## 8. Integration Scenario (Example)
-
-1. User raises request in iRequest (e.g. domain admin access)
-2. iRequest routes to appropriate approvers
-3. Upon approval, iRequest triggers a SailPoint API workflow
-4. SailPoint provisions access to the target system and notifies CyberArk
-5. CyberArk finalises provisioning, sets vault and safe access controls
-
----
-
-## 9. Dependencies & Risks
-
-- **DEP01**: CyberArk SCIM capability is confirmed and available
-- **DEP02**: All stakeholder teams (SailPoint, iRequest, CyberArk) are engaged
-- **DEP03**: Risk of out-of-band account creation processes
-
----
-
-## 10. Assumptions
-
-- All requests will use the updated PUR form
-- Existing manual processes will be decommissioned post-deployment
-- iRequest remains the system of record for audit
-- All privileged groups will be managed under PIM
+- SailPoint will be the system of fulfilment
+- All access management will follow PIM-based enforcement for groups
+- Guest invites will be restricted to whitelisted domains
+- Group lists for RBAC access are curated and mapped within Entra ID
 
 ---
 
 ## Next Steps
 
-- Finalise LLD per environment and user type
-- Develop integration scripts/connectors
-- Validate request and fulfilment logic in UAT
-- Define rollback and exception processes
+- Complete connector API specification with SailPoint
+- Build and test EPAA and AELZ iRequest forms
+- Conduct integration testing between iRequest and SailPoint
+- Define approval workflows and access policy logic
+- Finalise documentation for LLD and support procedures
