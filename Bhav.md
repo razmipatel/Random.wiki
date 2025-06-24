@@ -1,1 +1,1 @@
-https://wiki.app.aib.ie/display/CLF/LLD+-+Meniga+-+EDB+-+Azure+Infrastructure#LLDMenigaEDBAzureInfrastructure-AzureSQLMIAuthentication
+https://portal.azure.com/3fbd97a8-3bc1-4ea9-a523-73ca3ab60e07
