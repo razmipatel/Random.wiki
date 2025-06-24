@@ -1,3 +1,30 @@
+Hello IT Service Desk Team,
+
+I hope you’re all doing well. I’m currently updating our reference materials and would appreciate your assistance in locating the latest documentation for the following ITSM processes:
+
+Problem Management
+
+Request Fulfillment (Request Management)
+
+Change Management
+
+Could you please share:
+
+Direct links to the official process guides or knowledge-base articles
+
+Any process flow diagrams, runbooks, or policy documents
+
+Recommended best-practice checklists or templates
+
+If there are version-control or governance details (e.g., review dates, owning teams), please include those as well.
+
+Thank you in advance for your help. Your guidance will ensure we’re aligned with the current standards and accelerate our team’s onboarding.
+
+Best regards,
+Razmi
+
+
+
 <html>
 <body>
 <!--StartFragment--><p data-start="0" data-end="92"><strong data-start="0" data-end="12">Subject:</strong> Request to Populate “Service Transition to Run” Checklist Documentation Links</p>
