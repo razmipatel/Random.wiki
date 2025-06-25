@@ -1,3 +1,5 @@
+# # Design-phase Deliverables
+
 Design Hybrid Identity
 
 Design MFA
@@ -24,6 +26,10 @@ Design CyberArk integration
 
 Design Identity Monitoring & Alerting
 
+
+
+# # Implementation-phase Activities
+
 Set up hybrid identity (AD Connect)
 
 Implement Conditional Access policies
@@ -45,3 +51,14 @@ SPN Credential Segregation
 Secret Rotation and Credential Inventory
 
 Deployment Automation for ELZ
+
+Quarterly Attestation – Manual
+
+Quarterly Attestation – Automated
+
+Federated Credentials and Partner Access
+
+
+
+
+
