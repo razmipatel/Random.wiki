@@ -1,29 +1,27 @@
-Change Title:
-Assign AcrPull Role on acrimglzdevneu001 to User-Assigned Managed Identity (manid-cos-pez-lz-dev-neu-001)
-
+CRQ00000070234
+Change Title: Revoke B2B Access for Meniga
+Original CRQ: CRQ000000700233
 Change Description:
-This change assigns the built-in AcrPull role on the new Azure Container Registry acrimglzdevneu001 to the existing User-Assigned Managed Identity manid-cos-pez-lz-dev-neu-001, enabling pull operations from AKS.
+Remove all Meniga B2B configurations originally deployed under CRQ000000700233:
 
-Reference: This follows on from Change CR000000707802, which created the UAMI and granted it AcrPull on acrpeslzdevneu001.
+Delete the external identity trust for the Meniga tenant.
 
-Key Details:
+Remove the “AZZ-RBAC-B2B-Meniga” cloud-only group.
 
-Subscription: sub-pes-dev-neu-001
+Delete the “B2B_Meniga_Controls” Conditional Access policy.
 
-Resource: acrimglzdevneu001 (Azure Container Registry)
+Revert GEN_NonTloc_Block to no longer exclude AZZ-RBAC-B2B-Meniga.
 
-Principal: User-Assigned Managed Identity manid-cos-pez-lz-dev-neu-001
+Remove the five previously invited Meniga guest accounts from the tenant and any RBAC groups.
 
-Role: AcrPull (built-in)
+CRQ00000070235
+Change Title: Remove Service Principal for MGA Resource Deployment
+Original CRQ: CRQ000000700233
+Change Description:
+Decommission the Service Principal created under CRQ000000700233 for MGA WLZ deployments:
 
-Purpose:
-Ensure the AKS federated identity scenario used for Cosign signature validation has pull permissions on the newly created ACR.
+Delete the “AIB-SP-Deployment-MGA” SP object in Azure AD.
 
-Environment: Development (PES value stream)
+Remove its Owner role assignment on the mg-mga resource group.
 
-Risk Level: Low (standard RBAC assignment, no downtime)
-
-Rollback Plan: Remove the AcrPull assignment from manid-cos-pez-lz-dev-neu-001 on acrimglzdevneu001 (test recovery in dev subscription).
-
-—
-Let me know if you need any additional fields or approvals added!
+Delete the federated credential configured for GitHub Actions.
