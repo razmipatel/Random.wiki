@@ -1,63 +1,63 @@
-SailPoint to Entra ID PoT Summary
-Purpose
-To validate the integration of SailPoint with Microsoft Entra ID for B2B identity provisioning, Azure RBAC (cloud-only group management), privileged identity management (PIM) for eligible and static access control, and role-based access for Entra ID and Microsoft 365 compliance roles.
+# SailPoint to Entra ID PoT Summary
 
-PoT Activities Performed
-Connector Setup
+## Purpose
+To validate the integration of SailPoint with Microsoft Entra ID for:
 
-Successfully created a new Entra ID Connector App registration.
+- B2B identity provisioning  
+- Azure RBAC (cloud-only group management)  
+- Privileged Identity Management (PIM) for eligible and static access control  
+- Role-based access for Entra ID and Microsoft 365 compliance roles  
 
-Integration was tested using a Lab Entra ID tenant and the SailPoint development environment.
+---
 
-B2B Identity Lifecycle Testing
+## PoT Activities Performed
 
-Successfully created Identity Cubes in SailPoint for B2B users.
+### 1. Connector Setup
+- Successfully created a new Entra ID Connector App registration.
+- Integration tested in a Lab Entra ID tenant and the SailPoint development environment.
 
-Guest invitations were issued via SailPoint, confirming B2B onboarding workflows.
+### 2. B2B Identity Lifecycle Testing
+- Successfully created Identity Cubes in SailPoint for B2B users.
+- Guest invitations issued via SailPoint, validating the B2B invite workflow.
+- Confirmed that Identity Cube creation is a prerequisite for invitation issuance.
 
-Identity Cube creation is a confirmed prerequisite for issuing guest invitations.
+### 3. Group & Entitlement Management
+- Confirmed SailPoint can manage cloud-only Entra ID groups.
+- Static membership group assignments tested successfully.
+- Encountered inconsistent behavior where multiple approvals were required for changes to complete in Entra ID.
 
-Group & Entitlement Management
+### 4. Privileged Access Management
+- PIM-enabled group assignments (eligible) were **not tested**.
+- Entra ID **built-in roles** and **Microsoft 365 compliance roles** were **not tested**.
+- SailPoint console lacks clear capabilities for managing PIM entitlements at this stage.
 
-Validated SailPoint's ability to manage cloud-only Entra ID groups.
+---
 
-Static group membership assignments were tested successfully.
+## PoT Closure Statement
 
-Connector exhibited inconsistent behavior, occasionally requiring multiple approval retries before completing group membership changes in Entra ID.
+This PoT is now **closed**.  
+Core use cases — identity provisioning and static group assignment — were successfully validated. B2B onboarding was proven viable. However, the connector requires enhancement to support advanced scenarios including PIM and role-based access control.
 
-Privileged Access Management
+---
 
-PIM-enabled group assignments (eligible roles) were not tested.
+## PoT Outcome & Next Steps
 
-PIM assignment for Entra ID built-in roles and Microsoft 365 compliance roles was not tested.
+### ✅ Confirmed
+- Identity provisioning (B2B + member)
+- Cloud-only group management via Microsoft Graph API
 
-Current SailPoint connector lacks visible capabilities for managing PIM entitlements via the UI or workflow engine.
+### ⚠️ Pending Further Testing
+- Assigning/removing users (member and B2B) to:
+  - PIM-enabled groups (eligible)
+  - Entra ID built-in roles
+  - Microsoft 365 compliance roles
 
-PoT Closure Statement
-This Proof of Technology is now closed.
-Core integration scenarios — including identity provisioning and basic group assignment — were successfully validated. B2B invite workflows are proven functional. The connector requires further development and configuration to support advanced use cases such as PIM eligibility and role assignments.
+### Next Steps
+- Continue connector development to support advanced API-based role assignments.
+- Evaluate SailPoint support for PIM and M365 compliance role management.
+- Define production requirements and finalize architecture for secure deployment.
 
-PoT Outcome & Next Steps
-✅ Confirmed:
+---
 
-B2B and member user provisioning
-
-Cloud-only group management using Microsoft Graph API
-
-⚠️ Pending Further Testing:
-
-Assigning and removing B2B/member users to:
-
-PIM-enabled groups (eligible)
-
-Entra ID built-in roles
-
-Microsoft 365 compliance roles
-
-Next Steps:
-
-Enhance connector configuration to support API-based role and PIM assignments.
-
-Investigate SailPoint's support for PIM entitlement management (both Entra ID and M365 roles).
-
-Define production-grade architecture, entitlement model, and governance controls before moving to full deployment.
+*Prepared by: Razmi  
+Date: [Insert Date]*
