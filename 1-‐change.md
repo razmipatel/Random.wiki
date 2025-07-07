@@ -1,22 +1,28 @@
-Deploy Temporary VM in PES-DEV for Connectivity Testing
+🔧 Title:
+Deploy Temporary VM in PES-DEV to Troubleshoot AKS Connectivity to AEM (MS Case: 2507070050001917)
 
 📝 Description:
-Deploying a temporary VM in PES-DEV to validate AKS connectivity to Adobe Experience Manager via private endpoints. This is part of troubleshooting efforts requested by Marcelo. The VM will be deleted after testing is complete in approximately two days.
+As part of ongoing investigation under Microsoft Support Case 2507070050001917, we are deploying a temporary VM in the PES-DEV environment to perform direct connectivity testing to Adobe Experience Manager (AEM) hosted behind a Private Endpoint.
+
+This is to validate outbound HTTPS (port 443) traffic from a VM on the same network path as our AKS cluster, bypassing AKS complexity. DNS resolution has been confirmed to be working, and Azure Firewall logs show no explicit deny rules for outbound traffic on port 443. However, HTTPS connectivity to the AEM private endpoint (pe-aem-int-dev-neu-001.aem.azure.cloud | IP: 172.19.94.20) is still failing.
+
+The test VM will help isolate whether the issue is AKS-specific or network/firewall-related.
 
 ✅ Tasks:
 
-Task 1: Deploy Test VM in PES-DEV
+Task 1: Deploy Temporary Test VM in PES-DEV
 
-Owner: [Assign to appropriate team/member]
+Owner: [Assign team/member]
 
-Due: [Set today’s date or immediate execution]
+Due: [Today’s Date]
 
-Details: Deploy a VM with necessary networking to test private endpoint connectivity.
+Details: Deploy a VM in the same subnet or with equivalent outbound routing as the AKS cluster. Configure NSG rules if needed. Use the VM to test HTTPS connectivity to pe-aem-int-dev-neu-001.aem.azure.cloud.
 
-Task 2: Delete Test VM
+Task 2: Decommission and Delete VM
 
-Owner: [Assign to appropriate team/member]
+Owner: [Assign team/member]
 
-Due: [Set date two days from deployment]
+Due: [Today + 2 days]
 
-Details: Decommission and delete the test VM once connectivity testing is complete.
+Details: Remove the VM after testing is complete and results are documented for Microsoft Support.
+
