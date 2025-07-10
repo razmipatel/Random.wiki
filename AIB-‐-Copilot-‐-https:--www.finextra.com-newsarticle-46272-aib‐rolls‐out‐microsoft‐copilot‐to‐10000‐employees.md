@@ -1,1 +1,0 @@
-https://www.finextra.com/newsarticle/46272/aib-rolls-out-microsoft-copilot-to-10000-employees
