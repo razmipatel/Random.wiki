@@ -336,3 +336,5 @@ Conditional Access & Logging | Managed via AIB tenant for inbound requests
 </body>
 </html>
 </html>
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/76a13aef-7aee-45fe-842a-ecd4928c29e3" />
