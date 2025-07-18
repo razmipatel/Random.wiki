@@ -1,3 +1,20 @@
+Hi Simon,
+
+Hope you're doing well.
+
+As you know, we’re currently working on the SailPoint integration with Entra ID, which includes some tasks around access reviews, certification, and B2B user attribute management. We’ll need some support from the Infosys team to help move this forward.
+
+We’ve been told that Infosys are already involved in other SailPoint projects, so I wanted to check if you're happy for them to also support our workstream. The estimate we’ve been given is around 25 days of effort across 3 resources.
+
+We’re aiming to get the SoW signed off by the end of next week, so it would be great to get your go-ahead to start scheduling some time with their team.
+
+Let me know what you think.
+
+Thanks,
+Razmi
+
+
+
 Hello Simon,
 
 Hope you're well.
