@@ -79,3 +79,48 @@ Automate Temporary and Emergency Account Management
 Answer: Yes
 
 Comment: Break glass accounts exist for emergency access scenarios. The credentials for these accounts are securely stored in CyberArk, and access to them is governed through workflow-based approval processes. These accounts are not subject to standard automation but are tightly controlled and monitored for audit and compliance purposes.Entra ID PIM supports JIT elevation for emergency access, including access expiration, approval, and justification workflows.
+
+
+Access Review Process
+
+Access Review Process
+
+Answer: Yes
+
+Comment: Access reviews are performed quarterly and are automated through SailPoint. Responsibility for certification lies with different teams, depending on the application or access type. The review process covers privileged access (AZZ accounts) and admin-level access to key services including Exchange Online, SharePoint, and Microsoft Defender.
+
+User Attestation Reviews
+
+Answer: Yes
+
+Comment: Regular User Attestation Reviews (UAR) are performed for the full user population via automated workflows in SailPoint.
+
+Manual Review Process
+
+Answer: No
+
+Comment: Not applicable. All reviews are automated through SailPoint.
+
+Review Frequency
+
+Answer: Quarterly
+
+Comment: Access reviews are conducted quarterly as per internal policy.
+
+Review Documentation
+
+Answer: Yes
+
+Comment: Evidence of all access reviews performed is stored in LeanIX and available for audit purposes.
+
+HLD Yearly Reviews
+
+Answer: Yes
+
+Comment: HLDs created as part of the onboarding process are reviewed and updated annually, including role mappings and access definitions.
+
+Privileged Account Review
+
+Answer: Yes
+
+Comment: Enhanced reviews of privileged accounts are performed quarterly, including continuous monitoring, logging, policy review, and remediation of exceptions.Access reviews are performed quarterly and are automated through SailPoint. Responsibility for certification lies with different teams, depending on the application or access type. The review process covers privileged access (AZZ accounts) and admin-level access to key services including Exchange Online, SharePoint, and Microsoft Defender.
