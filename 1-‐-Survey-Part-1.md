@@ -163,3 +163,45 @@ SOD Remediation Plans for Toxic Combinations
 Answer: NA
 
 Comment: Remediation plans are not applicable within Azure AD, as toxic combinations of access are governed within application-level RBAC or IAM systems.
+
+
+Identification and Authentication (IA) Requirements
+
+Identifier Management
+
+Answer: Yes
+
+Comment: Unique identifiers are not reused when accounts are deprovisioned. StaffID and AZZ accounts are preserved, and even in cases where users return (e.g., from maternity leave), the original identifiers are retained to maintain identity integrity.
+
+Password-based Authentication
+
+Answer: Yes
+
+Comment: Password-based authentication is implemented and aligned with AIB password policies, as Azure AD uses the same credentials as the on-premises DAD environment. Password strength and complexity requirements are enforced through Group Policy. In addition, all sign-ins are protected with MFA, and Windows Hello for Business is used for laptop logins. Service and resource accounts are the exception and may not be subject to MFA.
+
+Audit and Accountability
+
+Audit Logging Enabled
+
+Answer: Yes
+
+Comment: All Azure AD sign-in logs and audit logs are exported to Azure Log Analytics and IBM QRadar, the organization's chosen SIEM platform. This ensures centralized logging, correlation, and long-term storage for compliance and security monitoring.
+
+Access to Audit Logs
+
+Answer: Yes
+
+Comment: Access to audit logs is restricted to privileged users, primarily members of the security team. Permissions are managed via PIM and are subject to regular access reviews.
+
+Log Retention
+
+Answer: Yes
+
+Comment: Logs are retained in both Azure Log Analytics and IBM QRadar according to AIB’s log retention and compliance policies.
+
+Audit Log Review
+
+Answer: Yes
+
+Comment: Audit logs are reviewed daily, and automated alerts are configured to notify the security team of suspicious or anomalous activity. Integration with Microsoft Defender services (e.g., Exchange Online, Defender for Identity) enhances visibility and detection capabilities.
+
