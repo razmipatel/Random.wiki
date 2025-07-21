@@ -1,0 +1,81 @@
+Microsoft Entra ID IAM Survey Completion
+
+Access Control (AC) Requirements
+
+Role-based Access Control (RBAC)?
+
+Answer: Yes
+
+Comment: Azure AD (Entra ID) uses built-in roles and group-based assignments to enforce access controls at the directory and application level. Access is granted using security groups, Microsoft 365 groups, and dynamic groups, which are linked to roles or app permissions. Built-in roles like Global Administrator, User Administrator, and Application Administrator are used for directory-level governance. Evidence: [Azure AD built-in roles](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference).
+
+Business-friendly Descriptions
+
+Answer: Yes
+
+Comment: Built-in roles in Azure AD (such as Global Administrator, Security Reader, etc.) come with clear and well-documented descriptions. Additionally, group names can be customized to reflect business context, enabling easier understanding during access reviews and audits.Roles and access rights can be assigned with custom role names and business-relevant descriptions using Entra ID Governance, Microsoft PIM, and integrated with LeanIX.
+
+Authentication Integration
+
+Answer: Yes
+
+Comment: Entra ID integrates with LDAP, SSO (SAML, OIDC, WS-Fed), and Azure AD authentication protocols. Evidence: [Azure AD authentication methods](https://learn.microsoft.com/en-us/azure/active-directory/authentication/overview-authentication).
+
+Account Types Management
+
+Answer: Yes
+
+Comment: We use staff IDs which are synced from the PRD Active Directory domain on-premises. Additionally, AZZ accounts are synced from the AD Active Directory domain on-premises and are designated solely for privileged access. These accounts are governed separately and managed in compliance with internal access policies and Entra ID governance frameworks.Azure AD distinguishes user accounts, service principals, and managed identities. Each type has distinct governance and lifecycle management controls.
+
+Access Provisioning, deprovisioning... Procedure
+
+Answer: Yes
+
+Comment: Standard accounts (StaffID) are provisioned through SAP and follow a standard Joiners-Movers-Leavers (JML) process. AZZ accounts, used for privileged access, are requested via the iRequest PUR form. Currently, there is no automated lifecycle management for AZZ accounts. The PUR form is also used to request the removal of AZZ accounts.Managed via Microsoft Identity Governance, Azure AD Join/Leave automation, and integrated with iRequest or SailPoint for provisioning.
+
+IT Privileged Access
+
+Answer: Yes
+
+Comment: Privileged accounts are onboarded and controlled via PIM and/or CyberArk. They are labeled and reviewed separately with access policies.
+
+Fulfilment Process Ownership
+
+Answer: Yes
+
+Comment: Roles/teams are designated for fulfilment in LeanIX or via automated workflows in SailPoint.
+
+Leavers Process
+
+Answer: Yes
+
+Comment: Integrated with HR systems (e.g., SAP) to automate deprovisioning using Microsoft Identity Lifecycle workflows.
+
+Account Reactivation
+
+Answer: Yes
+
+Comment: Controlled reactivation is possible through manual workflow approval via iRequest or automated logic using Lifecycle Workflows.
+
+Multiple Records Management
+
+Answer: Yes
+
+Comment: Only two types of records exist per user: a Staff ID and a separately associated AZZ account used for privileged access. These are managed distinctly and reconciled manually or via identity governance tooling to ensure no duplication or orphaning occurs.Entra ID supports identity unification and detection of duplicates; systems like SailPoint enforce reconciliation.
+
+Disable Accounts for High-Risk Individuals
+
+Answer: Yes
+
+Comment: We cannot disable accounts directly because they are synced from on-premises Active Directory. However, we do have Conditional Access policies in place that block access to resources when a user is detected as presenting with a risk level of low or above, as determined by Azure AD Identity Protection.High-risk accounts (risky users or sign-ins) are auto-disabled via Conditional Access + Identity Protection.
+
+Access for 3rd Party Users not in SAP
+
+Answer: Yes
+
+Comment: "B" users from Globant have been onboarded to grant access to Azure resources. These accounts are not managed through SAP. While they are required to use PIM for privileged access, they operate outside of CyberArk controls. Access is governed through Entra ID External Identities and managed using entitlement policies and Conditional Access.Managed through External Identities + access packages (Entitlement Management) with review policies.
+
+Automate Temporary and Emergency Account Management
+
+Answer: Yes
+
+Comment: Break glass accounts exist for emergency access scenarios. The credentials for these accounts are securely stored in CyberArk, and access to them is governed through workflow-based approval processes. These accounts are not subject to standard automation but are tightly controlled and monitored for audit and compliance purposes.Entra ID PIM supports JIT elevation for emergency access, including access expiration, approval, and justification workflows.
