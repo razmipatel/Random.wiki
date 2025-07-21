@@ -124,3 +124,42 @@ Privileged Account Review
 Answer: Yes
 
 Comment: Enhanced reviews of privileged accounts are performed quarterly, including continuous monitoring, logging, policy review, and remediation of exceptions.Access reviews are performed quarterly and are automated through SailPoint. Responsibility for certification lies with different teams, depending on the application or access type. The review process covers privileged access (AZZ accounts) and admin-level access to key services including Exchange Online, SharePoint, and Microsoft Defender.
+
+
+Segregation of Duties (SOD) Requirements
+
+SOD Risk Assessment
+
+Answer: NA
+
+Comment: SOD risk assessment is not applicable to Azure AD. SOD is enforced at the application layer where fine-grained entitlements and role conflicts exist.
+
+SOD Documentation
+
+Answer: NA
+
+Comment: Azure AD does not manage application-level entitlements. Documentation of SOD conflicts is handled by downstream applications such as SAP or ServiceNow.
+
+SOD Conflict Matrix
+
+Answer: NA
+
+Comment: Azure AD does not require a conflict matrix for built-in or directory roles. SOD conflict matrices are managed within business applications.
+
+SOD Monitoring Process
+
+Answer: NA
+
+Comment: No continuous SOD monitoring is performed within Azure AD. Monitoring is enforced through PIM and activity logging for privileged access, but this is not considered formal SOD monitoring.
+
+SOD Review Frequency
+
+Answer: NA
+
+Comment: SOD reviews are not performed within Azure AD. Application owners are responsible for implementing and reviewing SOD at the business application level.
+
+SOD Remediation Plans for Toxic Combinations
+
+Answer: NA
+
+Comment: Remediation plans are not applicable within Azure AD, as toxic combinations of access are governed within application-level RBAC or IAM systems.
