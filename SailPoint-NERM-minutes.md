@@ -13,7 +13,7 @@
 </li>
 <li data-start="333" data-end="423">
 <p data-start="335" data-end="423">Planned sharing of existing Azure attestation designs and logical setup documentation.</p>
-</li>
+</li>https://github.com/razmipatel/Random/wiki/_new
 <li data-start="424" data-end="518">
 <p data-start="426" data-end="518">Agreed to investigate new Entra connector capabilities and tie B2B users to AIB staff IDs.</p>
 </li>
