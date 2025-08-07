@@ -1,4 +1,4 @@
-# ✅ AIB Cloud IAM Controls & Application Security Survey
+# ✅ Cloud IAM Controls & Application Security Survey
 
 This self-assessment is intended for all business applications, including on-prem, SaaS, PaaS, and IaaS services. It supports compliance with **NIST SP 800-53**, **NIST Cybersecurity Framework**, and internal IAM governance aligned to the Irish financial sector.
 
@@ -75,7 +75,7 @@ This self-assessment is intended for all business applications, including on-pre
 | 51 | Security Use Cases | Does the app log events for data exfiltration, misuse, etc.? |
 | 52 | Secrets & Certificates | Does the app use certs, API keys, or secrets, and how are they managed? |
 | 53 | SSO Claims Mapping | Are SSO attributes/claims documented (e.g. roles, UPN, email)? |
-| 54 | SSO Scope – Users & Devices | What types of users and devices use SSO (AIB staff, BYOD, B2B)? |
+| 54 | SSO Scope – Users & Devices | What types of users and devices use SSO (staff, BYOD, B2B)? |
 | 55 | Authentication & Provisioning Method | What method is used? (e.g. SAML with AD groups, app-based RBAC) |
 | 56 | Enterprise App Type | Is the app a Gallery App (published) or Non-Gallery (custom)? |
 | 57 | Parallel Sign-In Support | Can SSO run alongside existing sign-in method temporarily? |
