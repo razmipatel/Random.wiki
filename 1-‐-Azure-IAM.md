@@ -22,6 +22,7 @@ Azure management accounts are provisioned from Entra ID and categorised into sta
 Q: Do you have a documented process for granting and removing access via iRequest?
 Azure Response:
 Azure RBAC assignments are requested through the enterprise provisioning system (e.g., iRequest) and follow defined workflows for creation, modification, disabling, and removal. Requests are validated for least privilege and Separation of Duties (SoD) compliance. All changes are logged in Azure Activity Logs and reviewed periodically.
+For non-human identities, User-Assigned Managed Identities (UAMI) and System-Assigned Managed Identities (SAMI) are provisioned and deprovisioned through controlled processes, ensuring they are granted only the minimum RBAC permissions required for their workloads. These identities are lifecycle-managed, monitored for unused role assignments, and removed promptly when no longer in use.
 
 6. IT Privileged Access
 Q: Are IT privileged or admin accounts identified and onboarded to CyberArk?
