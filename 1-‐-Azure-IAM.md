@@ -104,3 +104,33 @@ Q: Are privileged accounts reviewed regularly?
 Azure Response:
 Privileged Azure accounts are reviewed quarterly using automated attestation processes in SailPoint. This includes continuous monitoring of account activity, MFA enforcement, PIM usage patterns, password policy compliance, and remediation of exceptions.
 
+1. Identifier Management
+Q: Are Unique identifiers reused when accounts are deprovisioned?
+Azure Response:
+Unique identifiers for Azure accounts are not reused once deprovisioned. Even when display names change, the underlying Entra ID object ID and Azure RBAC assignments remain unique to each account. Historical identifiers are preserved for audit and compliance purposes.
+
+2. Password-based Authentication
+Q: Is password-based authentication implemented for accessing the application?
+Azure Response:
+Password-based authentication to Azure resources is permitted only through Entra ID and must comply with enterprise password policies. MFA is enforced for all privileged roles and sensitive operations, while Conditional Access rules restrict legacy authentication. Service principals and managed identities authenticate without passwords, using certificates or secrets stored in Azure Key Vault.
+
+3. Access Audit Logs
+Q: Are audit logs retained for a defined period in compliance with enterprise retention policy?
+Azure Response:
+All Azure RBAC role assignment changes, sign-ins, and activity logs are exported to Azure Monitor, Log Analytics, and the enterprise SIEM for retention according to policy. Logs include user access changes, privileged role activations, and service principal activity.
+
+4. Log Review
+Q: Are the audit logs reviewed regularly for suspicious activity?
+Azure Response:
+Azure activity and sign-in logs are continuously monitored by the Security Operations Centre (SOC) for anomalous or suspicious activity. Alerts from Microsoft Defender for Cloud and Sentinel feed into SOC workflows for triage and investigation.
+
+5. Log Retention
+Q: Are log retention policies defined and enforced for IAM-related logs?
+Azure Response:
+Azure retains audit logs in accordance with enterprise and regulatory requirements, with configurable retention in Log Analytics. Critical IAM logs are archived to long-term storage for compliance, in line with legal and security mandates.
+
+6. Exceptions Management
+Q: Are the exceptions to IAM policies documented and managed, including justification and mitigation?
+Azure Response:
+Exceptions to Azure IAM policies are documented in the enterprise exception management system, with clear business justification, risk assessment, and mitigation controls. Each exception is reviewed periodically to ensure it remains valid and risk levels are acceptable.
+
