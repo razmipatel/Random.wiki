@@ -8,10 +8,36 @@
 - Similar to the SQL Database decision approach, we need to evaluate **jump server access models** that balance security, tooling availability, and operational efficiency.
 
 * * *
+# **Requirements for Jump Server / Bastion Access to Azure**
 
+1. **Tooling & Access**
+
+    - Jump servers must provide essential administrative tooling (SSMS, PowerShell, Azure CLI, M365 tools).
+    - Must enable secure access to Azure SQL databases, VMs, and other production resources.
+2. **Integration**
+
+    - Must integrate with **CyberArk PSM** for privileged account access and session management.
+    - Access controlled through **Entra ID/AD groups** with **Just-In-Time (JIT)** elevation for privileged operations.
+3. **Security & Compliance**
+
+    - Sessions must support **monitoring and/or recording** (CyberArk PSM or Bastion Premium).
+    - Jump servers to be built from **AIB hardened gold images** and follow baseline hardening standards.
+    - No public IPs; all access restricted to secure channels (RDP internal only, or HTTPS via Bastion).
+    - **MFA enforced** across all access points.
+    - Internet access restricted to trusted sites/categories; apply **tenant restrictions** to prevent data exfiltration.
+4. **File Transfer**
+
+    - Support controlled file transfer via AIB tenant OneDrive, IDM file shares, or approved secure methods.
+5. **Operations & Scalability**
+
+    - Jump servers must support **high availability** and minimal downtime during patching.
+    - Administrative rights granted only via **Remedy approval workflow**.
+    - Must scale to support multiple teams with team-specific toolsets.
+    - Provide full **audit trail** of privileged activities and align with AIB compliance standards.
+    - Updates to toolsets (SSMS, PowerShell modules, etc.) must follow a **controlled patch cycle**.
 ## **Solution Options**
 
-### **Option B – Traditional Jump Servers (On-Premise / Azure VM RDP via PSM)**
+### **Option A – Traditional Jump Servers (On-Premise / Azure VM RDP via PSM)**
 
 **Summary:**
 
@@ -36,7 +62,7 @@
 
 * * *
 
-### **Option C – Azure Bastion Jump Servers**
+### **Option B – Azure Bastion Jump Servers**
 
 **Summary:**
 
