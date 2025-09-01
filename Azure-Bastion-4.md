@@ -34,7 +34,13 @@
 
 **Testing discovery & product limitation (Windows via Bastion portal):** During lab validation we confirmed that **Azure Bastion in the Azure portal does *not* support Microsoft Entra (AAD) authentication for Windows RDP**—the portal accepts only **username/password** (local or domain) for Windows sessions. **Entra-based RDP to Windows is supported only via the Bastion *Native Client* (Azure CLI)**, with the VM configured for Entra sign-in (e.g., AADLoginForWindows and VM Login RBAC). Because AZZ credentials are **vaulted in CyberArk and never disclosed**, the portal path is **not usable** for Windows administration in our environment; only a Native Client pattern would satisfy Entra authentication. [Microsoft Learn+2Microsoft Learn+2](https://learn.microsoft.com/en-us/azure/bastion/bastion-faq?utm_source=chatgpt.com)
 
-
+Operational pre-requisite for Native Client (Azure CLI): To use Bastion’s Native Client for Windows RDP with Entra (AAD) authentication, the operator must have a terminal session capable of running az login as the AZZ identity and then execute az network bastion rdp. Because AZZ credentials are vaulted and never disclosed, this CLI sign-in must occur inside a trusted session (e.g., the on-premises jump server after PSM SSO). The Azure portal alone does not provide this terminal capability. (Native Client requires Azure CLI and Bastion Standard+; Windows VMs must be Entra-enabled with the AADLoginForWindows extension and VM User/Admin Login RBAC.) 
+Microsoft Learn
++3
+Microsoft Learn
++3
+Microsoft Learn
++3
 
 
 
