@@ -348,3 +348,12 @@
 <p data-start="3092" data-end="3144">Requires leadership confirmation before build-out.</p>
 </li>
 </ul>
+<head></head>
+
+Jump Server Options – Pros & Cons
+
+| **Option** | **Description** | **Pros** | **Cons** |
+| --- | --- | --- | --- |
+| **1A – Azure Jump Servers (Server OS, Team-Managed)** | Azure-hosted Windows Server VMs, hybrid-joined, patched via MECM. Teams install/manage own tools. | - Follows existing enterprise pattern- Flexible (teams install tooling)- Integrated with CyberArk, CrowdStrike, Azure Firewall- Scalable per team or shared | - Creates “mini desktop estate”- Teams responsible for app/tooling patching- Higher support overhead (session resets, compliance)- Not centrally supported |
+| **1B – Azure Virtual Desktop (Client OS, HCL-Supported)** | Azure Virtual Desktop (AVD) multi-session Windows 11, supported by HCL. Users get admin rights for tooling. | - Dedicated support model (HCL)- Patching, resets, compliance offloaded- Flexible tooling installs- Cleaner user experience | - Requires leadership approval (enterprise DaaS)- Potentially higher cost- May need operational readiness uplift |
+| **2 – Bastion** | Azure Bastion with Entra ID auth. | - No inbound RDP exposure- Modern auth, JIT access | - **Not supported for Windows RDP** (only Linux SSH)- Higher cost & added complexity- Not viable |
