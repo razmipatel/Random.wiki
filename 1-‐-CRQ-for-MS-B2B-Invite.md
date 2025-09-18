@@ -1,6 +1,8 @@
 ## **Change Description**
 
-This change requests approval to provide Microsoft Cloud Solution Specialist **Pavel Repa** with time-bound guest access to our Azure tenant in order to conduct a Well-Architected Reliability Assessment.
+We will provide Microsoft Cloud Solution Specialist **Pavel Repa** with time-bound guest access to our Azure tenant in order to conduct a Well-Architected Reliability Assessment.
+
+This assessment is being conducted **as part of our Enterprise Agreement with Microsoft** and is supported by the **Cloud Foundations team**.
 
 Guest access will only be active between **09:00 Tuesday 23rd September and 17:00 Friday 26th September**.
 
@@ -28,8 +30,36 @@ The change includes:
 
 * * *
 
-## **Approval Required From**
+## **Execution Tasks**
 
-- **Security Architecture** – to validate security controls and risk mitigation.
-- **Identity Management** – to approve guest identity lifecycle management.
-- **Cloud Support** – to confirm technical implementation and rollback.
+### **Task 1 – Guest Account Provisioning (Setup)**
+
+**Execution Date/Time:** 09:00 Tuesday, 23rd September
+
+Steps:
+
+1. Update **Entra ID Cross-tenant access settings** to allow collaboration with *microsoft.com*.
+
+    - Restrict invitation capability to **approved admin roles only**.
+2. Invite **Pavel Repa (Cloud Solution Specialist, Microsoft)** as a guest user.
+3. Add invited guest user to targeted users under CAP (**B2B\_Globant\_Controls**) to enforce device compliance and MFA checks.
+4. Assign **Reader access** at management group scope (**AZZ-RBAC-MG-Root-Reader**) via PIM.
+
+    - Configure PIM assignment with expiry controls ending 17:00 Friday, 26th September.
+
+**Outcome:** Guest user provisioned with **read-only, conditional-access protected, time-bound access**.
+
+* * *
+
+### **Task 2 – Guest Account Deprovisioning (Cleanup)**
+
+**Execution Date/Time:** 17:00 Friday, 26th September
+
+Steps:
+
+1. Remove guest user account (**Pavel Repa**) from Entra ID.
+2. Remove *microsoft.com* from **Cross-Tenant Access Settings**.
+3. Verify removal of all associated role assignments and CAP references.
+4. Confirm rollback and residual access cleanup.
+
+**Outcome:** No residual guest access. Cross-tenant settings reverted to baseline.
