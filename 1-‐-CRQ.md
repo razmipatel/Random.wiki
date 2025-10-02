@@ -1,43 +1,42 @@
-### **Key Discussion Points**
+### 🔑 Key Points
 
-1. **Two Main Use Cases Identified**
+1. **CRQ & Firewall Rules for Tech VDIs**
 
-    - **CloudBees (AWS) → Databricks (Azure)**
+    - Main focus on CRQ related to Tech VDI access to storage accounts.
+    - Debate:
 
-        - Requirement: CloudBees hosted in AWS must connect to Databricks in Azure.
-        - Approach: Use an Entra ID Service Principal (configured in CloudBees) to authenticate and manage objects (e.g., notebooks, dashboards) in Databricks.
-        - Clarification needed: Whether outbound connections from Databricks back to AWS are required, or if the flow is one-way.
-        - Next step: Confirm networking pattern (internet → Azure AIB tenant) with the networking team.
-    - **On-Prem → Azure Landing Zone → Databricks**
+        - **Option 1 (preferred by some):** Allow at network level, restrict via authentication (tokens, groups, PIM).
+        - **Option 2 (Priyanka’s stance):** Restrict at network level to specific private endpoint IPs.
+    - Operational overhead of Option 2 discussed, but agreement reached to proceed with Priyanka’s approach for now.
+    - CRQ needs updating/rejection/resubmission with the revised rules.
+    - Thomas to be engaged for updates; Sachin will coordinate.
+2. **Private Endpoint & Storage Accounts**
 
-        - Requirement: On-prem team places files into a location → pipeline automatically copies to Azure Storage (separate Dev/Test/Prod containers) → Databricks consumes data.
-        - Idea: Reuse or adapt an existing pipeline (pending confirmation from Paul Burke).
-        - Service Principal options:
+    - Chris confirmed use of **static IPs for private endpoints**, mitigating concerns about re-creation overhead.
+    - Naming convention issue identified (Dev vs Non-Prod). Will be corrected.
+    - Agreement to open firewall for all Tech VDIs at authentication level, and stricter access for limited users.
+3. **Jenkins vs Local Script for Data Upload**
 
-            - Either reuse existing build SPN, or
-            - Create a dedicated least-privilege SPN for storage access.
-2. **Alignment with Security & Governance**
+    - For now: local script approach for Phase 1/Phase 2.
+    - Jenkins pipeline approach remains under discussion for production uploads.
+4. **Databricks Queries & System Tables**
 
-    - Security approvals (from Bianca) are in place for the short term.
-    - Longer-term strategy: introduce a background pattern to standardize CI/CD for Databricks.
-3. **Jenkins / CloudBees Integration**
+    - Query on system tables clarified by Milica: feature is **enabled by default**.
+    - Action: Close out this open query and confirm with Milica.
+    - Tomorrow’s AIB Ruby call may be unnecessary if no open issues remain.
+5. **Progress Updates (Chris)**
 
-    - Flow: Developer pushes code from local dev (via Visual Studio/Tech VDI) → Bitbucket → triggers CloudBees Jenkins → updates Databricks notebooks.
-    - CloudBees is already integrated with Bitbucket; no new connection required.
-    - Service Principal already exists for CloudBees in the dev subscription. Similar setup expected for Databricks.
-4. **Future Considerations**
-
-    - Databricks recommends using **Databricks Asset Bundles** (wrapper over Terraform) for CI/CD integration with Jenkins.
-    - This will be clarified further in tomorrow’s follow-up call with the ML engineer and Databricks team.
-5. **Action Items**
-
-    - Confirm if outbound Databricks → AWS traffic is required.
-    - Networking team to validate existing patterns for AWS → Azure connectivity.
-    - Check with Databricks whether Entra ID Service Principals should be directly created in Entra and assigned Databricks permissions.
-    - Engage Ivano (responsible for CloudBees AIB setup) for connectivity details.
-    - Confirm if an existing pipeline can be reused for the on-prem data copy (pending Paul Burke).
+    - Renamed Databricks and storage resources to align with naming conventions.
+    - Working on deploying WebAuth workspace and private endpoints.
+    - Goal: private endpoints and firewall rules in place by **end of day**, enabling Rajesh to access environment by **tomorrow**.
 
 * * *
 
-✅ **Summary in one line**:  
-The call clarified two main requirements—(1) enabling CloudBees in AWS to integrate with Azure Databricks via service principals, and (2) setting up a pipeline to move on-prem data into Azure storage for Databricks processing—while aligning with security, exploring reuse of existing pipelines, and preparing for Databricks Asset Bundles integration.
+### 📌 Agreed Actions
+
+- **CRQ Update:** Sachin to align with Thomas, update/reject/resubmit CRQ.
+- **Priyanka Engagement:** 15-min call to clarify approach; escalate if required.
+- **Firewall Rules:** Add specific static private endpoint IPs (shared in chat).
+- **Milica Query:** Close out Databricks system tables query.
+- **Chris:** Continue renaming/deployment tasks, create private endpoints, and share IPs.
+- **Rajesh:** Expected to gain Databricks access once firewall rules are approved.
