@@ -1,15 +1,54 @@
-### Solution Overview (excerpt with tenant details added)
+### **Key Discussion Points**
 
-In AIB’s Enterprise Landing Zone (ELZ) design, identity is the foundation for securing access to workloads, data, and services. A dedicated subscription is used for all services related to identity, supporting clear separation of platform services and alignment to Microsoft’s Cloud Adoption Framework (CAF).
+1. **Team Availability**
 
-- **Entra ID provides the central identity platform**, supporting users, groups, applications, and workload identities.
-- **AIB operates two Entra ID tenants**:
+    - Some resources impacted by public holidays in India.
+    - A few team members not available for approvals, which slows down testing and deployment cycles.
+2. **Private Endpoint Issue (Databricks Web Auth Workspace)**
 
-    - **Production Tenant** – Licensed with Entra ID P2, hosts Microsoft 365, Azure Subscriptions, and all production workloads. (Tenant ID: `303eb4ae-b8cc-4179-a39c-cb4c266dd28e`, Primary Domain: `aibonline.onmicrosoft.com`).
-    - **Test Tenant** – Licensed with Entra ID P2, used for infrastructure testing and validation of code changes. It is also available to IaC development teams. (Tenant ID: `deb39c3c-ad9e-4aee-aa34-a4f57dcee771`, Primary Domain: `aibonlinedev.onmicrosoft.com`).
-- ADFS and Ping Identity deliver federation and multi-factor authentication (MFA) for synchronised accounts.
-- CyberArk provides privileged access management (PAM), including password vaulting and session monitoring for AZZ privileged accounts.
-- SailPoint governs identity lifecycle and access certifications, including joiners, movers, and leavers (JML).
-- Entra ID Privileged Identity Management (PIM) enforces just-in-time (JIT) elevation for Azure administrative roles.
+    - Error encountered when creating a private endpoint for Databricks Web Authentication.
+    - Requires **both subresource name** (`browserAuthentication`) and **member names** (`North Europe` + `North Europe-C2`).
+    - Options discussed:
 
-The design also accounts for external collaboration via B2B guest access, non-human identities such as Service Principals and Managed Identities, and cloud-only break-glass accounts for resilience.
+        - Assign **multiple static IP configurations** (but complex).
+        - Allow **dynamic IP assignment** (simpler but less predictable for firewall rules).
+3. **Firewall Rules**
+
+    - Current setup whitelists **individual IPs**.
+    - Risk: every new workspace/private endpoint may require repeated firewall updates.
+    - Suggested options:
+
+        - Whitelist the **whole subnet range** (preferred for scalability).
+        - Use **firewall groups** for easier management.
+    - Decision: Proceed with adding the **second IP** for now, revisit design later.
+4. **Networking Concerns**
+
+    - Storage and workspaces currently share the same subnet, which is considered **poor network design**.
+    - Proposal to revisit subnet separation for storage vs. workspaces once Sachin is available.
+5. **Storage Account Replication**
+
+    - Current configuration uses **GRS (Geo-Redundant Storage)**.
+    - Agreement: For Databricks, all resources should remain within **North Europe only**.
+    - Action: Change storage replication to **ZRS (Zone-Redundant Storage)** or **LRS**, avoiding cross-region replication.
+
+* * *
+
+### **Agreed Actions / Next Steps**
+
+- **Chris** to:
+
+    - Test creating private endpoint dynamically or with additional IP configuration.
+    - Update firewall to include the second required IP (temporary solution).
+    - Adjust Databricks storage account replication to **ZRS** as per team agreement.
+- **Team** to:
+
+    - Revisit **network design** (separate subnets for storage, web auth, and workspaces).
+    - Consider long-term approach for **firewall rules** (range-based or group-based, not individual IPs).
+- **Sachin (when back)** to review earlier decision on subnet placement.
+- **Lorenzo** to monitor approvals and help expedite PR/code change reviews.
+
+* * *
+
+✅ **Main blockers**: Private endpoint configuration complexity + firewall/IP whitelisting strategy.  
+✅ **Progress**: Clear path forward (temporary fix with static IP, long-term fix with ranges).  
+✅ **Other note**: Agreement to align all Databricks resources under North Europe without geo-redundancy.
