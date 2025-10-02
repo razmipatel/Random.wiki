@@ -1,54 +1,43 @@
 ### **Key Discussion Points**
 
-1. **Team Availability**
+1. **Two Main Use Cases Identified**
 
-    - Some resources impacted by public holidays in India.
-    - A few team members not available for approvals, which slows down testing and deployment cycles.
-2. **Private Endpoint Issue (Databricks Web Auth Workspace)**
+    - **CloudBees (AWS) → Databricks (Azure)**
 
-    - Error encountered when creating a private endpoint for Databricks Web Authentication.
-    - Requires **both subresource name** (`browserAuthentication`) and **member names** (`North Europe` + `North Europe-C2`).
-    - Options discussed:
+        - Requirement: CloudBees hosted in AWS must connect to Databricks in Azure.
+        - Approach: Use an Entra ID Service Principal (configured in CloudBees) to authenticate and manage objects (e.g., notebooks, dashboards) in Databricks.
+        - Clarification needed: Whether outbound connections from Databricks back to AWS are required, or if the flow is one-way.
+        - Next step: Confirm networking pattern (internet → Azure AIB tenant) with the networking team.
+    - **On-Prem → Azure Landing Zone → Databricks**
 
-        - Assign **multiple static IP configurations** (but complex).
-        - Allow **dynamic IP assignment** (simpler but less predictable for firewall rules).
-3. **Firewall Rules**
+        - Requirement: On-prem team places files into a location → pipeline automatically copies to Azure Storage (separate Dev/Test/Prod containers) → Databricks consumes data.
+        - Idea: Reuse or adapt an existing pipeline (pending confirmation from Paul Burke).
+        - Service Principal options:
 
-    - Current setup whitelists **individual IPs**.
-    - Risk: every new workspace/private endpoint may require repeated firewall updates.
-    - Suggested options:
+            - Either reuse existing build SPN, or
+            - Create a dedicated least-privilege SPN for storage access.
+2. **Alignment with Security & Governance**
 
-        - Whitelist the **whole subnet range** (preferred for scalability).
-        - Use **firewall groups** for easier management.
-    - Decision: Proceed with adding the **second IP** for now, revisit design later.
-4. **Networking Concerns**
+    - Security approvals (from Bianca) are in place for the short term.
+    - Longer-term strategy: introduce a background pattern to standardize CI/CD for Databricks.
+3. **Jenkins / CloudBees Integration**
 
-    - Storage and workspaces currently share the same subnet, which is considered **poor network design**.
-    - Proposal to revisit subnet separation for storage vs. workspaces once Sachin is available.
-5. **Storage Account Replication**
+    - Flow: Developer pushes code from local dev (via Visual Studio/Tech VDI) → Bitbucket → triggers CloudBees Jenkins → updates Databricks notebooks.
+    - CloudBees is already integrated with Bitbucket; no new connection required.
+    - Service Principal already exists for CloudBees in the dev subscription. Similar setup expected for Databricks.
+4. **Future Considerations**
 
-    - Current configuration uses **GRS (Geo-Redundant Storage)**.
-    - Agreement: For Databricks, all resources should remain within **North Europe only**.
-    - Action: Change storage replication to **ZRS (Zone-Redundant Storage)** or **LRS**, avoiding cross-region replication.
+    - Databricks recommends using **Databricks Asset Bundles** (wrapper over Terraform) for CI/CD integration with Jenkins.
+    - This will be clarified further in tomorrow’s follow-up call with the ML engineer and Databricks team.
+5. **Action Items**
 
-* * *
-
-### **Agreed Actions / Next Steps**
-
-- **Chris** to:
-
-    - Test creating private endpoint dynamically or with additional IP configuration.
-    - Update firewall to include the second required IP (temporary solution).
-    - Adjust Databricks storage account replication to **ZRS** as per team agreement.
-- **Team** to:
-
-    - Revisit **network design** (separate subnets for storage, web auth, and workspaces).
-    - Consider long-term approach for **firewall rules** (range-based or group-based, not individual IPs).
-- **Sachin (when back)** to review earlier decision on subnet placement.
-- **Lorenzo** to monitor approvals and help expedite PR/code change reviews.
+    - Confirm if outbound Databricks → AWS traffic is required.
+    - Networking team to validate existing patterns for AWS → Azure connectivity.
+    - Check with Databricks whether Entra ID Service Principals should be directly created in Entra and assigned Databricks permissions.
+    - Engage Ivano (responsible for CloudBees AIB setup) for connectivity details.
+    - Confirm if an existing pipeline can be reused for the on-prem data copy (pending Paul Burke).
 
 * * *
 
-✅ **Main blockers**: Private endpoint configuration complexity + firewall/IP whitelisting strategy.  
-✅ **Progress**: Clear path forward (temporary fix with static IP, long-term fix with ranges).  
-✅ **Other note**: Agreement to align all Databricks resources under North Europe without geo-redundancy.
+✅ **Summary in one line**:  
+The call clarified two main requirements—(1) enabling CloudBees in AWS to integrate with Azure Databricks via service principals, and (2) setting up a pipeline to move on-prem data into Azure storage for Databricks processing—while aligning with security, exploring reuse of existing pipelines, and preparing for Databricks Asset Bundles integration.
