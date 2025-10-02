@@ -1,80 +1,51 @@
-# **Call 1: HLD vs LLD, Documentation Approach & Approval Process**
+### **Key Highlights**
 
-### Key Topics
+- **Positive Stakeholder Feedback**
 
-- **HLD vs LLD**:
+    - Stakeholders are very happy with delivery, engagement, and communication.
+    - The feedback is important recognition for the team under delivery pressure.
+    - Confirms strong positioning for current and next year’s work.
+- **Challenges with Current Setup**
 
-    - HLD will capture high-level architecture (IAM, Networking, Compute, etc.).
-    - LLD will include technical specifics already partly defined (IP ranges, clusters, etc.).
-- **Documentation Method**:
+    - Two Databricks workspaces in scope:
 
-    - Use subpages for each domain (IAM, Networking, etc.) so contributors can work in parallel.
-    - Once refined, roll content into the master HLD.
-- **Approvals**:
+        1. **Shared workspace** (identity-focused, SSO required).
+        2. **Dedicated workspace** for the Dev solution.
+    - Shared workspace deployment blocked by policy:
 
-    - HLD → reviewed in **CFDF**.
-    - LLD → presented to **TDA, ISDF, ARB** (if architectural changes).
-- **Balance**:
+        - No VNet attached → flagged as public, despite settings.
+        - Security requires private endpoints.
+    - Options being discussed:
 
-    - Capture existing LLD-level details in HLD for now, to avoid rework.
-    - No pressure to finalise LLD immediately.
+        - Exemption from policy for this resource group.
+        - Attach a VNet with public/private subnets.
+- **Work in Progress**
 
-### Summary
+    - Private endpoint creation pending approval for the Dev workspace.
+    - Once approved: DNS + IP address will be provisioned.
+    - Unity Catalog and cluster setup still outstanding.
+- **Discussion on Workarounds**
 
-- Team agreed on a modular documentation approach with subpages feeding into HLD.
-- Approval pathway clarified: HLD lighter governance, LLD stricter governance.
-- Decision to record low-level details in HLD temporarily.
+    - Temporary proposal: use the **Test VNet** and its subnet to host a workspace for validation.
+    - Pros:
 
-* * *
+        - Enables progress (workspace visible, login possible).
+        - Confirms Terraform configuration.
+    - Cons:
 
-# **Call 2: Databricks WebAuth Workspace, Network, Storage, and Unity Catalog**
+        - Requires rework later when final design is in place.
+    - Agreement: test first with private endpoint approval; only implement workaround if necessary.
+- **Security & Access Considerations**
 
-### Key Topics
+    - Databricks always needs SSO (no standalone accounts).
+    - Public Internet access would require security approval.
+    - Until DNS and private endpoint are in place, access not possible.
+    - Firewall rule updates in progress—confirmation from Sashi needed.
+- **Next Steps**
 
-1. **WebAuth Workspace Design**
-
-    - Purpose: Workspace used solely for authentication.
-    - Hosted in **Identity Subscription**.
-    - Requires VNet, but debate if host/container subnets are really needed (since no compute).
-    - Private endpoint initially in **Connectivity Subscription**, moving later to **Prod Integration VNet**.
-    - Chris deployed WebAuth workspace using temporary **Test IP range**.
-2. **Firewall & Connectivity**
-
-    - Firewall CRQs raised, awaiting approval from Security Architecture & Network teams.
-    - Interim: Whitelisting static Tech VDI IPs (manual admin overhead).
-3. **Storage Accounts & Naming**
-
-    - Databricks-managed storage accounts not following AIB naming convention.
-    - For **Unity Catalog**: strict naming + security controls required.
-    - For other managed storage: document as exceptions.
-    - Terraform ability to enforce naming still under investigation.
-4. **Unity Catalog Placement**
-
-    - Created in first workspace (currently “Dev”), but functions tenant-wide.
-    - Risk: misleading naming if treated as Dev only.
-    - Action deferred: keep as is for now, revisit placement strategy.
-5. **Logging & Security**
-
-    - System tables auto-enabled with Unity Catalog → logging available.
-    - Must validate firewall, no-public-access, and integration with Key Vault.
-6. **Deployment Status**
-
-    - WebAuth workspace deployed, but one Databricks resource failed (manual deletion needed).
-    - Firewall approvals blocking login.
-    - IP addressing in Identity subscription needs formal allocation.
-    - Frequent checkpoints agreed (Friday mornings).
-
-### Summary
-
-- **WebAuth workspace deployed** in Identity subscription using temporary IPs.
-- **Firewall approvals are the critical blocker** for enabling access.
-- **Unity Catalog**: placed in Dev for now, but needs long-term placement review.
-- **Storage accounts**: strict compliance for Unity Catalog, exceptions documented for auto-generated ones.
-- Next steps: firewall approval, IP allocation, Terraform naming check, and progress logging/controls.
-
-* * *
-
-✅ **Overall**:
-
-- **Call 1** = governance, documentation, and approval process.
-- **Call 2** = technical deep dive (Databricks WebAuth, networking, firewall, storage, Unity Catalo
+    1. Await code approval for private endpoint → test access.
+    2. Decide on long-term solution: exemption vs. VNet design.
+    3. If private endpoint alone resolves the issue, avoid workaround.
+    4. If workaround needed, proceed with temporary Test VNet deployment.
+    5. Continue coordination with Sashi on firewall and IP updates.
+    6. Prioritise final design decisions within the next 1–2 days.
