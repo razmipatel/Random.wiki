@@ -1,82 +1,57 @@
-### **Context**
+### **Purpose of the Call**
 
-- Discussion centered on SailPoint integration for AIB, focusing on automation of B2B user onboarding, group membership management, attestation, and alignment with the iRequest and ITPAM projects.
-- Current manual processes (inviting B2B users, adding/removing users from Azure groups) would be automated through a SailPoint API plug-in.
-
-* * *
-
-### **Constituent Parts of the Integration**
-
-1. **API Plug-in**
-
-    - Automates B2B user invites (currently manual).
-    - Adds/removes users from Azure RBAC groups.
-    - Stores user/group information in SailPoint for lifecycle management.
-2. **iRequest Integration**
-
-    - New forms for external users and Azure group management.
-    - Updates to the existing Privileged User Request (PUR) form for privileged groups.
-    - Workflow routing based on partner organisation (e.g., Global Bank, Accenture).
-3. **Attestation**
-
-    - Quarterly campaigns managed in SailPoint.
-    - Approvers validate continued access.
-    - Dependent on Infosys team’s setup.
-4. **Dependencies**
-
-    - External database being built by ITPAM project.
-    - Forms and orchestration require that database.
+- Prep session to clarify requirements for an upcoming deeper workshop on Databricks CI/CD ("Dabs").
+- Goal: Understand current environment, challenges, and expectations to tailor next session.
 
 * * *
 
-### **Options Discussed**
+### **Key Points Discussed**
 
-**Option 1 – Internal API & Attestation Only**
+1. **Current Setup & Tools**
 
-- Build/test API plug-in internally (no iRequest engagement).
-- Store identities in SailPoint and allow Infosys to run attestation.
-- Deliverable: proof API works + attestation readiness.
-- **Pros**: Simple, limited scope.
-- **Cons**: Nothing live in production; no iRequest integration.
+    - Team currently uses **Bitbucket** as Git provider.
+    - Previous experience in **Azure DevOps**, but not used in this project.
+    - **Terraform** is used for infrastructure provisioning.
+    - CI/CD pipelines leverage **Jenkins (on-prem)** and **CloudBees (AWS SaaS)**.
+    - Networking: CloudBees already VPN-connected into tenant.
+2. **Use Cases**
 
-**Option 2 – Full Build Ready for iRequest (Production)**
+    - Focus on **MLOps (model productionisation)** and **Data Engineering pipelines**.
+    - Need guidance on best practices for **moving files/models across environments** with Databricks.
+    - Propensity models currently deployed; not fraud models.
+3. **Requirements & Gaps**
 
-- Put API into production.
-- Work with iRequest (Kenny’s team) so forms can go live once database is available.
-- Includes attestation.
-- **Pros**: End-to-end readiness, aligned with future iRequest.
-- **Cons**: Risk of rework if ITPAM database design or form structure changes.
+    - Clarification needed on **Terraform vs Databricks capabilities**:
 
-**Option 3 – Expanded Scope (M365 & Entra Roles)**
+        - What is provisioned via Terraform (e.g., workspace creation) vs what can be managed directly in Databricks.
+    - Best practices for **multiple workspaces**:
 
-- Same as Option 2, but also integrate Microsoft 365 and Entra ID roles via API.
-- Requires additional SME effort and API calls.
-- **Pros**: Bank positioned better long-term; full SailPoint coverage of Microsoft cloud roles.
-- **Cons**: New scope not originally planned; potential over-extension; higher cost/time.
+        - Service Principal setup (Entra ID vs Databricks-specific).
+    - Understanding differences between **infra pipelines vs ML pipelines**.
+    - Clarification of **two Jenkins instances** in use and future standardisation (likely CloudBees).
+    - Future concern: connectivity for **serverless compute/model serving** (not in current scope, but flagged for later phases).
+4. **Training Needs**
 
-**Option 4 – Pause Further Work**
-
-- Hold off on iRequest integration until ITPAM deliverables are complete.
-- Limited progress (API largely built but not moved forward).
-- **Pros**: Avoids wasted effort if dependencies shift.
-- **Cons**: Delays integration; funding/accrual challenges.
-
-* * *
-
-### **Consensus / Next Steps**
-
-- Options should be **condensed to three clear choices** with a single comparison table:
-
-    - Description
-    - Pros / Benefits
-    - Risks
-    - Financial implications
-- Need financial clarity (Infosys days burnt vs. budget).
-- Review requirements doc (M365 roles marked low priority).
-- Await input from Kamal (budget & PO status).
-- Likely direction: **Options 1–2 are the real choices; Option 3 adds scope, Option 4 is pause**.
+    - Some team members (e.g., Junior) lack prior exposure to Databricks CI/CD.
+    - Action: complete **Databricks CI/CD training** before next session.
+    - This will help make follow-up sessions more effective and specific.
 
 * * *
 
-✅ **In short**:  
-The team is deciding between delivering a limited API + attestation pilot (Option 1), full readiness for iRequest integration (Option 2), or expanding into extra Microsoft roles (Option 3). Option 4 (pause) is possible but not preferred. The group leaned toward simplifying the choices and preparing a pros/cons/finance comparison table for stakeholders.
+### **Next Steps / Actions**
+
+- **Junior** to complete Databricks CI/CD training this week.
+- **Follow-up workshop** scheduled for **Friday next week (around 11–12pm)**, focused on:
+
+    - Databricks CI/CD overview.
+    - Terraform vs Databricks scope clarification.
+    - Service Principal best practices across multiple workspaces.
+    - MLOps pipeline considerations.
+- Infrastructure team to prepare guidance on:
+
+    - “What is possible via Terraform vs Databricks UI.”
+    - Networking/Service Principal requirements.
+
+* * *
+
+✅ **In summary**: The team is at an early stage with Databricks CI/CD. They use Bitbucket, Terraform, and CloudBees but need clarity on workspace/service principal setup, Terraform boundaries, and Databricks-specific CI/CD best practices. Training will be completed this week, and a follow-up workshop is booked to dive deeper into implementation.
