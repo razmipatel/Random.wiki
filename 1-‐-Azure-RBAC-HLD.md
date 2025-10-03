@@ -1,3 +1,23 @@
+# **Subscription naming convention **
+
+&lt;Short Company Name&gt;-&lt;Environment&gt;-&lt;Region&gt;-sub-&lt;Business Unit&gt;-&lt;Unique Number XXX&gt; 
+
+- Example: Connectivity subscription in the Platform MG:
+
+leo-prd-gbl-sub-connectivity-pf-001 
+
+- Example: UK South Production Landing Zone in the Official Sensitive MG:
+
+leo-prd-uks-sub-landingzone-os-001 
+
+RBAC Security Group Naming Conventions:  
+
+&lt;Resource Name&gt;-&lt;Azure Role&gt; 
+
+- Example: Owner group for Connectivity subscription in UK South region:
+
+leo-prd-gbl-sub-connectivity-pf-001-owner
+
 # **Subscription Model**
 
 The subscription and management group model follows Microsoft’s Cloud Adoption Framework (CAF) Enterprise Landing Zone (ELZ) architecture. It ensures clear separation of platform, shared services, and value stream workloads.
