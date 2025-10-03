@@ -1,39 +1,57 @@
-### **Change – Notes**
+### **Key Updates & Progress**
 
-This change is to update the required firewall rules for the Databricks solution on the Azure firewall.
+- **Connectivity:** Confirmed working; now moving focus to configuration.
+- **Unity Catalog:**
 
-- **Reference Original CR:** CRQ000000752277 (previously created firewall rules).
-- **Update:** Modify **Rule 2** to include an additional destination IP for the WebAuth workspace.
+    - Ongoing discussion about where the **metastore should reside** (shared workspace vs. dedicated workspace).
+    - Chris is building the **Terraform submodules** for Unity Catalog, clusters, compute, permissions, groups, schemas, and volumes.
+    - Current approach: build the code framework first; final design decision will determine exact placement.
+    - Need clarity from Mohammed and Sachin (both absent today) — decision to be finalized Monday.
+- **Workspace & Storage Accounts:**
 
-#### Rule 2 – Updated
+    - Storage accounts may need **recreation** (due to geo-location and dependencies).
+    - Destroy/recreate cycle may impact **private endpoints**.
+    - CRQ status for workspace deployment needs confirmation (possibly needs a new CRQ if window expired).
+- **Cluster Configuration:**
 
-**Allow Tech VDI users to access the Databricks console.**
+    - Still pending; unlikely to be completed today.
+    - Priority is **storage accounts** (most disruptive), then framework for Unity Catalog.
+- **Diagnostic Logging:**
 
-- **Source:**  
-172.19.79.65, 172.19.79.66, 10.254.100.122, 10.254.100.123, 10.254.101.43, 10.254.101.62, 10.254.101.63, 10.254.101.66, 10.254.101.67, 10.254.101.68
-- **Destination (Updated):**  
-172.19.94.71, 172.19.94.72, **172.19.94.73**
-- **Protocol/Port:**  
-TCP/443
+    - Raised as missing by Anthony.
+    - Chris clarified **logging to Log Analytics** is already built into deployment templates.
+    - May need further validation on **granular settings**.
+    - Tagging not critical for logging, more relevant for billing/cost monitoring.
 
 * * *
 
-### Additional Information
+### **Design Considerations**
 
-**2. When is it scheduled to be implemented?**  
-01 Oct 2025, 17:00 – 23:00
+- Unity Catalog should not be tied to dev workspaces — it’s a **shared regional component**.
+- Possible location: **shared “web auth” workspace in identity subscription**.
+- Subscription boundaries mostly matter for billing/RBAC, not environment isolation.
+- Team aligned on avoiding shared services in dev/prod-specific workspaces.
 
-**3. What teams are required to support this change and has their support been confirmed?**  
-Cloud Ops Team
+* * *
 
-**4. What services, if any, could be impacted and risk to these services?**  
-Low risk – minor update to existing firewall rule.
+### **Next Steps**
 
-**5. Are you aware of any possible impacts from any other changes scheduled in this Change Window?**  
-Not at this point in time.
+1. **Chris**
 
-**6. What validation (production testing post deployment) will be carried out to verify the success of the deployment?**  
-Databricks team will validate connectivity to the Databricks console.
+    - Continue Terraform development: focus on storage accounts, then Unity Catalog framework.
+    - Validate diagnostic logging settings.
+    - Confirm CRQ status with Ops.
+2. **Team**
 
-**7. Is there a back-out plan in place and has it been tested?**  
-Yes – remove the additional IP address if issues occur.
+    - Revisit Unity Catalog **design decision** on Monday with Mohammed & Sachin present.
+    - Validate best practice docs on Unity Catalog placement (Razmi saved reference to SharePoint).
+    - End-of-day sync between Chris and Lorenzo to check progress.
+3. **Future Work**
+
+    - Configure Unity Catalog (once placement confirmed).
+    - Deploy clusters and compute.
+    - Review logging/monitoring strategy once base infra stabilizes.
+
+* * *
+
+✅ **Overall:** Progressing well with Terraform modules. Design decision on Unity Catalog placement is the key blocker until Monday. Focus today and over the weekend will be on storage accounts and framework completion.
