@@ -1,57 +1,82 @@
-### **Key Updates & Progress**
+### **Context**
 
-- **Connectivity:** Confirmed working; now moving focus to configuration.
-- **Unity Catalog:**
-
-    - Ongoing discussion about where the **metastore should reside** (shared workspace vs. dedicated workspace).
-    - Chris is building the **Terraform submodules** for Unity Catalog, clusters, compute, permissions, groups, schemas, and volumes.
-    - Current approach: build the code framework first; final design decision will determine exact placement.
-    - Need clarity from Mohammed and Sachin (both absent today) — decision to be finalized Monday.
-- **Workspace & Storage Accounts:**
-
-    - Storage accounts may need **recreation** (due to geo-location and dependencies).
-    - Destroy/recreate cycle may impact **private endpoints**.
-    - CRQ status for workspace deployment needs confirmation (possibly needs a new CRQ if window expired).
-- **Cluster Configuration:**
-
-    - Still pending; unlikely to be completed today.
-    - Priority is **storage accounts** (most disruptive), then framework for Unity Catalog.
-- **Diagnostic Logging:**
-
-    - Raised as missing by Anthony.
-    - Chris clarified **logging to Log Analytics** is already built into deployment templates.
-    - May need further validation on **granular settings**.
-    - Tagging not critical for logging, more relevant for billing/cost monitoring.
+- Discussion centered on SailPoint integration for AIB, focusing on automation of B2B user onboarding, group membership management, attestation, and alignment with the iRequest and ITPAM projects.
+- Current manual processes (inviting B2B users, adding/removing users from Azure groups) would be automated through a SailPoint API plug-in.
 
 * * *
 
-### **Design Considerations**
+### **Constituent Parts of the Integration**
 
-- Unity Catalog should not be tied to dev workspaces — it’s a **shared regional component**.
-- Possible location: **shared “web auth” workspace in identity subscription**.
-- Subscription boundaries mostly matter for billing/RBAC, not environment isolation.
-- Team aligned on avoiding shared services in dev/prod-specific workspaces.
+1. **API Plug-in**
 
-* * *
+    - Automates B2B user invites (currently manual).
+    - Adds/removes users from Azure RBAC groups.
+    - Stores user/group information in SailPoint for lifecycle management.
+2. **iRequest Integration**
 
-### **Next Steps**
+    - New forms for external users and Azure group management.
+    - Updates to the existing Privileged User Request (PUR) form for privileged groups.
+    - Workflow routing based on partner organisation (e.g., Global Bank, Accenture).
+3. **Attestation**
 
-1. **Chris**
+    - Quarterly campaigns managed in SailPoint.
+    - Approvers validate continued access.
+    - Dependent on Infosys team’s setup.
+4. **Dependencies**
 
-    - Continue Terraform development: focus on storage accounts, then Unity Catalog framework.
-    - Validate diagnostic logging settings.
-    - Confirm CRQ status with Ops.
-2. **Team**
-
-    - Revisit Unity Catalog **design decision** on Monday with Mohammed & Sachin present.
-    - Validate best practice docs on Unity Catalog placement (Razmi saved reference to SharePoint).
-    - End-of-day sync between Chris and Lorenzo to check progress.
-3. **Future Work**
-
-    - Configure Unity Catalog (once placement confirmed).
-    - Deploy clusters and compute.
-    - Review logging/monitoring strategy once base infra stabilizes.
+    - External database being built by ITPAM project.
+    - Forms and orchestration require that database.
 
 * * *
 
-✅ **Overall:** Progressing well with Terraform modules. Design decision on Unity Catalog placement is the key blocker until Monday. Focus today and over the weekend will be on storage accounts and framework completion.
+### **Options Discussed**
+
+**Option 1 – Internal API & Attestation Only**
+
+- Build/test API plug-in internally (no iRequest engagement).
+- Store identities in SailPoint and allow Infosys to run attestation.
+- Deliverable: proof API works + attestation readiness.
+- **Pros**: Simple, limited scope.
+- **Cons**: Nothing live in production; no iRequest integration.
+
+**Option 2 – Full Build Ready for iRequest (Production)**
+
+- Put API into production.
+- Work with iRequest (Kenny’s team) so forms can go live once database is available.
+- Includes attestation.
+- **Pros**: End-to-end readiness, aligned with future iRequest.
+- **Cons**: Risk of rework if ITPAM database design or form structure changes.
+
+**Option 3 – Expanded Scope (M365 & Entra Roles)**
+
+- Same as Option 2, but also integrate Microsoft 365 and Entra ID roles via API.
+- Requires additional SME effort and API calls.
+- **Pros**: Bank positioned better long-term; full SailPoint coverage of Microsoft cloud roles.
+- **Cons**: New scope not originally planned; potential over-extension; higher cost/time.
+
+**Option 4 – Pause Further Work**
+
+- Hold off on iRequest integration until ITPAM deliverables are complete.
+- Limited progress (API largely built but not moved forward).
+- **Pros**: Avoids wasted effort if dependencies shift.
+- **Cons**: Delays integration; funding/accrual challenges.
+
+* * *
+
+### **Consensus / Next Steps**
+
+- Options should be **condensed to three clear choices** with a single comparison table:
+
+    - Description
+    - Pros / Benefits
+    - Risks
+    - Financial implications
+- Need financial clarity (Infosys days burnt vs. budget).
+- Review requirements doc (M365 roles marked low priority).
+- Await input from Kamal (budget & PO status).
+- Likely direction: **Options 1–2 are the real choices; Option 3 adds scope, Option 4 is pause**.
+
+* * *
+
+✅ **In short**:  
+The team is deciding between delivering a limited API + attestation pilot (Option 1), full readiness for iRequest integration (Option 2), or expanding into extra Microsoft roles (Option 3). Option 4 (pause) is possible but not preferred. The group leaned toward simplifying the choices and preparing a pros/cons/finance comparison table for stakeholders.
