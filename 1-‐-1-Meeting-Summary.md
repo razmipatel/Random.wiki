@@ -1,57 +1,53 @@
-### **Purpose of the Call**
+### **Key Updates**
 
-- Prep session to clarify requirements for an upcoming deeper workshop on Databricks CI/CD ("Dabs").
-- Goal: Understand current environment, challenges, and expectations to tailor next session.
+- **Unity Catalog Module Progress**
 
-* * *
+    - Chris is building a Terraform submodule for Unity Catalog, including prerequisites and configuration.
+    - Testing ongoing in his lab; functionality confirmed but pending clarity on exact configuration needs.
+    - Concern raised: Unity Catalog placement and configuration could delay progress if not clarified.
+- **Storage Accounts & Containers**
 
-### **Key Points Discussed**
+    - Discussion on separating **non-prod** (Dev/Test) and **prod** storage accounts.
+    - Agreement that:
 
-1. **Current Setup & Tools**
+        - Non-prod will host **Dev & Test** containers.
+        - Prod will have its own storage account with **Prod-only** container(s).
+    - Clarified that automatically created storage accounts (Databricks-managed) will exist alongside custom accounts for data segregation.
+    - Action: Chris to share storage account names for documentation.
+- **Unity Catalog Location**
 
-    - Team currently uses **Bitbucket** as Git provider.
-    - Previous experience in **Azure DevOps**, but not used in this project.
-    - **Terraform** is used for infrastructure provisioning.
-    - CI/CD pipelines leverage **Jenkins (on-prem)** and **CloudBees (AWS SaaS)**.
-    - Networking: CloudBees already VPN-connected into tenant.
-2. **Use Cases**
+    - Ongoing debate about whether Unity Catalog should reside in the **Identity subscription** (like WebAuth).
+    - Rationale: It’s an IAM component managing permissions, so it should sit in Identity subscription for consistency and resilience.
+    - General agreement to proceed with this design, pending expert confirmation.
+    - Chris suggested consulting Muhammad or a Databricks SME (e.g., Camille from Avanade) for validation.
+- **Networking / IP Addressing**
 
-    - Focus on **MLOps (model productionisation)** and **Data Engineering pipelines**.
-    - Need guidance on best practices for **moving files/models across environments** with Databricks.
-    - Propensity models currently deployed; not fraud models.
-3. **Requirements & Gaps**
+    - Issue with **WebAuth workspace** subnets:
 
-    - Clarification needed on **Terraform vs Databricks capabilities**:
+        - Current setup uses large subnets (e.g., /23, /25), which is wasteful since the workspace doesn’t host clusters.
+        - Proposal: request much smaller ranges (e.g., /28) for WebAuth workspace in the Identity subscription.
+        - Larger ranges can then be reallocated to the Test workspace, which needs more IPs.
+    - Agreement to document and request this change formally.
+- **Configuration Requirements**
 
-        - What is provisioned via Terraform (e.g., workspace creation) vs what can be managed directly in Databricks.
-    - Best practices for **multiple workspaces**:
+    - Public network access must be **disabled** for storage accounts.
+    - **Private endpoints** required.
+    - **GRS-LRS replication** to be enabled.
+- **Next Steps**
 
-        - Service Principal setup (Entra ID vs Databricks-specific).
-    - Understanding differences between **infra pipelines vs ML pipelines**.
-    - Clarification of **two Jenkins instances** in use and future standardisation (likely CloudBees).
-    - Future concern: connectivity for **serverless compute/model serving** (not in current scope, but flagged for later phases).
-4. **Training Needs**
+    - Chris to continue Unity Catalog implementation under current assumptions.
+    - Sachin to request revised IP address ranges (/28) for WebAuth workspace.
+    - Team to update architecture documentation with:
 
-    - Some team members (e.g., Junior) lack prior exposure to Databricks CI/CD.
-    - Action: complete **Databricks CI/CD training** before next session.
-    - This will help make follow-up sessions more effective and specific.
-
-* * *
-
-### **Next Steps / Actions**
-
-- **Junior** to complete Databricks CI/CD training this week.
-- **Follow-up workshop** scheduled for **Friday next week (around 11–12pm)**, focused on:
-
-    - Databricks CI/CD overview.
-    - Terraform vs Databricks scope clarification.
-    - Service Principal best practices across multiple workspaces.
-    - MLOps pipeline considerations.
-- Infrastructure team to prepare guidance on:
-
-    - “What is possible via Terraform vs Databricks UI.”
-    - Networking/Service Principal requirements.
+        - Storage account names (Landing Zone, Data Plane, Unity Catalog).
+        - Container structure (Dev, Test, Prod).
+        - Networking changes and design assumptions.
+    - CRQ already raised and updated for related work.
+    - Follow-up catch-up meeting scheduled for 2:30–3:00 PM.
 
 * * *
 
-✅ **In summary**: The team is at an early stage with Databricks CI/CD. They use Bitbucket, Terraform, and CloudBees but need clarity on workspace/service principal setup, Terraform boundaries, and Databricks-specific CI/CD best practices. Training will be completed this week, and a follow-up workshop is booked to dive deeper into implementation.
+✅ **Overall Direction**:
+
+- Proceed with Unity Catalog in Identity subscription, private endpoints enforced, and revised IP subnetting for WebAuth.
+- Await SME confirmation (Muhammad/Camille) but continue development/testing in parallel.
