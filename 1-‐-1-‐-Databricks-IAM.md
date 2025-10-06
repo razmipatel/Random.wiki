@@ -97,3 +97,91 @@
 
 > 
 > Think: “Actual datasets and executable artifacts your jobs use.”
+
+
+# Summary (Databricks IAM – Data Landing Zone)
+
+- **Interim model:** Grant access to **Azure Blob Storage containers** via **Entra ID (Azure AD) groups** enabled with **PIM (eligible → activate when needed)**.
+- **Current resources:**
+
+    - **Non-Prod:** `sadnalznpdneu001` (container `dna-landing-zone`) *(note: DR/secondary listed as `sadbrdnalznpdneu001`)*
+    - **Prod:** `sadnalzprdneu001` (container `dna-landing-zone`)
+    - Required role at data path: **Storage Blob Data Contributor**.
+- **Future state:** Jenkins-driven, policy-as-code RBAC provisioning (no manual assignments), with approvals and drift detection.
+
+* * *
+
+## 1) Scope
+
+Covers Databricks access to the **Data Landing Zone** Blob containers for **Dev/Test (Non-Prod)** and **Prod**, using Entra ID groups + PIM now, and CI/CD (Jenkins) later.
+
+* * *
+
+## 2) Resource Inventory (to be completed)
+
+| Env | Subscription | Resource Group | Storage Account | Container | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Non-Prod | **&lt;SUB-NP-NAME or ID&gt;** | **&lt;RG-NP-NAME&gt;** | `sadnalznpdneu001` *(plus `sadbrdnalznpdneu001` if applicable)* | `dna-landing-zone` | Assign at **container** scope |
+| Prod | **&lt;SUB-PROD-NAME or ID&gt;** | **&lt;RG-PROD-NAME&gt;** | `sadnalzprdneu001` | `dna-landing-zone` | Assign at **container** scope |
+
+> 
+> **Action:** Fill in subscription and resource group names/IDs.
+
+* * *
+
+## 3) Entra ID Groups (with PIM)
+
+**Naming (proposed):** `GRP-{Platform}-DLZ-{Env}-{Access}`
+
+- *Platform:* `DBX` (Databricks)
+- *Env:* `NP` (Non-Prod), `PRD` (Prod)
+- *Access:* `RW` (read/write to landing container), `RO` (optional, read-only)
+
+| Group Name | Scope (Assignment Target) | Role | PIM Settings |
+| --- | --- | --- | --- |
+| `GRP-DBX-DLZ-NP-RW` | `sadnalznpdneu001` → container `dna-landing-zone` | **Storage Blob Data Contributor** | **Eligible**, MFA + justification, 4–8h activation, 1 approver (Data Platform Lead) |
+| `GRP-DBX-DLZ-PRD-RW` | `sadnalzprdneu001` → container `dna-landing-zone` | **Storage Blob Data Contributor** | **Eligible**, MFA + justification, 2–4h activation, 2 approvers (Data Owner + Security) |
+| *(optional)* `GRP-DBX-DLZ-NP-RO` | Same as above (NP) | **Storage Blob Data Reader** | Eligible, MFA, 4–8h |
+| *(optional)* `GRP-DBX-DLZ-PRD-RO` | Same as above (PRD) | **Storage Blob Data Reader** | Eligible, MFA, 2–4h |
+
+**Membership model (now):**
+
+- Add **Databricks service principals / workspace managed identity** and **data-engineering user groups** into the Entra ID groups above (memberships can also be PIM-eligible if desired).
+
+* * *
+
+## 4) Databricks Access Pattern (interim)
+
+- **Mounts / ABFS access:** Use **workspace managed identity** *or* **service principal** as the identity that accesses storage.
+- That identity becomes a **member** of the appropriate `GRP-DBX-DLZ-*-RW` group → inherits **Storage Blob Data Contributor** at **container** scope.
+- For admin separation, keep **Owner** off storage accounts; restrict to platform team.
+
+> 
+> If using **Unity Catalog** and **External Locations**, prefer granting storage permissions to the **Azure Databricks Access Connector managed identity**; still manage its rights **only** via the Entra ID groups above.
+
+* * *
+
+## 5) PIM Policy (baseline)
+
+- **Assignment type:** *Eligible* (not permanent active).
+- **Activation controls:** MFA + business justification; require ticket ID in reason.
+- **Approval:** NP (single approver), PRD (dual approver).
+- **Duration:** NP ≤ 8h; PRD ≤ 4h.
+- **Access reviews:** Quarterly (NP), Monthly (PRD).
+- **Alerts:** Notify Security if activation &gt; 3 times/week or after-hours in PRD.
+
+* * *
+
+## 6) Jenkins Pipeline – Future State
+
+**Goal:** No click-ops. All RBAC and group memberships are **code-driven**.
+
+- **Source of truth:** IaC repo (e.g., Terraform/Bicep for Azure; directory-as-code for Entra ID groups & memberships).
+- **Pipeline stages:**
+
+    1. **Plan** – validate desired state (subscriptions, RGs, storage, role assignments).
+    2. **Change Advisory** – approval gates (different approvers NP vs PRD).
+    3. **Apply** – create/update **role assignments at container scope** and **group membership**.
+    4. **Post-Apply** – drift check, export evidence (who/what/when) to audit store.
+- **Secrets:** Stored in **Key Vault**, accessed via Jenkins credentials binding.
+- **Guardrails:** Policy checks (e.g., no `Owner` on storage, role scope must be **container** not **account**, PRD requires dual approval).
