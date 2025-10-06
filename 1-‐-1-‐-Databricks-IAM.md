@@ -56,3 +56,44 @@
 - **Access Connector (MI)**: `ac-uc-neu-001` (system-assigned)
 - **Managed Storage Account**: `stiducneu001` (ADLS Gen2) → container/path `uc-managed/`
 - **Attached Workspaces**: `dbw-id-dbr-neu-001`, *(add others as created)*
+
+
+
+## TL;DR
+
+- **Level 1 = Catalogs + Governance objects** (top-level container & access to external data).
+- **Level 2 = Schemas** (folders inside a catalog that group related objects).
+- **Level 3 = Data & code objects** (tables, views, volumes, functions, models).
+
+* * *
+
+### Unity Catalog object model — simplified
+
+**Level 1: Catalogs (plus non-data securables)**
+
+- **Catalogs**: Top-level containers (e.g., `prd_analytics`, `dev_sandbox`) that mirror org or lifecycle boundaries. Permissions are usually set here.
+- **Non-data securables**:
+
+    - **Storage credentials** (how UC authenticates to storage).
+    - **External locations** (named pointers to storage paths).
+
+> 
+> Think: “Which big area of the lake is this, and how do we reach external data?”
+
+**Level 2: Schemas**
+
+- Sub-containers **inside a catalog** that group objects by project/domain (e.g., `curated`, `staging`, `ml`).
+
+> 
+> Think: “Folders within the catalog.”
+
+**Level 3: Data & code objects**
+
+- **Tables**: Managed (lifecycle controlled by UC) or External (data lives elsewhere; UC governs access).
+- **Views**: Saved queries over tables.
+- **Volumes**: Paths in object storage for files (structured or unstructured), managed or external.
+- **Functions**: Reusable logic (e.g., UDFs).
+- **Models**: MLflow models registered as functions for governed serving.
+
+> 
+> Think: “Actual datasets and executable artifacts your jobs use.”
