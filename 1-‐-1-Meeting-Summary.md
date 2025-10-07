@@ -1,61 +1,62 @@
 ### **Key Points**
 
-- **Purpose**: Discussion around configuring a jump box for the DBA team to enable controlled access with appropriate rights.
-- **Accounts & Permissions**:
+1. **Unity Catalog & Metastore**
 
-    - ADM accounts already have local admin rights.
-    - AZZ accounts should only have *standard user logon rights* (not local admin) on the jump box.
-- **Jump Box Strategy**:
+    - Confirmed that the **Metastore is per region** and linked to workspaces.
+    - Unity Catalog can operate in **shared** (default) or **isolation mode**, bound to a specific workspace ID.
+    - Discussion on whether to **separate Unity Catalog deployment** into its own repository for cleaner management, as it’s a central component.
+2. **Permissions & Roles**
 
-    - Teams have designated jump boxes (DBA, Identity, etc.).
-    - Recommendation: at least two jump boxes per team for high availability.
-    - A new management server could potentially be repurposed instead of building a new jump box.
-- **Access Method**:
+    - Grants in Unity Catalog map to Entra ID groups for granular access control.
+    - Existing role mappings from another project will be reused as a starting point.
+    - Need to confirm **which permissions apply to which roles**; a spreadsheet exists in SharePoint with prior mappings (worked on by Rajesh & Protiques).
+3. **Storage Accounts**
 
-    - AZZ accounts connect via RDP to the jump box.
-    - They can run preinstalled tools but cannot install software (no local admin).
-    - Proxy and firewall rules will already allow external connectivity.
+    - Agreement to create a **separate storage account in the Identity subscription** for Unity Catalog.
+    - Storage accounts exist per environment (Dev, Test, Non-Prod, Prod), with some automatically provisioned by Databricks in managed resource groups.
+    - Need **consistent naming conventions and clear labelling** (workspace vs. landing zone vs. Unity Catalog).
+    - Non-Prod will likely have a single shared storage account across Dev/Test.
+4. **Networking / Private Endpoints**
 
-* * *
+    - Currently all private endpoints are in a **single /27 subnet** across environments.
+    - Security concern: this setup mixes resources (workspaces, key vaults, storage accounts) and may create messy firewall rules.
+    - Action: security team to review subnet design for **blast radius & compliance** before proceeding further.
+5. **Development Progress**
 
-### **Group Policy (GPO) Requirements**
+    - Code pushed to Bitbucket; not fully tested yet.
+    - Progress made on understanding deployment structure (clusters, workspaces, Unity Catalog).
+    - Cluster creation is tied to workspace creation and will be added to the Terraform codebase.
+    - Storage accounts to be rebuilt with **ZRS instead of GRS** replication; private endpoints recreated accordingly.
+6. **Work Planning**
 
-- Create a **new GPO** that:
+    - **Today’s plan:**
 
-    - Grants the DBA team’s AZZ accounts the right to *log in locally* as standard users on the DBA jump box.
-    - Does **not** provide local admin rights.
-- Group naming convention:
+        - Add cluster creation to workspace module.
+        - Prepare storage account in Identity subscription.
+        - Rebuild storage accounts with ZRS + private endpoints.
+    - Remaining major task: **Unity Catalog deployment and permissions testing**.
+    - Target: functional build by **Thursday/Friday**, but timeline is **uncertain due to discovery and troubleshooting**.
+7. **Team Dynamics & Meetings**
 
-    - Consistency with existing format → `GPWIN-<team>-M365` (e.g., `GPWIN-DBA-M365`).
-- Server OS versions: Windows Server 2022 targeted.
-
-* * *
-
-### **Process / Tasks**
-
-1. **Create a group** (e.g., `GPWIN-DBA-M365`) to contain the DBA AZZ accounts.
-2. **Populate the group** with the DBA AZZ accounts (list to be provided).
-3. **Raise CRQ/Remedy request** including:
-
-    - Group creation & membership.
-    - GPO creation.
-    - GPO configuration by Windows team (WIZ).
-4. **Task order**:
-
-    - Step 1: Group creation and population.
-    - Step 2: GPO creation.
-    - Step 3: WIZ applies policy settings.
-5. Future changes (new starters, leavers) can be handled via PRs (Permission Requests).
+    - Agreement to **reduce unnecessary daily calls**; one stand-up per day is sufficient.
+    - Additional short syncs can be ad-hoc if blockers arise.
+    - Rajesh’s 10:30 call postponed to Friday—nothing new to demo yet.
 
 * * *
 
-### **Next Actions**
+### **Next Steps / Actions**
 
-- Raise a Remedy CRQ covering both group and GPO creation.
-- Ensure naming conventions align with existing identity and SQL jump box groups.
-- Provide the DBA AZZ account list for inclusion.
-- Share CRQ number with stakeholders once approved.
+- **Chris**:
 
-* * *
+    - Implement cluster deployment with workspaces.
+    - Rebuild storage accounts with ZRS + private endpoints.
+    - Continue Unity Catalog module development.
+- **Team**:
 
-✅ **Outcome**: DBA team will have controlled RDP access to their designated jump box using AZZ accounts (standard users), while ADM accounts retain local admin for installation/updates.
+    - Validate subnet/security design (Sashi + Security team).
+    - Confirm permission mappings (using spreadsheet in SharePoint).
+    - Align on naming conventions and storage account design.
+- **Lorenzo**:
+
+    - Reschedule Rajesh’s review call to Friday.
+    - Coordinate short afternoon syncs only when needed.
