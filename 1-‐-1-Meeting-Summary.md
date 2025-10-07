@@ -1,62 +1,49 @@
-### **Key Points**
+### **Key Discussion Points**
 
-1. **Unity Catalog & Metastore**
+1. **PO Hours Allocation Issue**
 
-    - Confirmed that the **Metastore is per region** and linked to workspaces.
-    - Unity Catalog can operate in **shared** (default) or **isolation mode**, bound to a specific workspace ID.
-    - Discussion on whether to **separate Unity Catalog deployment** into its own repository for cleaner management, as it’s a central component.
-2. **Permissions & Roles**
+    - Two POs exist: one for **120 hours** and another for **160 hours**.
+    - Some hours were logged against the **120-hour PO**, but the work completed should align with the **160-hour PO**.
+    - AIB’s position: No payments have been made yet, so hours should simply be reallocated to the correct PO.
+    - SailPoint’s position: Because the **hourly rates differ between the POs** (first PO discounted, second at a higher rate), moving hours requires a formal process—cancellation amendment, crediting invoices, and possibly creating a new PO.
+    - Agreement: SailPoint will clarify internally with Finance whether a full amendment is necessary, given no invoices have been paid yet.
+2. **Impact on Project Progress**
 
-    - Grants in Unity Catalog map to Entra ID groups for granular access control.
-    - Existing role mappings from another project will be reused as a starting point.
-    - Need to confirm **which permissions apply to which roles**; a spreadsheet exists in SharePoint with prior mappings (worked on by Rajesh & Protiques).
-3. **Storage Accounts**
+    - Concern that administrative delays may pause work if hours need to be restructured into a new PO.
+    - AIB emphasized the need to keep the project moving, even if paperwork must follow.
+3. **Scope of Work per PO**
 
-    - Agreement to create a **separate storage account in the Identity subscription** for Unity Catalog.
-    - Storage accounts exist per environment (Dev, Test, Non-Prod, Prod), with some automatically provisioned by Databricks in managed resource groups.
-    - Need **consistent naming conventions and clear labelling** (workspace vs. landing zone vs. Unity Catalog).
-    - Non-Prod will likely have a single shared storage account across Dev/Test.
-4. **Networking / Private Endpoints**
+    - **160-hour PO** scope:
 
-    - Currently all private endpoints are in a **single /27 subnet** across environments.
-    - Security concern: this setup mixes resources (workspaces, key vaults, storage accounts) and may create messy firewall rules.
-    - Action: security team to review subnet design for **blast radius & compliance** before proceeding further.
-5. **Development Progress**
+        - Complete test case testing (error resolution pending).
+        - Reconfigure OU plug-in.
+        - Pass application name via plug-in (remove hardcoding).
+        - Debug group aggregation errors.
+    - **120-hour PO** scope:
 
-    - Code pushed to Bitbucket; not fully tested yet.
-    - Progress made on understanding deployment structure (clusters, workspaces, Unity Catalog).
-    - Cluster creation is tied to workspace creation and will be added to the Terraform codebase.
-    - Storage accounts to be rebuilt with **ZRS instead of GRS** replication; private endpoints recreated accordingly.
-6. **Work Planning**
+        - Deploy new connector for B2B provisioning and certification.
+        - Extend schema for connector to read entitlements.
+        - Clean up PowerShell scripts and remove customisations now covered out-of-the-box.
+        - Estimated 14 extra hours may be required due to deploying a new Entra connector.
+    - Dependencies noted on **IT PAM / I-Request integration**, which may delay parts of the 160-hour scope until later in the year.
+4. **Action Items**
 
-    - **Today’s plan:**
+    - SailPoint to:
 
-        - Add cluster creation to workspace module.
-        - Prepare storage account in Identity subscription.
-        - Rebuild storage accounts with ZRS + private endpoints.
-    - Remaining major task: **Unity Catalog deployment and permissions testing**.
-    - Target: functional build by **Thursday/Friday**, but timeline is **uncertain due to discovery and troubleshooting**.
-7. **Team Dynamics & Meetings**
+        - Confirm with Finance the **actual process** required to reallocate hours (prepaid vs. post-delivery billing).
+        - Provide **step-by-step documentation** of the admin process.
+        - Share a **clear scope breakdown** for both POs, including any additional required hours.
+    - AIB to:
 
-    - Agreement to **reduce unnecessary daily calls**; one stand-up per day is sufficient.
-    - Additional short syncs can be ad-hoc if blockers arise.
-    - Rajesh’s 10:30 call postponed to Friday—nothing new to demo yet.
+        - Review SailPoint’s proposed process once received.
+        - Decide internally whether to proceed with the reallocation or keep billing as-is.
+        - Ensure project planning considers dependencies and avoids delays.
 
 * * *
 
-### **Next Steps / Actions**
+### **Overall Outcome**
 
-- **Chris**:
-
-    - Implement cluster deployment with workspaces.
-    - Rebuild storage accounts with ZRS + private endpoints.
-    - Continue Unity Catalog module development.
-- **Team**:
-
-    - Validate subnet/security design (Sashi + Security team).
-    - Confirm permission mappings (using spreadsheet in SharePoint).
-    - Align on naming conventions and storage account design.
-- **Lorenzo**:
-
-    - Reschedule Rajesh’s review call to Friday.
-    - Coordinate short afternoon syncs only when needed.
+- Both sides aligned that **hours are currently logged against the wrong PO** and need correction.
+- AIB views this as a simple admin fix; SailPoint flagged contractual and finance implications due to **different hourly rates** and **PO structure**.
+- Next step hinges on SailPoint Finance clarifying the billing process and required paperwork.
+- Agreement to document scopes and hours more clearly going forward to avoid confusion.
