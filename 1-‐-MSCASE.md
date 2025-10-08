@@ -1,13 +1,12 @@
-Hi Gordon,
+Hi Andy,
 
-A decision has been made to continue with the existing pattern — that is, using the **on-premises jump servers** for AKS access.
+I spoke with Frank, and we agreed that the WebAuth workspace should be hosted in the Identity subscription. This aligns with our ELZ design, where all identity and governance-related components—including Unity Catalog—are centralized.
 
-To proceed, the respective team will need to:
+Given that a single Entra ID tenant can only support one Databricks account, this setup also future-proofs deployments across multiple subscriptions, ensuring consistent governance and simplified management.
 
-1. **Request two virtual machines** through **iRequest**, and
-2. **Raise a CRQ** to have the appropriate **GPOs** created, enabling the team to log in to these servers using their **AZZ account** via the **RDP option in CyberArk**.
+Additionally, hosting Unity Catalog in the Identity subscription positions us well for potential integration with Microsoft Purview for metadata scanning and lineage.
 
-This approach aligns with the current approved access model for AKS environments. The decision will, however, be **revisited next year** when the **Desktop as a Service project** commences, as that initiative will explore **Azure Virtual Desktop or alternative access solutions**.
+For any cost management or reporting, we can manage this through tagging across subscriptions.
 
-Kind regards,  
+Best regards,
 Razmi
