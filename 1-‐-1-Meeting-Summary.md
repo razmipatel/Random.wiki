@@ -1,49 +1,51 @@
-### **Key Discussion Points**
+### 🔑 Key Points Discussed
 
-1. **PO Hours Allocation Issue**
+1. **Unity Catalog & Metastore**
 
-    - Two POs exist: one for **120 hours** and another for **160 hours**.
-    - Some hours were logged against the **120-hour PO**, but the work completed should align with the **160-hour PO**.
-    - AIB’s position: No payments have been made yet, so hours should simply be reallocated to the correct PO.
-    - SailPoint’s position: Because the **hourly rates differ between the POs** (first PO discounted, second at a higher rate), moving hours requires a formal process—cancellation amendment, crediting invoices, and possibly creating a new PO.
-    - Agreement: SailPoint will clarify internally with Finance whether a full amendment is necessary, given no invoices have been paid yet.
-2. **Impact on Project Progress**
+    - A single **Unity Catalog metastore** is required **per region**.
+    - The **metastore storage account** will be hosted in the **identity subscription**.
+    - Only **metadata** will be stored in the metastore; **actual data** will remain in separate **data plane storage accounts** (Dev, Test, Prod).
+    - Workspaces link to the Unity Catalog via the **Databricks control plane** – no need for additional private endpoints.
+2. **Networking & Subnet Design**
 
-    - Concern that administrative delays may pause work if hours need to be restructured into a new PO.
-    - AIB emphasized the need to keep the project moving, even if paperwork must follow.
-3. **Scope of Work per PO**
+    - Current design:
 
-    - **160-hour PO** scope:
+        - **Host subnet** = `/25` (≈121 IPs).
+        - **Container subnet** = `/23` (larger, more IPs).
+    - Concern raised:
 
-        - Complete test case testing (error resolution pending).
-        - Reconfigure OU plug-in.
-        - Pass application name via plug-in (remove hardcoding).
-        - Debug group aggregation errors.
-    - **120-hour PO** scope:
+        - Each cluster may consume **two subnets**; risk of IP exhaustion if too many clusters scale up.
+        - Best practice often suggests **keeping host and container subnet sizes consistent** (both `/25` or `/23`) to avoid constraints.
+    - Team’s rationale for different sizes: **containers require more IPs than VMs**, so container subnet was kept larger.
+3. **Cluster & IP Consumption**
 
-        - Deploy new connector for B2B provisioning and certification.
-        - Extend schema for connector to read entitlements.
-        - Clean up PowerShell scripts and remove customisations now covered out-of-the-box.
-        - Estimated 14 extra hours may be required due to deploying a new Entra connector.
-    - Dependencies noted on **IT PAM / I-Request integration**, which may delay parts of the 160-hour scope until later in the year.
-4. **Action Items**
+    - Estimate: up to **27–30 clusters** max, even in production.
+    - Whether this design holds depends on **cluster size (small/medium/large)** and IP demand.
+    - Agreement to review official Databricks documentation to confirm sizing guidance.
+4. **Connectivity & Security**
 
-    - SailPoint to:
+    - **On-prem traffic** flows via **ExpressRoute → Azure Firewall → target services**.
+    - **Secure Cluster Connectivity (SCC)** with **Private Link** is the only required path between Databricks workspaces and control plane.
+    - **WebAuth Private Link Service** is used for **SSO authentication**.
+    - No direct workspace-to-control-plane connections beyond SCC.
+5. **Data Access via Unity Catalog**
 
-        - Confirm with Finance the **actual process** required to reallocate hours (prepaid vs. post-delivery billing).
-        - Provide **step-by-step documentation** of the admin process.
-        - Share a **clear scope breakdown** for both POs, including any additional required hours.
-    - AIB to:
+    - **External locations** are used to link schemas in Unity Catalog to actual data in separate storage accounts.
+    - Access control depends on what data is stored where:
 
-        - Review SailPoint’s proposed process once received.
-        - Decide internally whether to proceed with the reallocation or keep billing as-is.
-        - Ensure project planning considers dependencies and avoids delays.
+        - Shared data → placed in shared metastore storage account.
+        - Environment-specific data → placed in respective environment storage (Dev/Test/Prod).
+    - Unity Catalog handles **metadata permissions**, not bulk data storage.
 
 * * *
 
-### **Overall Outcome**
+### ✅ Outcomes / Agreements
 
-- Both sides aligned that **hours are currently logged against the wrong PO** and need correction.
-- AIB views this as a simple admin fix; SailPoint flagged contractual and finance implications due to **different hourly rates** and **PO structure**.
-- Next step hinges on SailPoint Finance clarifying the billing process and required paperwork.
-- Agreement to document scopes and hours more clearly going forward to avoid confusion.
+- The architecture generally **follows best practices**.
+- Need to **validate subnet sizing strategy** with Databricks documentation.
+- Confirmed:
+
+    - **Only metadata** in Unity Catalog metastore.
+    - **Actual data** remains in separate storage accounts.
+    - **Connectivity to Unity Catalog is via control plane**, so no explicit endpoints needed.
+- Team to **share documentation** for subnet and cluster IP allocation best practices.
