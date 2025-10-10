@@ -1,25 +1,10 @@
-### **Weekly Design Call – Summary**
+Hi Team,
 
-- **Identity HLD** reviewed by Frank; only minor updates needed.
-- **Purview Subscription**:
+Following our discussion this morning and Marcelo’s point about placement, I reviewed the Microsoft Cloud Adoption Framework guidance on **Data Management Landing Zones**. The reference architecture suggests placing **Databricks Unity Catalog** alongside **Microsoft Purview** within the **Data Management Landing Zone subscription** — as both are data governance services.
 
-    - New subscription planned (West Europe due to policy restrictions).
-    - Managed by Cloud Ops; will sit under MG landing zones.
-    - Funding from Microsoft for OneDrive scans.
-- General discussion on Azure outage (Front Door downtime).
-- Other streams: SailPoint has limited progress; Splunk on hold; AIB LLD approved.
-- Connectivity and DNS changes under review; awaiting updates.
+Since we don’t yet have a dedicated Data Management Landing Zone, our current decision to host Unity Catalog in the **Identity subscription** remains pragmatic — given it currently serves as our governance and IAM boundary. This ensures centralized control until a proper data management subscription is established.
 
-* * *
+Once the Data Landing Zone is in place, we can revisit the design and align Unity Catalog and Purview under that structure for consistency with CAF principles.
 
-### **Databricks Deployment Call – Summary**
-
-- **Deployment approach**: Fast-track → building directly in DNA Prod subscription (dev/test inside prod).
-- **WebAuth Workspace & Unity Catalog**:
-
-    - Needed for SSO and metadata management.
-    - Proposal to place them in **Identity subscription** for reuse across regions/subscriptions.
-    - Debate: Andy Duggan questioned whether these should sit in workload vs. platform subs.
-    - Security review requested; Databricks SMEs (Camille, consultants) support Identity placement.
-- Decision to document **Option A (Identity subscription)** vs **Option B (Workload subscription)** with pros/cons.
-- Outstanding issues: Terraform/Jenkins pipeline fixes; deployment dependencies still being resolved.
+Kind regards,  
+**Razmi**
