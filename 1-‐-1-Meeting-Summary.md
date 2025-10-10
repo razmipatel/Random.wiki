@@ -1,51 +1,42 @@
-### 🔑 Key Points Discussed
+### **Key Updates**
 
-1. **Unity Catalog & Metastore**
+- **Team Changes**:
 
-    - A single **Unity Catalog metastore** is required **per region**.
-    - The **metastore storage account** will be hosted in the **identity subscription**.
-    - Only **metadata** will be stored in the metastore; **actual data** will remain in separate **data plane storage accounts** (Dev, Test, Prod).
-    - Workspaces link to the Unity Catalog via the **Databricks control plane** – no need for additional private endpoints.
-2. **Networking & Subnet Design**
+    - Mohammed is on extended sick leave.
+    - **Kailas** and **Vinod** introduced to the team. Both bring strong Databricks and cloud/infra experience.
+- **HLD/LLD Progress**:
 
-    - Current design:
+    - Several team members (Raj, Sachin, Pratik, Rasmi, Satyendra) are updating HLDs/LLDs, storage account documentation, and network diagrams.
+    - Work ongoing to align formats and validate security controls.
+- **Storage & Identity Discussions**:
 
-        - **Host subnet** = `/25` (≈121 IPs).
-        - **Container subnet** = `/23` (larger, more IPs).
-    - Concern raised:
+    - Open question on **where to place Unity Catalog & WebAuth workspace** (Identity subscription vs workload subscription).
+    - Alignment suggested with how **Purview** is positioned (governance service → Identity subscription). Further review needed at CFDF.
+- **Networking/Deployment**:
 
-        - Each cluster may consume **two subnets**; risk of IP exhaustion if too many clusters scale up.
-        - Best practice often suggests **keeping host and container subnet sizes consistent** (both `/25` or `/23`) to avoid constraints.
-    - Team’s rationale for different sizes: **containers require more IPs than VMs**, so container subnet was kept larger.
-3. **Cluster & IP Consumption**
+    - Network addresses sorted, private endpoints configured.
+    - Missing items: WebAuth workspace & Unity Catalog storage in the Identity subscription.
+    - Deployment checks underway.
+- **Security**:
 
-    - Estimate: up to **27–30 clusters** max, even in production.
-    - Whether this design holds depends on **cluster size (small/medium/large)** and IP demand.
-    - Agreement to review official Databricks documentation to confirm sizing guidance.
-4. **Connectivity & Security**
+    - Security controls (esp. ADLS & storage policies) under review; ~40 controls need validation.
+    - SCIM vs new Databricks auto identity management clarified—no SCIM required.
+- **Next Steps**:
 
-    - **On-prem traffic** flows via **ExpressRoute → Azure Firewall → target services**.
-    - **Secure Cluster Connectivity (SCC)** with **Private Link** is the only required path between Databricks workspaces and control plane.
-    - **WebAuth Private Link Service** is used for **SSO authentication**.
-    - No direct workspace-to-control-plane connections beyond SCC.
-5. **Data Access via Unity Catalog**
-
-    - **External locations** are used to link schemas in Unity Catalog to actual data in separate storage accounts.
-    - Access control depends on what data is stored where:
-
-        - Shared data → placed in shared metastore storage account.
-        - Environment-specific data → placed in respective environment storage (Dev/Test/Prod).
-    - Unity Catalog handles **metadata permissions**, not bulk data storage.
+    - Call next week to align on HLD/LLD.
+    - Short paper needed on storage account/ADLS integration with Medano architecture.
+    - Security team to review placement of Unity Catalog/WebAuth.
+    - Follow-up call with **Chris** today (though unwell, will join briefly).
+    - Due diligence call with **Camille** later today, similar to previous Databricks review.
 
 * * *
 
-### ✅ Outcomes / Agreements
+### **Tone & General Observations**
 
-- The architecture generally **follows best practices**.
-- Need to **validate subnet sizing strategy** with Databricks documentation.
-- Confirmed:
+- Positive feedback: Stakeholders now see the team as “on the ball” after initial bumps.
+- Collaboration across architecture, engineering, and security teams improving.
+- Open discussions on governance and future-proofing decisions.
 
-    - **Only metadata** in Unity Catalog metastore.
-    - **Actual data** remains in separate storage accounts.
-    - **Connectivity to Unity Catalog is via control plane**, so no explicit endpoints needed.
-- Team to **share documentation** for subnet and cluster IP allocation best practices.
+* * *
+
+✅ **Overall Position**: Team progressing well on HLD/LLD updates, security validations, and addressing missing pieces (Unity Catalog/WebAuth). Next calls with Chris and Camille expected to solidify design choices and prevent gaps.
