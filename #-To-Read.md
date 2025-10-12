@@ -4,4 +4,4 @@ https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-optimi
 
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-copilot-ai-security
 
-AIB has relied on Microsoft Entra ID for many years as the core identity platform underpinning Microsoft 365 and other Microsoft services. Entra ID also serves as the enterprise authentication provider for our SaaS ecosystem, enabling single sign-on, consistent Conditional Access enforcement, and centralized governance across cloud applications.
+“Microsoft Entra ID (formerly Azure Active Directory) is Azure’s native identity provider (IdP). AIB has relied on Entra ID for many years as the core identity platform for Microsoft 365 and other Microsoft services, and as the enterprise IdP for Azure services and AIB’s SaaS ecosystem—enabling single sign-on (SSO), consistent Conditional Access, and centralised governance across cloud applications.”
