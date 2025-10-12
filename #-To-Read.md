@@ -4,4 +4,4 @@ https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-optimi
 
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-copilot-ai-security
 
-Privileged Access Management (PAM). Centralises control of elevated identities and sessions. At AIB, CyberArk vaults and rotates credentials and brokers/records admin sessions, working with Entra ID PIM to deliver JIT elevation with PingID MFA, approvals, and justification.
+Continuous Access Evaluation (CAE) — Entra capability that reevaluates access in near real-time on critical events (e.g., password reset, account disablement, network change).
