@@ -4,5 +4,4 @@ https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-optimi
 
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-copilot-ai-security
 
-
-Custom RBAC roles are not used by default; any exception requires a documented control gap, security review, and ARB approval.
+AIB has relied on Microsoft Entra ID for many years as the core identity platform underpinning Microsoft 365 and other Microsoft services. Entra ID also serves as the enterprise authentication provider for our SaaS ecosystem, enabling single sign-on, consistent Conditional Access enforcement, and centralized governance across cloud applications.
