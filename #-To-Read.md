@@ -21,3 +21,6 @@ Continuous Access Evaluation (CAE) — Entra capability that reevaluates access 
 Protect Data with Enhanced Security Add-On | Databricks
 
 Databricks' Enhanced Security and Compliance Add-On simplifies meeting security and regulatory requirements with advanced monitoring and compliance features.
+
+
+<img width="1307" height="598" alt="image" src="https://github.com/user-attachments/assets/9837be7d-5936-481f-8816-16514ed1b79a" />
