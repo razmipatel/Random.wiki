@@ -89,4 +89,61 @@ The meeting concluded with agreement to:
 
 - Proceed with **Option 2 + Option 3**, prioritising **attestation automation** via SailPoint integration.
 - Treat **Q1 2026** as the delivery target, contingent on resource retention and inter-team coordination.
-- Focus on producing a **documented, actionable plan** as evidence for governance readiness and programme reporting.
+- Focus on producing a **documented, actionable plan** as evidence for governance readiness and programme reporting.## **ailPoint Integration – Executive Summary**
+
+### **Objective**
+
+Enable automated **attestation and governance of privileged access** across Azure, Entra ID, and Microsoft 365 via SailPoint integration.
+
+* * *
+
+### **Current Status**
+
+| **Area** | **Status** | **Notes** |
+| --- | --- | --- |
+| Identity Governance & Administration (IGA) | 🟠 *Amber* | Manual attestation scripts in use; automation planned via SailPoint |
+| Azure & Entra ID Role Attestation | 🟢 In Progress | Automation proven in Dev; production connector pending |
+| M365 Role Attestation | 🟢 Automated | Live in production; minor role coverage gaps |
+| iRequest ↔ SailPoint Integration | 🔵 Dependency | Requires IT PAM integration touchpoints and new request forms |
+
+* * *
+
+### **Key Dependencies**
+
+- **Infosys:** Attestation build and deployment
+- **KTSL / Service Engineering:** iRequest form and workflow build-out
+- **SailPoint Professional Services:** Custom API plugin
+- **IT PAM Project:** Delivers integration layer for iRequest ↔ SailPoint
+- **Cloud Foundations:** Overall delivery lead and governance coordination
+
+* * *
+
+### **Risks & Issues**
+
+- **Resource continuity:** Key SMEs (Razmi, Command) may roll off before Q1 2026
+- **Complex inter-team dependencies** between Cloud Foundations, IT PAM, and KTSL
+- **Historical delivery challenges** from prior integration attempts
+- **Programme visibility:** Requires formal plan for CCF readiness evidence
+
+* * *
+
+### **Next Steps**
+
+1. **Finalize Implementation Plan** (Command & Razmi)
+
+    - Define scope, roles, dependencies, and Q1 2026 milestones
+2. **Align Delivery Ownership** with Infosys, KTSL, and SailPoint PS
+3. **Review with Colm and Programme Leadership**
+4. **Update CCF Checklist** to reflect agreed plan and risk mitigations
+5. **Follow-up Meeting:** Validate plan and readiness by **3 Nov 2025**
+
+* * *
+
+### **Target Outcome**
+
+By **Q1 2026**, achieve:
+
+- Automated attestation for Azure RBAC & Entra ID roles
+- Full governance integration with SailPoint
+- CCF IGA status → 🟢 Green
+- Improved compliance and operational efficiency across privileged access reviews
