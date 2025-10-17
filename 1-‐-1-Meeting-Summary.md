@@ -1,126 +1,126 @@
-## **Summary of Weekly SailPoint Call**
+### 🧩 **Purpose of the Call**
 
-### **1. Context and Objectives**
-
-- The meeting reviewed progress on the **SailPoint development work** for:
-
-    - **B2B account creation and provisioning**
-    - **Attestation process improvements**
-    - **Replacement of the existing connector with a new one**
-- **Nick Johnson’s handover**: Luke has stepped in to backfill delivery responsibilities previously managed by Nick.
+To review the **status, timelines, and next steps** for ongoing SailPoint IdentityIQ (IIQ) development activities — primarily the **Entra ID connector plug-in**, **application merging**, and **certification campaign design** — as well as to align on **PO hours**, **invoicing**, and **release planning**.
 
 * * *
 
-### **2. Current Status**
+### 🔑 **Key Discussion Points**
 
-- **Development Lead:** Bhavna
+#### 1. **Development Progress & Pending Work**
 
-    - Most provisioning-related custom plugin work is completed, including:
+- **Plugin Testing**:
 
-        - B2B provisioning
-        - Azure and Mobile4 RBAC groups
-        - Entra roles and standard groups (e.g., Defender)
-    - **Outstanding tasks:**
+    - Minor work (~8 hours) remaining for testing and documentation of the new plug-in.
+    - Expected completion: **next week (mid–late October)**.
+- **Hardcoded App Name Issue**:
 
-        - M365 roles provisioning
-        - Aggregation work in preparation for attestation testing.
-- **Testing Environment:** Development environment (Dev) in use for integration and initial testing.
-- **Access:** Developer access to storage and databases confirmed.
+    - Currently hardcoded; needs to be passed dynamically from config.
+    - Considered **low priority** and deferred for now.
+- **Plugin Merging (Two Applications)**:
 
-* * *
+    - Need to **merge existing “AD” and new “Entra ID” connectors**.
+    - The AD connector uses PowerShell scripts to aggregate entitlements; Entra ID connector does not.
+    - Tasks:
 
-### **3. Requirements and Dependencies**
-
-- **Requirements:**
-
-    - Drafted but **not yet finalized or signed off**.
-    - Inputs required from multiple teams:
-
-        - **Governance (Sean and Jay)** – attestation requirements.
-        - **Project/IRequest (Kenny’s team)** – provisioning and approval workflows.
-        - **Infosys team** – integration details and API alignment.
-    - There’s concern that Bhavna is developing with **placeholders** due to incomplete requirements.
-- **Dependency on I-Request Project:**
-
-    - Integration expected **next year** due to IT PAM project timeline delays.
-    - SailPoint work will proceed independently, with **API readiness** for future I-Request integration.
+        - Move and test PowerShell aggregation scripts.
+        - Clean up redundant scripts (Razmi to review/advise).
+    - Estimated effort: **~5 days**.
 
 * * *
 
-### **4. Key Technical Points**
+#### 2. **Certification Campaigns**
 
-- **Connector Replacement:**
+- **With Provisioning Turned Off**:
 
-    - New connector to replace existing app in SailPoint for provisioning and attestation.
-    - Migration will include workflows from the current app.
-- **Aggregation Logic:**
+    - Focus on aggregation and running certifications only.
+    - Minimal complexity; estimated **5 days**.
+- **With Provisioning Turned On**:
 
-    - Most entitlement aggregation will work **out-of-the-box**.
-    - **Custom PowerShell scripts** required only for:
-
-        - PIM-enabled groups
-        - M365 role groups
-- **Testing Plan:**
-
-    - Dev → Pre-Prod → Prod progression.
-    - Some requirements can only be validated in Pre-Prod.
+    - Complex — involves rules for revocation of roles and groups, plus PowerShell integration.
+    - Requires custom “before provisioning” rule to differentiate certification-driven revocations.
+    - **Estimated 3 weeks**, possibly longer due to multiple scenarios and dependencies.
 
 * * *
 
-### **5. Timelines and Resource Considerations**
+#### 3. **Microsoft 365 (M365) Integration**
 
-- **Development Timeline:**
+- **Current State**:
 
-    - Estimated **4–6 weeks** for full connector development, testing, and migration.
-- **Target Dates:**
-
-    - Aim to complete development by **end of November**.
-    - **Production deployment** may move to **early December or early next year**, depending on testing outcomes.
-- **Budget & PO:**
-
-    - Existing PO includes **~200 forecasted hours**, with ~65 hours used.
-    - 5 days of SailPoint Professional Services previously forecasted for integration into Access Reviews may still be required post-development.
+    - Some groups handled natively.
+    - **Compliance roles** require PowerShell for aggregation and provisioning.
+- Razmi to provide PowerShell scripts for provisioning/deprovisioning of compliance roles.
+- Complexity due to mixed entitlement sources — may extend beyond current 3-week estimate.
 
 * * *
 
-### **6. Risks and Issues**
+#### 4. **Timeline & Release Strategy**
 
-| **Risk/Issue** | **Impact** | **Mitigation** |
+- Developer working **part-time (~2 hours/day)**; timelines to extend accordingly.
+- Constraints:
+
+    - **AIB service protection period (Nov–Dec)**.
+    - Potential **resource changes** in programme team.
+- **Two release options discussed**:
+
+    1. **Split Release**
+
+        - First release: Read-only (aggregation, certifications only).
+        - Second release: Full provisioning integration (next year).
+        - Pros: Enables attestation earlier.
+        - Cons: Doubles test/release effort for both Bavana and Infosys.
+    2. **Single Combined Release**
+
+        - Simplifies deployment but defers automation benefits.
+- **Decision pending** AIB’s internal review (target: end of next week or early following week).
+
+* * *
+
+#### 5. **POs, Effort, and Invoicing**
+
+- **PO1 (180 hours)**: 27.5 hours used.
+- **PO2 (160 hours)**: ~11.5 hours used (testing hours not yet added).
+- Some unplanned additional work (especially around application merging) requires **extra hours / new PO**.
+- Bavana to:
+
+    - Recalculate and issue **updated quote** for additional effort.
+    - Clarify overlap and ensure effort mapping to correct PO.
+- AIB to:
+
+    - Review PO utilisation and **confirm payment schedule**.
+    - **Invoice due dates passed** (4th & 9th October); need confirmation to avoid work stoppage.
+
+* * *
+
+#### 6. **Action Items & Next Steps**
+
+| **Action** | **Owner** | **Due/Notes** |
 | --- | --- | --- |
-| Requirements not finalized | Development rework or missed functionality | Urgent workshop to finalize and sign-off |
-| Dependencies on I-Request project | Integration delay | Proceed independently, design APIs for future connection |
-| Resource availability (Bhavna) | Development delay | Confirm access and workload priorities |
-| Budget alignment | Possible shortfall | Reassess effort forecast once requirements are finalized |
-| Overlapping assumptions across teams | Misaligned delivery | Consolidate requirements under single owner (Sean/Jay) |
+| Complete plug-in testing & documentation | Developer | ~Next week |
+| Review PowerShell aggregation script cleanup | Razmi | During merging activity |
+| Confirm if Entra ID connector already aggregates entitlements | Razmi & Developer | Before merge |
+| Provide PowerShell scripts for M365 compliance roles | Razmi | Upcoming iteration |
+| Map current PO usage and identify new PO for extra work | Komal / Bavana | Before next call |
+| Align internal AIB team on release approach (split vs single) | Razmi / Komal / AIB PM | By end of next week |
+| Plan timeline with service protection & resource availability | AIB PM (Ed) | In coordination with Bavana |
+| Confirm invoice payment schedule | AIB Programme Leadership | Urgent (overdue) |
 
 * * *
 
-### **7. Agreed Next Steps**
+### 🧠 **Key Risks / Dependencies**
 
-1. **Finalize Requirements:**
-
-    - Consolidate inputs from Governance, I-Request, Infosys, and Identity teams.
-    - Sign off by: Sean, Jay, Jared, Identity Management, and Security.
-2. **Continue Development:**
-
-    - Bhavna to progress with placeholders and aggregation work.
-3. **Validate Access & Setup:**
-
-    - Confirm Bhavna’s sandbox and development access.
-4. **Prepare Revised Plan:**
-
-    - Luke and Razmi to draft an updated delivery and testing plan.
-5. **Next Checkpoint Meeting:**
-
-    - **Early next week (after Wednesday)** to review finalized requirements and revised timelines.
+- Delay in **I-Request form readiness** may impact provisioning work.
+- Complex rule logic for certification revocation may exceed current estimates.
+- Pending **internal AIB planning decisions** could shift December timelines.
+- **Invoice delays** may temporarily halt ongoing development.
 
 * * *
 
-### **8. Overall Summary**
+### 📅 **Summary Timeline (Tentative)**
 
-The SailPoint connector redevelopment is progressing but hindered by **unfinalized requirements** and **unclear integration dependencies** with I-Request.  
-The immediate focus is on:
-
-- Completing development of provisioning and attestation components.
-- Consolidating and signing off requirements.
-- Planning a realistic delivery timeline before attempting production deployment.
+| Phase | Description | Target |
+| --- | --- | --- |
+| Plugin testing & cleanup | Complete testing, doc updates | End of next week |
+| Merge AD + Entra ID connectors | Aggregation & script validation | Late Oct / Early Nov |
+| Certification (read-only) | Campaigns without provisioning | November |
+| Certification (full provisioning) | Complex rule integration | December–January |
+| Production/UAT Support | Final phase | Early 2026 |
