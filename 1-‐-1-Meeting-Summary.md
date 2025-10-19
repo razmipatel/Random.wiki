@@ -1,126 +1,105 @@
-### 🧩 **Purpose of the Call**
+# **Step 4: Copy Data to the Storage Account**
 
-To review the **status, timelines, and next steps** for ongoing SailPoint IdentityIQ (IIQ) development activities — primarily the **Entra ID connector plug-in**, **application merging**, and **certification campaign design** — as well as to align on **PO hours**, **invoicing**, and **release planning**.
+### 1. Authenticate with Azure using Device Code (from Git Bash)
 
-* * *
+    # Disable proxy for Azure Blob access if neededexport no_proxy=blob.core.windows.net # Set debugging flag (recommended for some corporate environments)export GODEBUG="x509negativeserial=1" # Log in to Azure using device code authentication./azcopy login --tenant-id=303eb4ae-b8cc-4179-a39c-cb4c266dd28e
 
-### 🔑 **Key Discussion Points**
+You’ll be prompted with a **device code** and a **login URL** — typically:
 
-#### 1. **Development Progress & Pending Work**
+    https://microsoft.com/devicelogin
 
-- **Plugin Testing**:
+Open that URL in your browser, enter the code displayed in your terminal, and sign in with your corporate Azure credentials.
 
-    - Minor work (~8 hours) remaining for testing and documentation of the new plug-in.
-    - Expected completion: **next week (mid–late October)**.
-- **Hardcoded App Name Issue**:
+Once complete, AzCopy will confirm:
 
-    - Currently hardcoded; needs to be passed dynamically from config.
-    - Considered **low priority** and deferred for now.
-- **Plugin Merging (Two Applications)**:
-
-    - Need to **merge existing “AD” and new “Entra ID” connectors**.
-    - The AD connector uses PowerShell scripts to aggregate entitlements; Entra ID connector does not.
-    - Tasks:
-
-        - Move and test PowerShell aggregation scripts.
-        - Clean up redundant scripts (Razmi to review/advise).
-    - Estimated effort: **~5 days**.
+    Login succeeded.
 
 * * *
 
-#### 2. **Certification Campaigns**
+### 2. Verify Login Status
 
-- **With Provisioning Turned Off**:
+    ./azcopy login status
 
-    - Focus on aggregation and running certifications only.
-    - Minimal complexity; estimated **5 days**.
-- **With Provisioning Turned On**:
+Expected output:
 
-    - Complex — involves rules for revocation of roles and groups, plus PowerShell integration.
-    - Requires custom “before provisioning” rule to differentiate certification-driven revocations.
-    - **Estimated 3 weeks**, possibly longer due to multiple scenarios and dependencies.
+    INFO: You have successfully refreshed your token. Your login session is still active.
 
 * * *
 
-#### 3. **Microsoft 365 (M365) Integration**
+### 3. Create a Folder or Resource in the Blob Container
 
-- **Current State**:
+    ./azcopy make "https://testdumping.blob.core.windows.net/test/new-folder"
 
-    - Some groups handled natively.
-    - **Compliance roles** require PowerShell for aggregation and provisioning.
-- Razmi to provide PowerShell scripts for provisioning/deprovisioning of compliance roles.
-- Complexity due to mixed entitlement sources — may extend beyond current 3-week estimate.
+You should see:
 
-* * *
-
-#### 4. **Timeline & Release Strategy**
-
-- Developer working **part-time (~2 hours/day)**; timelines to extend accordingly.
-- Constraints:
-
-    - **AIB service protection period (Nov–Dec)**.
-    - Potential **resource changes** in programme team.
-- **Two release options discussed**:
-
-    1. **Split Release**
-
-        - First release: Read-only (aggregation, certifications only).
-        - Second release: Full provisioning integration (next year).
-        - Pros: Enables attestation earlier.
-        - Cons: Doubles test/release effort for both Bavana and Infosys.
-    2. **Single Combined Release**
-
-        - Simplifies deployment but defers automation benefits.
-- **Decision pending** AIB’s internal review (target: end of next week or early following week).
+    Successfully created the resource.
 
 * * *
 
-#### 5. **POs, Effort, and Invoicing**
+### 4. Upload, Download, and List Examples
 
-- **PO1 (180 hours)**: 27.5 hours used.
-- **PO2 (160 hours)**: ~11.5 hours used (testing hours not yet added).
-- Some unplanned additional work (especially around application merging) requires **extra hours / new PO**.
-- Bavana to:
+#### 🔼 **Upload a Single File**
 
-    - Recalculate and issue **updated quote** for additional effort.
-    - Clarify overlap and ensure effort mapping to correct PO.
-- AIB to:
-
-    - Review PO utilisation and **confirm payment schedule**.
-    - **Invoice due dates passed** (4th & 9th October); need confirmation to avoid work stoppage.
+    ./azcopy copy "C:/Temp/testfile.txt" "https://testdumping.blob.core.windows.net/test/testfile.txt"
 
 * * *
 
-#### 6. **Action Items & Next Steps**
+#### 📁 **Upload a Folder (Including All Subfolders and Files)**
 
-| **Action** | **Owner** | **Due/Notes** |
-| --- | --- | --- |
-| Complete plug-in testing & documentation | Developer | ~Next week |
-| Review PowerShell aggregation script cleanup | Razmi | During merging activity |
-| Confirm if Entra ID connector already aggregates entitlements | Razmi & Developer | Before merge |
-| Provide PowerShell scripts for M365 compliance roles | Razmi | Upcoming iteration |
-| Map current PO usage and identify new PO for extra work | Komal / Bavana | Before next call |
-| Align internal AIB team on release approach (split vs single) | Razmi / Komal / AIB PM | By end of next week |
-| Plan timeline with service protection & resource availability | AIB PM (Ed) | In coordination with Bavana |
-| Confirm invoice payment schedule | AIB Programme Leadership | Urgent (overdue) |
+    ./azcopy copy "C:/Temp" "https://testdumping.blob.core.windows.net/test" --recursive=true
+
+This uploads all contents of `C:\Temp` — including subdirectories — to the `test` container.
 
 * * *
 
-### 🧠 **Key Risks / Dependencies**
+#### 🔽 **Download All Files from the Container**
 
-- Delay in **I-Request form readiness** may impact provisioning work.
-- Complex rule logic for certification revocation may exceed current estimates.
-- Pending **internal AIB planning decisions** could shift December timelines.
-- **Invoice delays** may temporarily halt ongoing development.
+    ./azcopy copy "https://testdumping.blob.core.windows.net/test" "C:/Temp/Download" --recursive=true
+
+This downloads all blobs from the container into your local `C:\Temp\Download` directory.
 
 * * *
 
-### 📅 **Summary Timeline (Tentative)**
+#### 📋 **List Files in the Container**
 
-| Phase | Description | Target |
-| --- | --- | --- |
-| Plugin testing & cleanup | Complete testing, doc updates | End of next week |
-| Merge AD + Entra ID connectors | Aggregation & script validation | Late Oct / Early Nov |
-| Certification (read-only) | Campaigns without provisioning | November |
-| Certification (full provisioning) | Complex rule integration | December–January |
-| Production/UAT Support | Final phase | Early 2026 |
+    ./azcopy list "https://testdumping.blob.core.windows.net/test"
+
+* * *
+
+# **Step 5: Authentication Troubleshooting**
+
+If you encounter authentication errors such as:
+
+    failed to obtain credential info: get cached token failed to ensure token fresh,DeviceCodeCredential can't acquire a token without user interaction.
+
+Follow these steps:
+
+1. Re-run the login command:
+
+        ./azcopy login --tenant-id=303eb4ae-b8cc-4179-a39c-cb4c266dd28e
+
+    You’ll again be prompted with a **device code** and the **[https://microsoft.com/devicelogin<svg width="20" height="20" viewbox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-\[0.75em\] w-\[0.75em\] stroke-current stroke-\[0.75\]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg>](https://microsoft.com/devicelogin)** URL.
+2. If the issue persists, enable debugging:
+
+        export GODEBUG="x509negativeserial=1"
+3. Retry your login or copy command.
+
+AzCopy will automatically handle device code authentication whenever a new token is needed.
+
+* * *
+
+### ✅ **Summary of Common Operations**
+
+| Action | Command |
+| --- | --- |
+| Log in interactively | `./azcopy login --tenant-id=303eb4ae-b8cc-4179-a39c-cb4c266dd28e` |
+| Check login status | `./azcopy login status` |
+| Create folder in container | `./azcopy make "https://testdumping.blob.core.windows.net/test/new-folder"` |
+| Upload single file | `./azcopy copy "C:/Temp/testfile.txt" "https://testdumping.blob.core.windows.net/test/testfile.txt"` |
+| Upload folder recursively | `./azcopy copy "C:/Temp" "https://testdumping.blob.core.windows.net/test" --recursive=true` |
+| Download folder recursively | `./azcopy copy "https://testdumping.blob.core.windows.net/test" "C:/Temp/Download" --recursive=true` |
+| List container contents | `./azcopy list "https://testdumping.blob.core.windows.net/test"` |
+
+* * *
+
+Would you like me to make a **Markdown-formatted version** next (for Confluence, GitHub, or Azure DevOps wiki) — with headings, callouts, and syntax highlighting preserved?
