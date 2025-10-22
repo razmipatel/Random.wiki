@@ -1,5 +1,7 @@
-Hi Naveen,
+Hope you are keeping well.
 
-Thank you for your support and coordination on this case, and for summarising the resolution details clearly. I can confirm that the issue has been resolved, and you may proceed to close the case.
+I would like to take this opportunity to express my appreciation for the excellent support provided by your team during this case. Naveen demonstrated outstanding responsiveness, clear communication, and strong technical troubleshooting skills, ensuring the issue was resolved efficiently.
 
-I appreciate your assistance and the efforts of your team in resolving this promptly.
+Additionally, Sushmita’s assistance while Naveen was out of the office was very helpful and ensured continuity in support without any delays.
+
+Please pass on my thanks to both of them for their professionalism and collaboration throughout the process.
