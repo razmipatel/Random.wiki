@@ -1,7 +1,9 @@
-Hope you are keeping well.
+Hello Inês,
 
-I would like to take this opportunity to express my appreciation for the excellent support provided by your team during this case. Naveen demonstrated outstanding responsiveness, clear communication, and strong technical troubleshooting skills, ensuring the issue was resolved efficiently.
+Thank you for your outstanding support throughout this case. I truly appreciate the time and effort you dedicated to troubleshooting and reconfiguring our environment. Your patience, expert knowledge, and professionalism were exceptional and made a significant difference in resolving the issue efficiently.
 
-Additionally, Sushmita’s assistance while Naveen was out of the office was very helpful and ensured continuity in support without any delays.
+Your assistance was instrumental in helping us meet our delivery timelines and in removing a key blocker that had been impacting our progress.
 
-Please pass on my thanks to both of them for their professionalism and collaboration throughout the process.
+It was a pleasure working with you, and I’m very grateful for the high standard of support you provided.
+
+Wishing you continued success in your work.
