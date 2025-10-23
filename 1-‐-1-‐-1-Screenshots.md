@@ -115,4 +115,90 @@ Or use Spark to read/write:
 
 * * *
 
-Would you like me to expand this with the **Azure CLI + Terraform setup steps** for creating the Access Connector, assigning permissions, and attaching it to Databricks? That would complete the end-to-end context for enterprise deployment.
+## 🧩 **Goal**
+
+You’ll securely **mount an ADLS Gen2 container** to Databricks `/mnt` using the **managed identity** from your **Databricks Access Connector**, without using client secrets or storage keys.
+
+* * *
+
+## ⚙️ **Pre-Requisites (outside Databricks)**
+
+Before running any code:
+
+1. **Create a Databricks Access Connector** (if not done already):
+
+        az databricks access-connector create \ --resource-group <rg-name> \ --name <connector-name> \ --identity-type SystemAssigned
+2. **Assign permissions** to the managed identity on the storage account:
+
+        az role assignment create \ --assignee <access-connector-principal-id> \ --role "Storage Blob Data Contributor" \ --scope /subscriptions/<sub-id>/resourceGroups/<rg-name>/providers/Microsoft.Storage/storageAccounts/<storage-account-name>
+3. **Attach the Access Connector** to your Databricks workspace:
+
+    - Go to your Databricks workspace in the **Azure portal**
+    - Select **Managed identity** under *Settings*
+    - Choose the Access Connector you created
+    - Save changes
+
+Once this is done, the Databricks workspace can use that managed identity automatically.
+
+* * *
+
+## 🧠 **Notebook Code (Python)**
+
+You can paste and run this directly in a **Databricks Python notebook cell**.
+
+    # Databricks notebook: Mount ADLS Gen2 using Managed Identity # Step 1: Define variablesstorage_account_name = "<your-storage-account-name>"container_name = "<your-container-name>"mount_point = "/mnt/<your-mount-name>" # Step 2: Build the ABFS source URLabfss_path = f"abfss://{container_name}@{storage_account_name}.dfs.core.windows.net/" # Step 3: Set up the managed identity authentication configconfigs = { "fs.azure.account.auth.type": "CustomAccessToken", "fs.azure.account.custom.token.provider.class": "com.databricks.oauth2.ManagedIdentityTokenProvider"} # Step 4: (Optional) Unmount first if the mount already existstry: dbutils.fs.unmount(mount_point) print(f"Unmounted existing mount at {mount_point}")except Exception as e: print(f"No existing mount to remove at {mount_point}: {e}") # Step 5: Mount the ADLS Gen2 containertry: dbutils.fs.mount( source=abfss_path, mount_point=mount_point, extra_configs=configs ) print(f"✅ Successfully mounted {abfss_path} to {mount_point}")except Exception as e: print(f"❌ Mount failed: {e}") # Step 6: Verify mountdisplay(dbutils.fs.ls(mount_point))
+
+* * *
+
+## 🪄 **How to Run in Databricks**
+
+1. **Open Databricks Workspace**
+
+    - Go to your workspace in the Azure Portal → Launch Workspace → Databricks UI.
+2. **Create a New Notebook**
+
+    - Click **Workspace → Create → Notebook**
+    - Name it: `Mount_ADLS_ManagedIdentity`
+    - Set the **language** to **Python**.
+    - Attach it to your **cluster**.
+3. **Paste the code** above into a cell.
+4. **Run each cell step-by-step** (`Shift+Enter`).
+5. **Verify mount**
+
+    - If successful, you’ll see the container contents in the output of:
+
+            display(dbutils.fs.ls("/mnt/<your-mount-name>"))
+    - You can now access files using `/mnt/<your-mount-name>` in any notebook.
+
+* * *
+
+## 🧾 **Example Output**
+
+    ✅ Successfully mounted abfss://raw@financedatalake.dfs.core.windows.net/ to /mnt/raw
+
+Then:
+
+    display(dbutils.fs.ls("/mnt/raw"))
+
+might show something like:
+
+| path | name | size |
+| --- | --- | --- |
+| /mnt/raw/ | sales2025/ | 0 B |
+| /mnt/raw/ | customers/ | 0 B |
+
+* * *
+
+## 🧰 **To Unmount (Cleanup)**
+
+If you need to remove it later:
+
+    dbutils.fs.unmount("/mnt/<your-mount-name>")
+
+* * *
+
+## ✅ **Security Notes**
+
+- The **Managed Identity** handles all token requests — no credentials are visible.
+- Token lifetime is managed by Databricks.
+- Access control is enforced through **Azure RBAC**, not within Databricks.
