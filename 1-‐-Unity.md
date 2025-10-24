@@ -1,18 +1,14 @@
-import requests
-import json
+During the call, we discussed that it isn’t possible to create folders directly in the portal, as it uses the blob endpoint. However, we successfully worked around this by using the AzCopy command to create folders within the containers, accessing the blob endpoint rather than dfs.
 
-# Get current Databricks workspace URL (e.g., "https://adb-1234567890123456.17.azuredatabricks.net")
-workspace_url = spark.conf.get("spark.databricks.workspaceUrl")
+Example command:
 
-# Get an access token from the Databricks notebook context
-token = dbutils.notebook.entry_point.getDbutils().notebook().getContext().apiToken().get()
+azcopy copy "c:\temp\copper\bronze" "https://sadnadpnpdneu001.blob.core.windows.net/dev" --recursive=true
 
-# Construct API request
-headers = {"Authorization": f"Bearer {token}"}
-url = f"https://{workspace_url}/api/2.1/unity-catalog/metastores"
 
-response = requests. Get(url, headers=headers)
-data = response.json()
+As mentioned, could your storage team please confirm:
 
-# Pretty-print the result
-print(json.dumps(data, indent=2))
+What the specific limitations are when creating folders within containers, and
+
+The recommended method to create folders within a container.
+
+I’d appreciate your confirmation and guidance on this.
