@@ -1,3 +1,9 @@
+Databricks Account ID = 73aa72d4-a0d9-405a-b839-d3226f15e630
+Region = North Europe
+Metastore Name = dbm-databricks-dna-prd-new-001
+Time of deleteion 11:00am today
+
+
 https://learn.microsoft.com/en-us/azure/governance/service-groups/create-service-group-portal
 
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-optimization
