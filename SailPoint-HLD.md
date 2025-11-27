@@ -265,10 +265,73 @@ The following Entra constructs are governed:
 
 *(Retain your current narrative and diagram describing email/CRQ-based B2B onboarding, manual RBAC management, manual quarterly reviews and limited SailPoint integration.)*
 
+## Current Processes – B2B and AZZ-RBAC Access
+
+### Current B2B User Creation Process
+
+Today, B2B onboarding is performed **manually** by the Identity Management team after a change request (CR) has been raised and approved.
+
+1. A change request is submitted to the Identity Management team, typically based on an email or service request from the sponsoring AIB team.
+2. The Identity team validates the request details (partner company, user list, business justification, required access, duration).
+3. B2B guest accounts are created in Entra ID using one of two approaches:
+
+    - **One-off invites** created directly in the Entra portal for individual users, or
+    - **Mass invites** using a Microsoft Graph PowerShell script against a CSV list of external users.
+4. Where required, the Identity team manually assigns the initial Azure RBAC or application groups to the new B2B users.
+5. Status of completion is communicated back to the requester by email and/or CR closure notes.
+
+This process is heavily manual, dependent on scripts and portal access by the Identity team, and does not provide a standardised self-service request experience for business users.
+
+### Current B2B User Removal / Leaver Process
+
+B2B leaver processing is also manual and initiated via change requests or ad-hoc communication:
+
+1. The sponsoring AIB team raises a change request (or sends an email) requesting removal of B2B access for one or more external users.
+2. The Identity team locates the guest accounts in Entra ID and manually:
+
+    - Removes the users from any assigned Azure RBAC or application groups.
+    - Disables and subsequently deletes the B2B guest accounts after a defined retention period.
+3. Completion is recorded in the CR and, where applicable, confirmed back to the requester.
+
+There is no centralised, automated lifecycle trigger from SailPoint for B2B leavers; the process relies on manual CRs and Identity team intervention.
+
+### Current AZZ-RBAC Group Access Management
+
+Access to AZZ-RBAC groups (cloud-only Azure RBAC groups used for subscription and workload access) is also managed manually:
+
+1. A change request is submitted to the Identity Management team, identifying:
+
+    - The user or group of users.
+    - The target AZZ-RBAC group(s).
+    - The access justification and required duration.
+2. After approvals, the Identity team uses the Entra portal to manually add the user(s) to the appropriate AZZ-RBAC group(s).
+3. Users are granted **PIM-eligible** access only; they must activate the role via PIM to obtain just-in-time access.
+4. When access is no longer required, a further change request is raised and the Identity team manually removes the user(s) from the AZZ-RBAC group(s).
+
+The process is consistent with least-privilege (PIM-eligible access only) but is time-consuming, error-prone and lacks full end-to-end traceability between the original request and the Entra configuration.
+
+### Current Quarterly Attestation / Access Review Process
+
+Quarterly access reviews for Defender, Azure and other privileged access are currently carried out outside SailPoint:
+
+1. Access data is exported from Microsoft Defender / Entra ID into a spreadsheet.
+2. Users are grouped by Line Manager or business owner, and the spreadsheet is emailed to each reviewer.
+3. Line Managers manually review each user’s access and reply (or annotate the spreadsheet) to confirm whether access should be retained or removed.
+4. The Identity team collates responses and manually removes access in Entra ID and/or Defender based on the reviewed spreadsheets.
+5. Tracking of completion, evidence and audit history is maintained manually (e.g. via email threads and stored spreadsheets).
+
+Further details of the existing manual attestation process are documented in the AIB internal wiki:  
+**[Quarterly Access Reviews – Current Process]** *(link to be inserted by AIB)*.
+
 * * *
 
 ## 8. To-Be Architecture
 
+In the To-Be solution described in this HLD:
+
+- Manual B2B creation, removal and bulk invite processes will be replaced by **two new iRequest forms** integrated with SailPoint, which will orchestrate approvals and automate B2B lifecycle management in Entra ID.
+- Manual AZZ-RBAC group updates will be replaced by the **updated Privileged User Request (PUR) form**, driving automated PIM-eligible AZZ-RBAC access via SailPoint provisioning.
+- Quarterly manual spreadsheet-based reviews will be replaced by **SailPoint attestation campaigns** for B2B identities, AZZ-RBAC groups, Entra built-in roles and M365 role groups, providing centralised evidence and audit.
 ### 8.1 To-Be Application Architecture
 
 *(As per your existing description; reference your updated diagram.)*
