@@ -1,1 +1,77 @@
-Welcome to the Random wiki!
+# Wiki Home
+
+Welcome to the organized Wiki.
+
+## SailPoint
+- [Overview](SailPoint/Overview.md)
+- [Terminology](SailPoint/Terminology.md)
+- [High Level Design (HLD)](SailPoint/HLD.md)
+- [HLD with Diagram](SailPoint/HLD-with-Diagram.md)
+- [HLD Review](SailPoint/HLD-Review.md)
+- [HLD Prep](SailPoint/HLD-Prep.md)
+- [HLD Updates](SailPoint/HLD-Updates.md)
+- [Low Level Design (LLD)](SailPoint/LLD.md)
+- [Requirements](SailPoint/Requirements.md)
+- [Requirements List](SailPoint/Requirements-List.md)
+- [SOW](SailPoint/SOW.md)
+
+## Databricks
+- [Notes](Databricks/Notes.md)
+- [Copilot Summary](Databricks/Copilot-Summary.md)
+- [Managed Identities](Databricks/Managed-Identities.md)
+- [Unity Catalog](Databricks/Unity-Catalog.md)
+- [Unity](Databricks/Unity.md)
+- [Unity Catalog with Terraform](Databricks/Unity-Catalog-with-Terraform.md)
+- [Troubleshooting External Location](Databricks/Troubleshooting-External-Location.md)
+- [Access from Tech VDI](Databricks/Access-from-Tech-VDI.md)
+- [ACLS](Databricks/ACLS.md)
+- [SQL Dashboards](Databricks/SQL-Dashboards.md)
+- [Email to Security](Databricks/Email-to-Security.md)
+- [IAM Questions](Databricks/IAM-Questions.md)
+- [Interview Questions](Databricks/Interview-Questions.md)
+- [Storage Credential Naming](Databricks/Storage-Credential-Naming.md)
+
+## Azure & Cloud Security
+- [Azure IAM](Azure/Azure-IAM.md)
+- [IAM](Azure/IAM.md)
+- [Cloud IAM Controls](Azure/Cloud-IAM-Controls.md)
+- [IAM Checklist](Azure/IAM-checklist.md)
+- [IAM Comprehensive List](Azure/IAM-Comprehensive-List.md)
+- [Identity](Azure/Identity.md)
+- [Role Assignments](Azure/Role-Assignments.md)
+- [SPN](Azure/SPN.md)
+- [Bastion](Azure/Bastion.md)
+- [Bastion 2](Azure/Bastion-2.md)
+- [Bastion 3](Azure/Bastion-3.md)
+- [Bastion 4](Azure/Bastion-4.md)
+- [Bastion Case Notes](Azure/Bastion-Case-Notes.md)
+- [VM Linux](Azure/VM-Linux.md)
+- [CyberArk-Conjur Integration](Azure/CyberArk-Conjur-Integration.md)
+- [Cloud Security Engineer Role](Azure/Cloud-Security-Engineer-Role.md)
+- [Jump Server Options](Azure/Jump-Server-Options.md)
+- [Graph Explorer](Azure/Graph-Explorer.md)
+- [KQL SQL](Azure/KQL-SQL.md)
+- [KQL ACR Access](Azure/KQL-ACR-Access.md)
+- [KQL Azure Gateway](Azure/KQL-Azure-Gateway.md)
+- [KQL Sign in Logs](Azure/KQL-Sign-in-Logs.md)
+- [AKS Design Tasks](Azure/AKS-Design-Tasks.md)
+
+## Meeting Notes
+- [General 1-1](Meeting-Notes/1-1-Meeting-Summary.md)
+- [Identity Governance & SailPoint](Meeting-Notes/Identity-Governance-SailPoint-Cloud-Summary.md)
+- [SailPoint Meeting](Meeting-Notes/SailPoint-meeting.md)
+- [SailPoint NERM Minutes](Meeting-Notes/SailPoint-NERM-minutes.md)
+- [SailPoint Weekly Minutes](Meeting-Notes/SailPoint-Weekly-minutes.md)
+- [Azure Bastion Meeting](Meeting-Notes/Azure-Bastion-Meeting.md)
+- [Bhavana Groups](Meeting-Notes/Bhavana-re-groups.md)
+
+## Miscellaneous
+- [Certificates, Secrets, Identity Status](Misc/Cert-Secrets-Identity-Status.md)
+- [OAT](Misc/OAT.md)
+- [SOS](Misc/SOS.md)
+- [WARA](Misc/WARA.md)
+- [AS-IS Architecture](Misc/AS-IS-Architecture.md)
+- [Data and Technology Architecture](Misc/Data-and-Tech-Architecture.md)
+- [Design Options](Misc/Design-Options.md)
+- [22](Misc/22.md)
+- [33](Misc/33.md)
