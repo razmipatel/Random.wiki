@@ -1,1262 +1,182 @@
-<html xmlns:v="urn:schemas-microsoft-com:vml"
-xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:w="urn:schemas-microsoft-com:office:word"
-xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
-xmlns="http://www.w3.org/TR/REC-html40">
+# Databricks Architecture & Security Workshop – Discussion Summary
 
-<head>
+> **Note:** AI-generated summary. Please validate technical accuracy.
 
-<meta name=ProgId content=Word.Document>
-<meta name=Generator content="Microsoft Word 15">
-<meta name=Originator content="Microsoft Word 15">
-<link rel=File-List
-href="file:///C:/Users/LOD189~1/Temp/59/msohtmlclip1/01/clip_filelist.xml">
-<link rel=Edit-Time-Data
-href="file:///C:/Users/LOD189~1/Temp/59/msohtmlclip1/01/clip_editdata.mso">
-<!--[if !mso]>
-<style>
-v\:* {behavior:url(#default#VML);}
-o\:* {behavior:url(#default#VML);}
-w\:* {behavior:url(#default#VML);}
-.shape {behavior:url(#default#VML);}
-</style>
-<![endif]--><!--[if gte mso 9]><xml>
- <o:OfficeDocumentSettings>
-  <o:AllowPNG/>
- </o:OfficeDocumentSettings>
-</xml><![endif]-->
-<link rel=themeData
-href="file:///C:/Users/LOD189~1/Temp/59/msohtmlclip1/01/clip_themedata.thmx">
-<link rel=colorSchemeMapping
-href="file:///C:/Users/LOD189~1/Temp/59/msohtmlclip1/01/clip_colorschememapping.xml">
-<!--[if gte mso 9]><xml>
- <w:WordDocument>
-  <w:View>Normal</w:View>
-  <w:Zoom>0</w:Zoom>
-  <w:TrackMoves>false</w:TrackMoves>
-  <w:TrackFormatting/>
-  <w:PunctuationKerning/>
-  <w:ValidateAgainstSchemas/>
-  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
-  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
-  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
-  <w:DoNotPromoteQF/>
-  <w:LidThemeOther>EN-IE</w:LidThemeOther>
-  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
-  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
-  <w:Compatibility>
-   <w:BreakWrappedTables/>
-   <w:SnapToGridInCell/>
-   <w:WrapTextWithPunct/>
-   <w:UseAsianBreakRules/>
-   <w:DontGrowAutofit/>
-   <w:SplitPgBreakAndParaMark/>
-   <w:EnableOpenTypeKerning/>
-   <w:DontFlipMirrorIndents/>
-   <w:OverrideTableStyleHps/>
-  </w:Compatibility>
-  <m:mathPr>
-   <m:mathFont m:val="Cambria Math"/>
-   <m:brkBin m:val="before"/>
-   <m:brkBinSub m:val="&#45;-"/>
-   <m:smallFrac m:val="off"/>
-   <m:dispDef/>
-   <m:lMargin m:val="0"/>
-   <m:rMargin m:val="0"/>
-   <m:defJc m:val="centerGroup"/>
-   <m:wrapIndent m:val="1440"/>
-   <m:intLim m:val="subSup"/>
-   <m:naryLim m:val="undOvr"/>
-  </m:mathPr></w:WordDocument>
-</xml><![endif]--><!--[if gte mso 9]><xml>
- <w:LatentStyles DefLockedState="false" DefUnhideWhenUsed="false"
-  DefSemiHidden="false" DefQFormat="false" DefPriority="99"
-  LatentStyleCount="376">
-  <w:LsdException Locked="false" Priority="0" QFormat="true" Name="Normal"/>
-  <w:LsdException Locked="false" Priority="9" QFormat="true" Name="heading 1"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 2"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 3"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 4"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 5"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 6"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 7"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 8"/>
-  <w:LsdException Locked="false" Priority="9" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="heading 9"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 6"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 7"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 8"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index 9"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 1"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 2"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 3"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 4"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 5"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 6"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 7"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 8"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" Name="toc 9"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Normal Indent"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="footnote text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="annotation text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="header"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="footer"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="index heading"/>
-  <w:LsdException Locked="false" Priority="35" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="caption"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="table of figures"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="envelope address"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="envelope return"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="footnote reference"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="annotation reference"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="line number"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="page number"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="endnote reference"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="endnote text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="table of authorities"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="macro"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="toa heading"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Bullet"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Number"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Bullet 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Bullet 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Bullet 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Bullet 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Number 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Number 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Number 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Number 5"/>
-  <w:LsdException Locked="false" Priority="10" QFormat="true" Name="Title"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Closing"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Signature"/>
-  <w:LsdException Locked="false" Priority="1" SemiHidden="true"
-   UnhideWhenUsed="true" Name="Default Paragraph Font"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text Indent"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Continue"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Continue 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Continue 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Continue 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="List Continue 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Message Header"/>
-  <w:LsdException Locked="false" Priority="11" QFormat="true" Name="Subtitle"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Salutation"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Date"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text First Indent"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text First Indent 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Note Heading"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text Indent 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Body Text Indent 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Block Text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Hyperlink"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="FollowedHyperlink"/>
-  <w:LsdException Locked="false" Priority="22" QFormat="true" Name="Strong"/>
-  <w:LsdException Locked="false" Priority="20" QFormat="true" Name="Emphasis"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Document Map"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Plain Text"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="E-mail Signature"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Top of Form"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Bottom of Form"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Normal (Web)"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Acronym"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Address"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Cite"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Code"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Definition"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Keyboard"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Preformatted"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Sample"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Typewriter"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="HTML Variable"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Normal Table"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="annotation subject"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="No List"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Outline List 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Outline List 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Outline List 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Simple 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Simple 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Simple 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Classic 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Classic 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Classic 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Classic 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Colorful 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Colorful 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Colorful 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Columns 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Columns 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Columns 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Columns 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Columns 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 6"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 7"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Grid 8"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 4"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 5"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 6"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 7"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table List 8"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table 3D effects 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table 3D effects 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table 3D effects 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Contemporary"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Elegant"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Professional"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Subtle 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Subtle 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Web 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Web 2"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Web 3"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Balloon Text"/>
-  <w:LsdException Locked="false" Priority="39" Name="Table Grid"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Table Theme"/>
-  <w:LsdException Locked="false" SemiHidden="true" Name="Placeholder Text"/>
-  <w:LsdException Locked="false" Priority="1" QFormat="true" Name="No Spacing"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 1"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 1"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 1"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 1"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 1"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 1"/>
-  <w:LsdException Locked="false" SemiHidden="true" Name="Revision"/>
-  <w:LsdException Locked="false" Priority="34" QFormat="true"
-   Name="List Paragraph"/>
-  <w:LsdException Locked="false" Priority="29" QFormat="true" Name="Quote"/>
-  <w:LsdException Locked="false" Priority="30" QFormat="true"
-   Name="Intense Quote"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 1"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 1"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 1"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 1"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 1"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 1"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 1"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 1"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 2"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 2"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 2"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 2"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 2"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 2"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 2"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 2"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 2"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 2"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 2"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 2"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 2"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 2"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 3"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 3"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 3"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 3"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 3"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 3"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 3"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 3"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 3"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 3"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 3"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 3"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 3"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 3"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 4"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 4"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 4"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 4"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 4"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 4"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 4"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 4"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 4"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 4"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 4"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 4"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 4"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 4"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 5"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 5"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 5"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 5"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 5"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 5"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 5"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 5"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 5"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 5"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 5"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 5"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 5"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 5"/>
-  <w:LsdException Locked="false" Priority="60" Name="Light Shading Accent 6"/>
-  <w:LsdException Locked="false" Priority="61" Name="Light List Accent 6"/>
-  <w:LsdException Locked="false" Priority="62" Name="Light Grid Accent 6"/>
-  <w:LsdException Locked="false" Priority="63" Name="Medium Shading 1 Accent 6"/>
-  <w:LsdException Locked="false" Priority="64" Name="Medium Shading 2 Accent 6"/>
-  <w:LsdException Locked="false" Priority="65" Name="Medium List 1 Accent 6"/>
-  <w:LsdException Locked="false" Priority="66" Name="Medium List 2 Accent 6"/>
-  <w:LsdException Locked="false" Priority="67" Name="Medium Grid 1 Accent 6"/>
-  <w:LsdException Locked="false" Priority="68" Name="Medium Grid 2 Accent 6"/>
-  <w:LsdException Locked="false" Priority="69" Name="Medium Grid 3 Accent 6"/>
-  <w:LsdException Locked="false" Priority="70" Name="Dark List Accent 6"/>
-  <w:LsdException Locked="false" Priority="71" Name="Colorful Shading Accent 6"/>
-  <w:LsdException Locked="false" Priority="72" Name="Colorful List Accent 6"/>
-  <w:LsdException Locked="false" Priority="73" Name="Colorful Grid Accent 6"/>
-  <w:LsdException Locked="false" Priority="19" QFormat="true"
-   Name="Subtle Emphasis"/>
-  <w:LsdException Locked="false" Priority="21" QFormat="true"
-   Name="Intense Emphasis"/>
-  <w:LsdException Locked="false" Priority="31" QFormat="true"
-   Name="Subtle Reference"/>
-  <w:LsdException Locked="false" Priority="32" QFormat="true"
-   Name="Intense Reference"/>
-  <w:LsdException Locked="false" Priority="33" QFormat="true" Name="Book Title"/>
-  <w:LsdException Locked="false" Priority="37" SemiHidden="true"
-   UnhideWhenUsed="true" Name="Bibliography"/>
-  <w:LsdException Locked="false" Priority="39" SemiHidden="true"
-   UnhideWhenUsed="true" QFormat="true" Name="TOC Heading"/>
-  <w:LsdException Locked="false" Priority="41" Name="Plain Table 1"/>
-  <w:LsdException Locked="false" Priority="42" Name="Plain Table 2"/>
-  <w:LsdException Locked="false" Priority="43" Name="Plain Table 3"/>
-  <w:LsdException Locked="false" Priority="44" Name="Plain Table 4"/>
-  <w:LsdException Locked="false" Priority="45" Name="Plain Table 5"/>
-  <w:LsdException Locked="false" Priority="40" Name="Grid Table Light"/>
-  <w:LsdException Locked="false" Priority="46" Name="Grid Table 1 Light"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark"/>
-  <w:LsdException Locked="false" Priority="51" Name="Grid Table 6 Colorful"/>
-  <w:LsdException Locked="false" Priority="52" Name="Grid Table 7 Colorful"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 1"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 1"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 1"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 1"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 1"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 1"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 1"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 2"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 2"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 2"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 2"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 2"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 2"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 2"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 3"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 3"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 3"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 3"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 3"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 3"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 3"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 4"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 4"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 4"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 4"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 4"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 4"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 4"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 5"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 5"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 5"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 5"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 5"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 5"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 5"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="Grid Table 1 Light Accent 6"/>
-  <w:LsdException Locked="false" Priority="47" Name="Grid Table 2 Accent 6"/>
-  <w:LsdException Locked="false" Priority="48" Name="Grid Table 3 Accent 6"/>
-  <w:LsdException Locked="false" Priority="49" Name="Grid Table 4 Accent 6"/>
-  <w:LsdException Locked="false" Priority="50" Name="Grid Table 5 Dark Accent 6"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="Grid Table 6 Colorful Accent 6"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="Grid Table 7 Colorful Accent 6"/>
-  <w:LsdException Locked="false" Priority="46" Name="List Table 1 Light"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark"/>
-  <w:LsdException Locked="false" Priority="51" Name="List Table 6 Colorful"/>
-  <w:LsdException Locked="false" Priority="52" Name="List Table 7 Colorful"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 1"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 1"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 1"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 1"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 1"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 1"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 1"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 2"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 2"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 2"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 2"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 2"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 2"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 2"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 3"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 3"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 3"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 3"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 3"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 3"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 3"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 4"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 4"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 4"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 4"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 4"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 4"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 4"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 5"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 5"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 5"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 5"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 5"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 5"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 5"/>
-  <w:LsdException Locked="false" Priority="46"
-   Name="List Table 1 Light Accent 6"/>
-  <w:LsdException Locked="false" Priority="47" Name="List Table 2 Accent 6"/>
-  <w:LsdException Locked="false" Priority="48" Name="List Table 3 Accent 6"/>
-  <w:LsdException Locked="false" Priority="49" Name="List Table 4 Accent 6"/>
-  <w:LsdException Locked="false" Priority="50" Name="List Table 5 Dark Accent 6"/>
-  <w:LsdException Locked="false" Priority="51"
-   Name="List Table 6 Colorful Accent 6"/>
-  <w:LsdException Locked="false" Priority="52"
-   Name="List Table 7 Colorful Accent 6"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Mention"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Smart Hyperlink"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Hashtag"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Unresolved Mention"/>
-  <w:LsdException Locked="false" SemiHidden="true" UnhideWhenUsed="true"
-   Name="Smart Link"/>
- </w:LatentStyles>
-</xml><![endif]-->
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:Wingdings;
-	panose-1:5 0 0 0 0 0 0 0 0 0;
-	mso-font-charset:2;
-	mso-generic-font-family:auto;
-	mso-font-pitch:variable;
-	mso-font-signature:0 268435456 0 0 -2147483648 0;}
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;
-	mso-font-charset:0;
-	mso-generic-font-family:roman;
-	mso-font-pitch:variable;
-	mso-font-signature:-536869121 1107305727 33554432 0 415 0;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;
-	mso-font-charset:0;
-	mso-generic-font-family:swiss;
-	mso-font-pitch:variable;
-	mso-font-signature:-536858881 -1073732485 9 0 511 0;}
-@font-face
-	{font-family:Aptos;
-	mso-font-charset:0;
-	mso-generic-font-family:swiss;
-	mso-font-pitch:variable;
-	mso-font-signature:536871559 3 0 0 415 0;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{mso-style-unhide:no;
-	mso-style-qformat:yes;
-	mso-style-parent:"";
-	margin:0cm;
-	mso-pagination:widow-orphan;
-	font-size:12.0pt;
-	font-family:"Aptos",sans-serif;
-	mso-ascii-font-family:Aptos;
-	mso-ascii-theme-font:minor-latin;
-	mso-fareast-font-family:Aptos;
-	mso-fareast-theme-font:minor-latin;
-	mso-hansi-font-family:Aptos;
-	mso-hansi-theme-font:minor-latin;
-	mso-bidi-font-family:"Times New Roman";
-	mso-bidi-theme-font:minor-bidi;
-	mso-font-kerning:1.0pt;
-	mso-ligatures:standardcontextual;
-	mso-fareast-language:EN-US;}
-span.EmailStyle15
-	{mso-style-type:personal;
-	mso-style-noshow:yes;
-	mso-style-unhide:no;
-	mso-ansi-font-size:11.0pt;
-	mso-bidi-font-size:12.0pt;
-	font-family:"Aptos",sans-serif;
-	mso-ascii-font-family:Aptos;
-	mso-ascii-theme-font:minor-latin;
-	mso-hansi-font-family:Aptos;
-	mso-hansi-theme-font:minor-latin;
-	mso-bidi-font-family:"Times New Roman";
-	mso-bidi-theme-font:minor-bidi;
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	mso-default-props:yes;
-	mso-ascii-font-family:Aptos;
-	mso-ascii-theme-font:minor-latin;
-	mso-fareast-font-family:Aptos;
-	mso-fareast-theme-font:minor-latin;
-	mso-hansi-font-family:Aptos;
-	mso-hansi-theme-font:minor-latin;
-	mso-bidi-font-family:"Times New Roman";
-	mso-bidi-theme-font:minor-bidi;
-	mso-fareast-language:EN-US;}
-@page WordSection1
-	{size:612.0pt 792.0pt;
-	margin:72.0pt 72.0pt 72.0pt 72.0pt;
-	mso-header-margin:36.0pt;
-	mso-footer-margin:36.0pt;
-	mso-paper-source:0;}
-div.WordSection1
-	{page:WordSection1;}
- /* List Definitions */
- @list l0
-	{mso-list-id:169341260;
-	mso-list-type:hybrid;
-	mso-list-template-ids:860109968 -1174872966 -1216562438 -1286573908 381076368 559306462 206309370 1624272148 6182498 1422536906;}
-@list l0:level1
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Symbol;}
-@list l0:level2
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:"Courier New";
-	mso-bidi-font-family:"Times New Roman";}
-@list l0:level3
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Wingdings;}
-@list l0:level4
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Symbol;}
-@list l0:level5
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:"Courier New";
-	mso-bidi-font-family:"Times New Roman";}
-@list l0:level6
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Wingdings;}
-@list l0:level7
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Symbol;}
-@list l0:level8
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:"Courier New";
-	mso-bidi-font-family:"Times New Roman";}
-@list l0:level9
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	font-family:Wingdings;}
-@list l1
-	{mso-list-id:1370624826;
-	mso-list-type:hybrid;
-	mso-list-template-ids:-1 -1870359518 -2111638124 -1084055826 -1609952688 231123194 -159987660 298350858 -234996922 1830723190;}
-@list l1:level1
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Symbol;
-	mso-fareast-font-family:Symbol;
-	mso-hansi-font-family:Symbol;
-	mso-bidi-font-family:Symbol;}
-@list l1:level2
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:"Courier New";
-	mso-fareast-font-family:"Courier New";
-	mso-hansi-font-family:"Courier New";
-	mso-bidi-font-family:"Courier New";}
-@list l1:level3
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Wingdings;
-	mso-fareast-font-family:Wingdings;
-	mso-hansi-font-family:Wingdings;
-	mso-bidi-font-family:Wingdings;}
-@list l1:level4
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Symbol;
-	mso-fareast-font-family:Symbol;
-	mso-hansi-font-family:Symbol;
-	mso-bidi-font-family:Symbol;}
-@list l1:level5
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:"Courier New";
-	mso-fareast-font-family:"Courier New";
-	mso-hansi-font-family:"Courier New";
-	mso-bidi-font-family:"Courier New";}
-@list l1:level6
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Wingdings;
-	mso-fareast-font-family:Wingdings;
-	mso-hansi-font-family:Wingdings;
-	mso-bidi-font-family:Wingdings;}
-@list l1:level7
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Symbol;
-	mso-fareast-font-family:Symbol;
-	mso-hansi-font-family:Symbol;
-	mso-bidi-font-family:Symbol;}
-@list l1:level8
-	{mso-level-number-format:bullet;
-	mso-level-text:o;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:"Courier New";
-	mso-fareast-font-family:"Courier New";
-	mso-hansi-font-family:"Courier New";
-	mso-bidi-font-family:"Courier New";}
-@list l1:level9
-	{mso-level-number-format:bullet;
-	mso-level-text:;
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	text-indent:-18.0pt;
-	mso-ascii-font-family:Wingdings;
-	mso-fareast-font-family:Wingdings;
-	mso-hansi-font-family:Wingdings;
-	mso-bidi-font-family:Wingdings;}
-ol
-	{margin-bottom:0cm;}
-ul
-	{margin-bottom:0cm;}
--->
-</style>
-<!--[if gte mso 10]>
-<style>
- /* Style Definitions */
- table.MsoNormalTable
-	{mso-style-name:"Table Normal";
-	mso-tstyle-rowband-size:0;
-	mso-tstyle-colband-size:0;
-	mso-style-noshow:yes;
-	mso-style-priority:99;
-	mso-style-parent:"";
-	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
-	mso-para-margin:0cm;
-	mso-pagination:widow-orphan;
-	font-size:12.0pt;
-	font-family:"Aptos",sans-serif;
-	mso-ascii-font-family:Aptos;
-	mso-ascii-theme-font:minor-latin;
-	mso-hansi-font-family:Aptos;
-	mso-hansi-theme-font:minor-latin;
-	mso-font-kerning:1.0pt;
-	mso-ligatures:standardcontextual;
-	mso-fareast-language:EN-US;}
-</style>
-<![endif]-->
-</head>
+---
 
-<body lang=EN-IE style='tab-interval:36.0pt;word-wrap:break-word'>
-<!--StartFragment-->
+## Key Topics & Discussion Summaries
 
-<p class=MsoNormal><i><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'>AI-generated content. Make sure to check for
-accuracy.</span></i><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></p>
+### 1. Project Scope, Success Criteria & Onboarding
+- Reviewed overall project scope and the need to resolve key technical questions **before** the workshop.
+- Onboarding to AIBE is ongoing.
+- Clear success criteria must be defined.
+- Emphasis on removing blockers prior to engaging a wider stakeholder group.
 
-<p class=MsoNormal><b><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'>Key Topics and Discussion Summaries</span></b><span
-lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:
-EN-US'><o:p></o:p></span></p>
+---
 
-<ul style='margin-top:0cm' type=disc>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Project
-     Scope, Success Criteria, and Onboarding</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      team reviewed the overall project scope, emphasizing the need to clarify
-      all technical queries before the workshop. Onboarding to AIBE is ongoing,
-      with efforts to anticipate activities and define clear success criteria
-      for the workshop. The importance of addressing all blockers before
-      engaging a wider stakeholder group was highlighted. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>High-Level
-     Architecture and Network Design</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>A
-      high-level Azure-based architecture was presented, including connectivity
-      via VPN/ExpressRoute, use of BLOB storage for raw data, and a medallion
-      architecture (bronze, silver, gold layers). The design assumes no public
-      IPs, with all traffic routed through Microsoft’s backbone. The network
-      topology includes control, compute, and data planes, with VNet injection,
-      subnets for clusters, relay services, and private endpoints for Azure
-      PaaS services. The need for confirmation on the relay agent in the host subnet
-      was raised. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Authentication
-     and Identity Management</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      authentication flow uses Azure Private Link and Microsoft Entra ID
-      (formerly Azure AD). The group discussed whether authentication tokens
-      traverse the public internet or remain on the Microsoft backbone,
-      confirming that all authentication traffic stays within Microsoft’s
-      network. The use of workspace admins, data scientists, and data engineers
-      as core user groups was suggested. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Databricks
-     Control Plane Connectivity</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      team explored how the Databricks control plane connects to customer VNets
-      and Azure services. Questions were raised about routing traffic through
-      Azure Firewall, the use of UDRs, and whether connections to Databricks
-      services (logs, Hive Metastore) require public IPs. It was clarified that
-      Databricks is a first-party Microsoft service, so traffic remains on the
-      Azure backbone, but confirmation on FQDN resolution and IP requirements
-      was requested. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Azure
-     PaaS Services Required</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>For
-      phase zero, only Azure Data Lake Storage (ADLS) and Azure Key Vault (AKV)
-      are required. Databricks clusters need access to AKV for secret
-      management, aligning with AIB’s security practices. No other Azure
-      services (like ADF) are needed at this stage. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Databricks
-     Control Plane and Storage Access</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Discussion
-      clarified that, for classic compute, the Databricks control plane does
-      not need direct access to ADLS; clusters access storage via managed
-      identity. For serverless compute, private link connectivity from
-      Databricks’ cloud account to storage is required, but this is planned for
-      a later phase. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Data
-     Movement and Access Management</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      process for moving data from Databricks to external storage (e.g., BLOB
-      storage) was discussed. Using ADLS is preferred for simplicity and
-      governance, but copying to BLOB storage is possible if required. The
-      group debated whether to use separate containers for bronze/silver/gold
-      layers or a single container, agreeing that a single container is
-      sufficient for MVP, with flexibility to scale later. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Service
-     Principals and RBAC Permissions</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      preference for using Databricks service principals versus Entra ID
-      service principals was discussed. There are no limitations to using Entra
-      ID, and least-privilege RBAC permissions for storage and key vault access
-      were reviewed. Documentation links were requested and shared in the
-      chat.<span style='mso-spacerun:yes'>  </span><o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Custom
-     OS Images and Security Hardening</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      possibility of customizing the OS image for Databricks clusters was
-      raised, mainly for security agent installation and monitoring. It was
-      noted that customization is not recommended, but Databricks provides
-      tooling for monitoring and compliance. The need to address this with AIB
-      security was flagged as a potential blocker. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Infrastructure
-     Deployment and Automation</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>All
-      infrastructure provisioning (VNets, endpoints, etc.) will be automated
-      via Terraform, including use of the Databricks Terraform provider.
-      Day-to-day Databricks configuration and workspace management will be
-      handled by the application team, not the infra team. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Security
-     Analysis Tool (SAT)</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      SAT tool was introduced as a way to assess Databricks workspace security
-      posture against best practices. It does not assess the broader Azure
-      infrastructure, so additional observability and reporting will be needed
-      for AIB’s requirements. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Integration
-     with Bitbucket and Cloudbase</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Network
-      connectivity requirements for Bitbucket (for code) and Cloudbase (for
-      CI/CD) were discussed. The main requirement is outbound connectivity from
-      Databricks VMs to these services; further confirmation on specifics was
-      requested. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Traffic
-     Flow and Security Concerns</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>The
-      group clarified that most traffic is outbound from AIB to Databricks,
-      with inbound traffic being minimal. Outbound flows, especially through
-      firewalls, are subject to security scrutiny and need to align with AIB’s
-      network patterns. Outstanding questions remain on routing and firewall
-      traversal. <o:p></o:p></span></li>
- </ul>
- <li class=MsoNormal style='mso-list:l1 level1 lfo1'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Outstanding
-     Questions and Workshop Readiness</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'><o:p></o:p></span></li>
- <ul style='margin-top:0cm' type=circle>
-  <li class=MsoNormal style='mso-list:l1 level2 lfo1'><span lang=EN-US
-      style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Several
-      technical questions remain open, including relay agent requirements,
-      FQDN/IP resolution for Databricks services, OS image customization, and
-      Bitbucket/Cloudbase connectivity. The team agreed to proceed with the
-      workshop, making clear which items are assumptions or pending
-      confirmation, and to follow up with answers as soon as possible. <o:p></o:p></span></li>
- </ul>
-</ul>
+### 2. High-Level Architecture & Network Design
+- Azure-based architecture presented, including:
+  - VPN / ExpressRoute connectivity
+  - Azure Blob Storage for raw data
+  - Medallion architecture (Bronze / Silver / Gold)
+- No public IPs assumed; all traffic routed over the Microsoft backbone.
+- Network topology includes:
+  - Control plane, compute plane, data plane
+  - VNet injection
+  - Dedicated subnets for clusters and relay services
+  - Private Endpoints for Azure PaaS services
+- Clarification required on the **relay agent** role in the host subnet.
 
-<p class=MsoNormal><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'><o:p>&nbsp;</o:p></span></p>
+---
 
-<p class=MsoNormal><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'><o:p>&nbsp;</o:p></span></p>
+### 3. Authentication & Identity Management
+- Authentication via **Azure Private Link** and **Microsoft Entra ID**.
+- Confirmed that authentication tokens remain on Microsoft’s backbone.
+- Proposed core user groups:
+  - Workspace Admins
+  - Data Scientists
+  - Data Engineers
 
-<p class=MsoNormal><b><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'>Outstanding Questions and Blockers Discussed</span></b><span
-lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:
-EN-US'><o:p></o:p></span></p>
+---
 
-<ul style='margin-top:0cm' type=disc>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Relay
-     Agent/Host Subnet</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Clarification needed
-     on whether a VM or agent is required in the host subnet for secure cluster
-     connectivity (SCC), and what exactly is hosted there. 1<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Traffic
-     Routing via Azure Firewall</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Uncertainty
-     about whether traffic routed through Azure Firewall to Databricks control
-     plane services (like logs, Hive) stays on the Microsoft backbone or goes
-     to public IPs; confirmation required. 2<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>FQDN/IP
-     Resolution for Control Plane Services</span></b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>:
-     Need to confirm how FQDNs for Databricks control plane services are
-     resolved and whether public IPs are exposed or required for firewall
-     rules. 3<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Custom
-     OS Image/Hardening</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Open question on
-     whether custom OS images or additional hardening/monitoring agents can be
-     applied to Databricks cluster VMs, as required by AIB security standards.
-     4<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Outbound
-     Connectivity Patterns</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Need to clarify if
-     any bidirectional or outbound connectivity is required from AIB to
-     Databricks or external services, especially for Bitbucket and Cloudbase
-     integration. 5<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Serverless
-     Compute Connectivity</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Confirmation on when
-     serverless compute connectivity setup is required (phase zero vs. later
-     phases) and the associated network requirements. 6<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Minimum
-     RBAC Permissions</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Request for
-     documentation or confirmation of the minimum RBAC permissions required for
-     Databricks to access Azure resources, especially storage and Key Vault. 7<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Bitbucket
-     and Cloudbase Network Path</span></b><span lang=EN-US style='font-size:
-     11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Need to
-     confirm the exact network connectivity path required for Bitbucket and
-     Cloudbase integration with Databricks. 8<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>Databricks
-     Control Plane to ADLS</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Clarification on
-     whether the Databricks control plane needs direct connectivity to ADLS or
-     if all access is via compute plane only. 9<o:p></o:p></span></li>
- <li class=MsoNormal style='mso-list:l0 level1 lfo2'><b><span lang=EN-US
-     style='font-size:11.0pt;mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>IAM
-     Roles and Entra Groups</span></b><span lang=EN-US style='font-size:11.0pt;
-     mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>: Request for a list of
-     minimum roles/groups to be created in Entra ID to support Databricks
-     access and administration. 10<o:p></o:p></span></li>
-</ul>
+### 4. Databricks Control Plane Connectivity
+- Explored how the Databricks control plane connects to customer VNets and Azure services.
+- Open questions around:
+  - Azure Firewall routing
+  - UDR usage
+  - Whether logs / Hive Metastore require public IPs
+- Databricks confirmed as a **first-party Microsoft service**; further validation on FQDN/IP requirements requested.
 
-<p class=MsoNormal><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'>These were identified as potential blockers for
-the upcoming workshop and require follow-up or confirmation from the Databricks
-team or further internal review.<o:p></o:p></span></p>
+---
 
-<p class=MsoNormal><span lang=EN-US style='font-size:11.0pt;mso-bidi-font-size:
-12.0pt;mso-ansi-language:EN-US'><o:p>&nbsp;</o:p></span></p>
+### 5. Azure PaaS Services (Phase Zero)
+- Required services:
+  - **Azure Data Lake Storage (ADLS)**
+  - **Azure Key Vault (AKV)**
+- Databricks clusters require AKV access for secrets.
+- No requirement for ADF or other PaaS services at this stage.
 
-<p class=MsoNormal><span style='font-size:11.0pt;mso-bidi-font-size:12.0pt'><o:p>&nbsp;</o:p></span></p>
+---
 
-<p class=MsoNormal><span style='font-size:11.0pt;mso-bidi-font-size:12.0pt'><o:p>&nbsp;</o:p></span></p>
+### 6. Databricks Control Plane & Storage Access
+- **Classic compute**
+  - Control plane does **not** access ADLS directly.
+  - Compute plane accesses storage via Managed Identity.
+- **Serverless compute**
+  - Requires Private Link connectivity from Databricks cloud account.
+  - Planned for later phases.
 
-<p class=MsoNormal><a name="_MailAutoSig"><span style='font-size:11.0pt;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
-mso-fareast-language:EN-IE;mso-no-proof:yes'>Regards,<o:p></o:p></span></a></p>
+---
 
-<p class=MsoNormal><span style='mso-bookmark:_MailAutoSig'><span
-style='font-size:11.0pt;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast;mso-fareast-language:EN-IE;mso-no-proof:yes'><o:p>&nbsp;</o:p></span></span></p>
+### 7. Data Movement & Access Patterns
+- Preferred approach is ADLS for governance and simplicity.
+- Copying data to Blob Storage is possible if required.
+- MVP decision:
+  - Single container for Bronze / Silver / Gold layers.
+  - Option to separate later as scale increases.
 
-<p class=MsoNormal><span style='mso-bookmark:_MailAutoSig'><span
-style='font-size:11.0pt;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast;mso-fareast-language:EN-IE;mso-no-proof:yes'>Razmi</span></span><span
-style='mso-bookmark:_MailAutoSig'><span style='font-size:11.0pt;mso-fareast-font-family:
-Calibri;mso-no-proof:yes'><o:p></o:p></span></span></p>
+---
 
-<p class=MsoNormal><span style='mso-bookmark:_MailAutoSig'><span
-style='mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
-mso-fareast-language:EN-IE;mso-no-proof:yes'><br style='mso-special-character:
-line-break'>
-<![if !supportLineBreakNewLine]><br style='mso-special-character:line-break'>
-<![endif]><o:p></o:p></span></span></p>
+### 8. Service Principals & RBAC
+- Databricks vs Entra ID service principals discussed.
+- No limitations identified with Entra ID service principals.
+- Least-privilege RBAC reviewed for:
+  - ADLS
+  - Key Vault
+- Documentation links shared via chat.
 
+---
 
-  | Razmi Patel   Cloud Platforms, Architecture & Digital Workplace \| Enterprise Delivery   M: +34 691 027   011   Block H, Central Park, Dublin 18, D18 CK74   Empowering people to build a sustainable future
--- | --
+### 9. Custom OS Images & Security Hardening
+- Question raised around custom OS images and installing security/monitoring agents.
+- Databricks guidance:
+  - OS customisation not recommended.
+  - Native monitoring and compliance tooling available.
+- Identified as a potential **security blocker** requiring AIB review.
 
+---
 
+### 10. Infrastructure Deployment & Automation
+- All infrastructure to be provisioned via **Terraform**, including:
+  - VNets
+  - Private Endpoints
+  - Databricks workspaces
+- Databricks Terraform provider to be used.
+- Application teams manage Databricks configuration post-deployment.
 
+---
 
-<p class=MsoNormal><span style='mso-bookmark:_MailAutoSig'><span
-style='mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
-mso-fareast-language:EN-IE;mso-no-proof:yes'><o:p>&nbsp;</o:p></span></span></p>
+### 11. Security Analysis Tool (SAT)
+- SAT introduced to assess Databricks workspace security posture.
+- Limitation:
+  - Does **not** assess broader Azure infrastructure.
+- Additional observability required for AIB standards.
 
-<span style='mso-bookmark:_MailAutoSig'></span>
+---
 
-<p class=MsoNormal><o:p>&nbsp;</o:p></p>
+### 12. Integration with Bitbucket & Cloudbase
+- Requirement for outbound connectivity from Databricks compute.
+- Used for:
+  - Source control (Bitbucket)
+  - CI/CD (Cloudbase)
+- Network specifics still to be confirmed.
 
-<!--EndFragment-->
-</body>
+---
 
-</html>
+### 13. Traffic Flow & Security Considerations
+- Traffic is predominantly outbound from AIB to Databricks.
+- Minimal inbound traffic.
+- Firewall traversal and routing remain under review.
+- Must align with AIB network security patterns.
+
+---
+
+### 14. Workshop Readiness
+- Workshop will proceed with:
+  - Explicit assumptions documented
+  - Open items tracked for follow-up
+- Outstanding questions to be resolved post-workshop.
+
+---
+
+## Outstanding Questions & Potential Blockers
+
+1. **Relay Agent / Host Subnet**  
+   - Is a VM or agent required for Secure Cluster Connectivity (SCC)?  
+   - What is hosted in the host subnet?
+
+2. **Azure Firewall Traffic Routing**  
+   - Does traffic to the Databricks control plane stay on the Microsoft backbone?  
+   - Are public IPs involved?
+
+3. **FQDN / IP Resolution**  
+   - How are Databricks control plane FQDNs resolved?  
+   - Firewall rule implications?
+
+4. **Custom OS Images & Hardening**  
+   - Can AIB-mandated security agents be deployed?  
+   - Are alternative controls acceptable?
+
+5. **Outbound Connectivity Patterns**  
+   - Any bidirectional or special outbound requirements?  
+   - Bitbucket and Cloudbase specifics?
+
+6. **Serverless Compute Connectivity**  
+   - When is it required (Phase Zero vs later)?  
+   - What network changes are needed?
+
+7. **Minimum RBAC Permissions**  
+   - Confirm least-privilege RBAC for storage and Key Vault.
+
+8. **Bitbucket & Cloudbase Network Path**  
+   - Exact connectivity paths and firewall requirements.
+
+9. **Databricks Control Plane → ADLS**  
+   - Any direct connectivity required, or compute-only access?
+
+10. **IAM Roles & Entra ID Groups**  
+    - Minimum required roles and group model.
+
+---
+
+These items were identified as **potential blockers** and require follow-up with Databricks and internal AIB stakeholders before finalising the architecture.

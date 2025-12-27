@@ -1,25 +1,59 @@
-I. Support design and development of a custom SailPoint API connector for B2B users and Azure RBAC cloud groups, ensuring fit within AIB’s existing SailPoint deployment.
+## Scope of Work – SailPoint API Connector (B2B & Azure RBAC)
 
-II. Provide high-level and low-level design documentation aligned with AIB’s project framework.
+### Objectives
+- Design and deliver a **custom SailPoint API connector** to manage **B2B users** and **Azure RBAC cloud groups**, aligned with **AIB Cloud Foundation** and existing SailPoint deployments.
+- Ensure the solution meets **security, compliance, identity governance**, and **operational** requirements.
 
-III. Support integration of the connector with iRequest, working with KTSL/BMC teams.
+---
 
-IV. Work with Infosys to enable automated access reviews leveraging the connector’s features.
+### Key Responsibilities
 
-V. Identify and mitigate risks associated with the connector’s implementation.
+1. **Connector Design & Development**
+   - Support the design and development of a custom SailPoint API connector for:
+     - B2B user lifecycle management
+     - Azure RBAC cloud group management
+   - Ensure fit and compatibility with AIB’s existing SailPoint implementation.
 
-VI. Support testing, deployment, and adoption activities to ensure quality and compliance.
+2. **Architecture & Design Documentation**
+   - Produce **High-Level Design (HLD)** and **Low-Level Design (LLD)** documentation.
+   - Align documentation with AIB’s project framework, SailPoint best practices, and Cloud Foundation standards.
 
-VII. Facilitate knowledge transfer and support ongoing lifecycle management.
+3. **iRequest Integration**
+   - Support integration of the connector with **iRequest**.
+   - Collaborate with **KTSL** and **BMC** teams to align workflows and approval processes.
 
-Provide Subject Matter Expertise (SME) knowledge, direction, and leadership for designing and developing a custom SailPoint API connector to manage B2B users and Azure RBAC cloud groups in line with AIB’s Cloud Foundation delivery standards.
+4. **Automated Access Reviews**
+   - Work with **Infosys** to enable automated access reviews using the connector’s capabilities.
+   - Leverage SailPoint governance features to improve visibility and compliance.
 
-Collaborate with relevant technical delivery leads and stakeholders to define and maintain high-level and low-level design documentation for the connector, ensuring alignment with SailPoint best practices and AIB’s project management methodology.
+5. **Risk Identification & Mitigation**
+   - Identify and assess implementation risks.
+   - Define and implement practical mitigation strategies to ensure deployment readiness.
 
-Support the development, testing, and deployment of the custom API connector, providing expert guidance on using features such as group assignment, user lifecycle management, and role-based access control (RBAC) alignment.
+6. **Testing, Deployment & Adoption**
+   - Support functional and non-functional testing activities.
+   - Assist with deployment planning and execution.
+   - Ensure quality, compliance, and smooth adoption by operational teams.
 
-Identify and assess potential risks associated with the connector’s implementation, offering practical mitigation strategies and ensuring project readiness for deployment and adoption.
+7. **Knowledge Transfer & Lifecycle Management**
+   - Facilitate knowledge transfer to support and operations teams.
+   - Provide guidance on:
+     - Day-to-day usage
+     - Best practices
+     - Ongoing lifecycle management of the connector
 
-Ensure the quality of the connector’s deliverables by conducting regular reviews, aligning with AIB’s security, compliance, and identity governance requirements.
+---
 
-Facilitate knowledge transfer and best practices on the use of the connector, empowering operational teams with clear usage guidance and lifecycle management processes.
+### SME Responsibilities
+
+- Act as **Subject Matter Expert (SME)** providing technical direction and leadership.
+- Collaborate with technical delivery leads and stakeholders to:
+  - Define solution scope
+  - Maintain design artefacts
+  - Ensure alignment with SailPoint and AIB standards
+- Conduct regular design and delivery reviews to:
+  - Maintain quality
+  - Meet security and compliance expectations
+- Support long-term sustainability through clear documentation and operational enablement.
+
+---

@@ -1,144 +1,123 @@
-<html>
-<body>
-<!--StartFragment--><p data-start="0" data-end="29"><strong data-start="0" data-end="27">Summary of Key Outcomes</strong></p>
-<ul data-start="30" data-end="600">
-<li data-start="30" data-end="120">
-<p data-start="32" data-end="120">Agreement to enable SailPoint’s Non-Employee Risk Management (NERM) feature next week.</p>
-</li>
-<li data-start="121" data-end="231">
-<p data-start="123" data-end="231">Clarified requirements for B2B identities and attestation processes, including manager data and standards.</p>
-</li>
-<li data-start="232" data-end="332">
-<p data-start="234" data-end="332">Defined Service Account (“SPAdmin”) responsibilities and ownership for object/workflow creation.</p>
-</li>
-<li data-start="333" data-end="423">
-<p data-start="335" data-end="423">Planned sharing of existing Azure attestation designs and logical setup documentation.</p>
-</li>https://github.com/razmipatel/Random/wiki/_new
-<li data-start="424" data-end="518">
-<p data-start="426" data-end="518">Agreed to investigate new Entra connector capabilities and tie B2B users to AIB staff IDs.</p>
-</li>
-<li data-start="519" data-end="600">
-<p data-start="521" data-end="600">Identified action items for requirements gathering, quoting, and documentation.</p>
-</li>
-</ul>
-<hr data-start="602" data-end="605">
-<h2 data-start="607" data-end="662">SailPoint → Azure Integration Weekly Working Group</h2>
-<p data-start="663" data-end="802"><strong data-start="663" data-end="672">Date:</strong> 27 June 2025<br data-start="685" data-end="688">
-<strong data-start="688" data-end="697">Time:</strong> 11:00 – 12:00 BST<br data-start="715" data-end="718">
-<strong data-start="718" data-end="732">Attendees:</strong> Komal Jaidka, Razmi Patel, Sean O’Higgins, Ger Lynam, Andrew Davies</p>
-<hr data-start="804" data-end="807">
-<h3 data-start="809" data-end="839">1. Key Topics &amp; Discussion</h3>
-<ol data-start="841" data-end="2687">
-<li data-start="841" data-end="1046">
-<p data-start="844" data-end="865"><strong data-start="844" data-end="863">NERM Enablement</strong></p>
-<ul data-start="869" data-end="1046">
-<li data-start="869" data-end="958">
-<p data-start="871" data-end="958">Sean to drive enabling of SailPoint’s Non-Employee Risk Management feature next week.</p>
-</li>
-<li data-start="962" data-end="1046">
-<p data-start="964" data-end="1046">Aligns with DORA compliance and provides a “kill-switch” for compromised partners.</p>
-</li>
-</ul>
-</li>
-<li data-start="1048" data-end="1305">
-<p data-start="1051" data-end="1093"><strong data-start="1051" data-end="1091">Statement of Work (SOW) &amp; Resourcing</strong></p>
-<ul data-start="1097" data-end="1305">
-<li data-start="1097" data-end="1203">
-<p data-start="1099" data-end="1203">Sean’s SOW: Karolina to confirm project viability and provide names, project IDs, and chargeable time.</p>
-</li>
-<li data-start="1207" data-end="1305">
-<p data-start="1209" data-end="1305">Resource constraints and competing priorities noted; project initiation contingent on final SOW.</p>
-</li>
-</ul>
-</li>
-<li data-start="1307" data-end="1811">
-<p data-start="1310" data-end="1355"><strong data-start="1310" data-end="1353">B2B Identity &amp; Attestation Requirements</strong></p>
-<ul data-start="1359" data-end="1811">
-<li data-start="1359" data-end="1455">
-<p data-start="1361" data-end="1455"><strong data-start="1361" data-end="1385">Manager Information:</strong> Must be included in identity attributes; triggers for attestations.</p>
-</li>
-<li data-start="1459" data-end="1587">
-<p data-start="1461" data-end="1587"><strong data-start="1461" data-end="1486">Standards &amp; Controls:</strong> Leverage SailPoint policies; incorporate tokenized code and security controls for app development.</p>
-</li>
-<li data-start="1591" data-end="1717">
-<p data-start="1593" data-end="1717"><strong data-start="1593" data-end="1625">Service Account (“SPAdmin”):</strong> Defined as the SailPoint integration account—sole owner of workflows and object creation.</p>
-</li>
-<li data-start="1721" data-end="1811">
-<p data-start="1723" data-end="1811"><strong data-start="1723" data-end="1743">StaffID Mapping:</strong> B2B users to be tied with AIB staff IDs per Sean’s latest guidance.</p>
-</li>
-</ul>
-</li>
-<li data-start="1813" data-end="2109">
-<p data-start="1816" data-end="1849"><strong data-start="1816" data-end="1847">Object &amp; Workflow Ownership</strong></p>
-<ul data-start="1853" data-end="2109">
-<li data-start="1853" data-end="1983">
-<p data-start="1855" data-end="1983"><strong data-start="1855" data-end="1877">SPAdmin Ownership:</strong> All creation of groups/objects and workflows in Azure must be executed by SPAdmin, not human operators.</p>
-</li>
-<li data-start="1987" data-end="2109">
-<p data-start="1989" data-end="2109"><strong data-start="1989" data-end="2014">Prod Change Controls:</strong> Changes to production tenant require adherence to defined standards and documented test cases.</p>
-</li>
-</ul>
-</li>
-<li data-start="2111" data-end="2441">
-<p data-start="2114" data-end="2150"><strong data-start="2114" data-end="2148">Design Documentation &amp; Testing</strong></p>
-<ul data-start="2154" data-end="2441">
-<li data-start="2154" data-end="2296">
-<p data-start="2156" data-end="2296"><strong data-start="2156" data-end="2178">Azure Attestation:</strong> Share existing designs; produce a logical design document covering tagging, group hierarchy, and attestation flows.</p>
-</li>
-<li data-start="2300" data-end="2441">
-<p data-start="2302" data-end="2441"><strong data-start="2302" data-end="2324">Connector Testing:</strong> Evaluate new Entra connector for both existing and planned functionality; assess impacts of group creation in Azure.</p>
-</li>
-</ul>
-</li>
-<li data-start="2443" data-end="2687">
-<p data-start="2446" data-end="2479"><strong data-start="2446" data-end="2477">API &amp; Group Management Demo</strong></p>
-<ul data-start="2483" data-end="2687">
-<li data-start="2483" data-end="2597">
-<p data-start="2485" data-end="2597">SailPoint SME demonstrated API work on group management side; validated retrieval of groups via iRequest form.</p>
-</li>
-<li data-start="2601" data-end="2687">
-<p data-start="2603" data-end="2687">Action: Review overlap between iRequest forms (B2B &amp; Group Management) and PUR form.</p>
-</li>
-</ul>
-</li>
-</ol>
-<hr data-start="2689" data-end="2692">
-<h3 data-start="2694" data-end="2713">2. Action Items</h3>
-<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
-Owner | Task | Due Date
--- | -- | --
-Sean O’Higgins | Enable NERM feature in SailPoint (Non-Employee Risk Management). | 04 July 2025
-Karolina | Confirm SOW details: project scope, IDs, names, and charge time; send to Andrew Davies. | 30 June 2025
-Razmi Patel |   |  
+# SailPoint → Azure Integration  
+## Weekly Working Group – Summary
 
-<div class="sticky end-(--thread-content-margin) h-0 self-end select-none"><div class="absolute end-0 flex items-end"><span class="" data-state="closed"><button aria-label="Copy Table" class="hover:bg-token-bg-tertiary text-token-text-secondary my-1 rounded-sm p-1 transition-opacity group-[:not(:hover):not(:focus-within)]:pointer-events-none group-[:not(:hover):not(:focus-within)]:opacity-0"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon"><path d="M12.668 10.667C12.668 9.95614 12.668 9.46258 12.6367 9.0791C12.6137 8.79732 12.5758 8.60761 12.5244 8.46387L12.4688 8.33399C12.3148 8.03193 12.0803 7.77885 11.793 7.60254L11.666 7.53125C11.508 7.45087 11.2963 7.39395 10.9209 7.36328C10.5374 7.33197 10.0439 7.33203 9.33301 7.33203H6.5C5.78896 7.33203 5.29563 7.33195 4.91211 7.36328C4.63016 7.38632 4.44065 7.42413 4.29688 7.47559L4.16699 7.53125C3.86488 7.68518 3.61186 7.9196 3.43555 8.20703L3.36524 8.33399C3.28478 8.49198 3.22795 8.70352 3.19727 9.0791C3.16595 9.46259 3.16504 9.95611 3.16504 10.667V13.5C3.16504 14.211 3.16593 14.7044 3.19727 15.0879C3.22797 15.4636 3.28473 15.675 3.36524 15.833L3.43555 15.959C3.61186 16.2466 3.86474 16.4807 4.16699 16.6348L4.29688 16.6914C4.44063 16.7428 4.63025 16.7797 4.91211 16.8027C5.29563 16.8341 5.78896 16.835 6.5 16.835H9.33301C10.0439 16.835 10.5374 16.8341 10.9209 16.8027C11.2965 16.772 11.508 16.7152 11.666 16.6348L11.793 16.5645C12.0804 16.3881 12.3148 16.1351 12.4688 15.833L12.5244 15.7031C12.5759 15.5594 12.6137 15.3698 12.6367 15.0879C12.6681 14.7044 12.668 14.211 12.668 13.5V10.667ZM13.998 12.665C14.4528 12.6634 14.8011 12.6602 15.0879 12.6367C15.4635 12.606 15.675 12.5492 15.833 12.4688L15.959 12.3975C16.2466 12.2211 16.4808 11.9682 16.6348 11.666L16.6914 11.5361C16.7428 11.3924 16.7797 11.2026 16.8027 10.9209C16.8341 10.5374 16.835 10.0439 16.835 9.33301V6.5C16.835 5.78896 16.8341 5.29563 16.8027 4.91211C16.7797 4.63025 16.7428 4.44063 16.6914 4.29688L16.6348 4.16699C16.4807 3.86474 16.2466 3.61186 15.959 3.43555L15.833 3.36524C15.675 3.28473 15.4636 3.22797 15.0879 3.19727C14.7044 3.16593 14.211 3.16504 13.5 3.16504H10.667C9.9561 3.16504 9.46259 3.16595 9.0791 3.19727C8.79739 3.22028 8.6076 3.2572 8.46387 3.30859L8.33399 3.36524C8.03176 3.51923 7.77886 3.75343 7.60254 4.04102L7.53125 4.16699C7.4508 4.32498 7.39397 4.53655 7.36328 4.91211C7.33985 5.19893 7.33562 5.54719 7.33399 6.00195H9.33301C10.022 6.00195 10.5791 6.00131 11.0293 6.03809C11.4873 6.07551 11.8937 6.15471 12.2705 6.34668L12.4883 6.46875C12.984 6.7728 13.3878 7.20854 13.6533 7.72949L13.7197 7.87207C13.8642 8.20859 13.9292 8.56974 13.9619 8.9707C13.9987 9.42092 13.998 9.97799 13.998 10.667V12.665ZM18.165 9.33301C18.165 10.022 18.1657 10.5791 18.1289 11.0293C18.0961 11.4302 18.0311 11.7914 17.8867 12.1279L17.8203 12.2705C17.5549 12.7914 17.1509 13.2272 16.6553 13.5313L16.4365 13.6533C16.0599 13.8452 15.6541 13.9245 15.1963 13.9619C14.8593 13.9895 14.4624 13.9935 13.9951 13.9951C13.9935 14.4624 13.9895 14.8593 13.9619 15.1963C13.9292 15.597 13.864 15.9576 13.7197 16.2939L13.6533 16.4365C13.3878 16.9576 12.9841 17.3941 12.4883 17.6982L12.2705 17.8203C11.8937 18.0123 11.4873 18.0915 11.0293 18.1289C10.5791 18.1657 10.022 18.165 9.33301 18.165H6.5C5.81091 18.165 5.25395 18.1657 4.80371 18.1289C4.40306 18.0962 4.04235 18.031 3.70606 17.8867L3.56348 17.8203C3.04244 17.5548 2.60585 17.151 2.30176 16.6553L2.17969 16.4365C1.98788 16.0599 1.90851 15.6541 1.87109 15.1963C1.83431 14.746 1.83496 14.1891 1.83496 13.5V10.667C1.83496 9.978 1.83432 9.42091 1.87109 8.9707C1.90851 8.5127 1.98772 8.10625 2.17969 7.72949L2.30176 7.51172C2.60586 7.0159 3.04236 6.6122 3.56348 6.34668L3.70606 6.28027C4.04237 6.136 4.40303 6.07083 4.80371 6.03809C5.14051 6.01057 5.53708 6.00551 6.00391 6.00391C6.00551 5.53708 6.01057 5.14051 6.03809 4.80371C6.0755 4.34588 6.15483 3.94012 6.34668 3.56348L6.46875 3.34473C6.77282 2.84912 7.20856 2.44514 7.72949 2.17969L7.87207 2.11328C8.20855 1.96886 8.56979 1.90385 8.9707 1.87109C9.42091 1.83432 9.978 1.83496 10.667 1.83496H13.5C14.1891 1.83496 14.746 1.83431 15.1963 1.87109C15.6541 1.90851 16.0599 1.98788 16.4365 2.17969L16.6553 2.30176C17.151 2.60585 17.5548 3.04244 17.8203 3.56348L17.8867 3.70606C18.031 4.04235 18.0962 4.40306 18.1289 4.80371C18.1657 5.25395 18.165 5.81091 18.165 6.5V9.33301Z"></path></svg></button></span></div></div></div></div>
-<ol data-start="3318" data-end="3938">
-<li data-start="3318" data-end="3423">
-<p data-start="3321" data-end="3423">Discuss database lookup integration (new entitlement DB) with IT PAM team and document requirements.</p>
-</li>
-<li data-start="3424" data-end="3938">
-<p data-start="3427" data-end="3938">Confirm overlap between request forms and PUR form with Andrew. | 02 July 2025 |<br>
-| <strong data-start="3510" data-end="3523">Ger Lynam</strong>       | Investigate connector access levels and document any gaps for current Entra integration.               | 03 July 2025 |<br>
-| <strong data-start="3654" data-end="3671">Andrew Davies</strong>   | Share scope of work template with Karolina; prepare quote/work order for AIB.                         | 01 July 2025 |<br>
-| <strong data-start="3797" data-end="3813">Komal Jaidka</strong>    | Collate SME onboarding notes and update project timeline (including RAT clearance).                    | 30 June 2025 |</p>
-</li>
-</ol>
-<hr data-start="3940" data-end="3943">
-<h3 data-start="3945" data-end="3963">3. In Progress</h3>
-<ul data-start="3965" data-end="4396">
-<li data-start="3965" data-end="4087">
-<p data-start="3967" data-end="4087"><strong data-start="3967" data-end="3998">Connector Scope Definition:</strong> Sean/Ger drafting detailed requirements, test plans, and development effort estimates.</p>
-</li>
-<li data-start="4088" data-end="4167">
-<p data-start="4090" data-end="4167"><strong data-start="4090" data-end="4109">SME Onboarding:</strong> Bhavana’s lab access cleared; offline testing underway.</p>
-</li>
-<li data-start="4168" data-end="4291">
-<p data-start="4170" data-end="4291"><strong data-start="4170" data-end="4195">Entitlement Database:</strong> Prototype lookup DB to support dropdown lists; integration design with SailPoint in progress.</p>
-</li>
-<li data-start="4292" data-end="4396">
-<p data-start="4294" data-end="4396"><strong data-start="4294" data-end="4325">Manual Attestation Process:</strong> Current manual flow documented; fetching manager info being automated.</p>
-</li>
-</ul>
-<!--EndFragment-->
-</body>
-</html>
+---
+
+## Summary of Key Outcomes
+- Agreed to enable **SailPoint Non-Employee Risk Management (NERM)** next week.
+- Clarified **B2B identity** and **attestation requirements**, including manager data and standards.
+- Defined **Service Account (SPAdmin)** responsibilities and ownership for object and workflow creation.
+- Planned sharing of existing **Azure attestation designs** and logical setup documentation.
+- Agreed to investigate **new Entra ID connector capabilities** and tie B2B users to **AIB staff IDs**.
+- Identified action items covering requirements gathering, quoting, and documentation.
+
+---
+
+## Meeting Details
+
+- **Date:** 27 June 2025  
+- **Time:** 11:00 – 12:00 BST  
+- **Attendees:**  
+  - Komal Jaidka  
+  - Razmi Patel  
+  - Sean O’Higgins  
+  - Ger Lynam  
+  - Andrew Davies  
+
+---
+
+## 1. Key Topics & Discussion
+
+### 1.1 NERM Enablement
+- Sean to lead enabling **SailPoint Non-Employee Risk Management** next week.
+- Supports **DORA compliance** and provides a “kill-switch” for compromised partners.
+
+---
+
+### 1.2 Statement of Work (SOW) & Resourcing
+- Karolina to confirm project viability and provide:
+  - Project names
+  - Project IDs
+  - Chargeable time
+- Resource constraints noted; project start dependent on finalised SOW.
+
+---
+
+### 1.3 B2B Identity & Attestation Requirements
+- **Manager Information**
+  - Mandatory identity attribute
+  - Used to trigger attestation workflows
+- **Standards & Controls**
+  - Use SailPoint policy framework
+  - Incorporate tokenised code and security controls for app development
+- **Service Account (SPAdmin)**
+  - Defined as the SailPoint integration account
+  - Sole owner of workflows and object creation
+- **StaffID Mapping**
+  - All B2B users to be linked to AIB staff IDs
+
+---
+
+### 1.4 Object & Workflow Ownership
+- **SPAdmin Ownership**
+  - All Azure group, object, and workflow creation must be executed by SPAdmin
+  - No manual creation by human operators
+- **Production Change Controls**
+  - All production changes must meet agreed standards
+  - Test cases must be documented
+
+---
+
+### 1.5 Design Documentation & Testing
+- **Azure Attestation**
+  - Share existing designs
+  - Produce a logical design covering:
+    - Tagging strategy
+    - Group hierarchy
+    - Attestation flows
+- **Connector Testing**
+  - Evaluate new Entra ID connector
+  - Validate current and future functionality
+  - Assess implications of group creation in Azure
+
+---
+
+### 1.6 API & Group Management Demo
+- SailPoint SME demonstrated:
+  - API-based group management
+  - Group retrieval via iRequest forms
+- Action required to review overlap between:
+  - B2B iRequest form
+  - Group Management iRequest form
+  - PUR form
+
+---
+
+## 2. Action Items
+
+| Owner | Task | Due Date |
+|---|---|---|
+| Sean O’Higgins | Enable SailPoint NERM feature | 04 July 2025 |
+| Karolina | Confirm SOW details (scope, IDs, names, charge time) and send to Andrew Davies | 30 June 2025 |
+| Razmi Patel | Discuss entitlement database lookup with IT PAM team and document requirements | TBD |
+| Ger Lynam | Investigate connector access levels and document gaps for current Entra integration | 03 July 2025 |
+| Andrew Davies | Share SOW template with Karolina; prepare quote/work order for AIB | 01 July 2025 |
+| Komal Jaidka | Collate SME onboarding notes and update project timeline (incl. RAT clearance) | 30 June 2025 |
+
+---
+
+## 3. In Progress
+
+- **Connector Scope Definition**  
+  Sean and Ger drafting detailed requirements, test plans, and development effort estimates.
+
+- **SME Onboarding**  
+  Bhavana’s lab access cleared; offline testing in progress.
+
+- **Entitlement Database**  
+  Prototype lookup database for dropdown values under development; SailPoint integration design ongoing.
+
+- **Manual Attestation Process**  
+  Current manual process documented; automation of manager information retrieval underway.
+
+---
