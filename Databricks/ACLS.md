@@ -1,6 +1,4 @@
-Since this is **Databricks with Unity Catalog**, the permission model is **catalog/schema/table–based**, and **workspace admin rights alone are *not* sufficient** for data access.
 
-Let’s break this down carefully.
 
 * * *
 
