@@ -11,7 +11,7 @@ Welcome to the organized Wiki.
 - [LLD](SailPoint/LLD.md)
 - [Overview](SailPoint/Overview.md)
 - [Requirements List](SailPoint/Requirements-List.md)
-- [SOW](SailPoint/SOW.md)
+
 - [Terminology](SailPoint/Terminology.md)
 
 ## Databricks
@@ -20,7 +20,7 @@ Welcome to the organized Wiki.
 - [Copilot Summary](Databricks/Copilot-Summary.md)
 - [Email to Security](Databricks/Email-to-Security.md)
 - [IAM Questions](Databricks/IAM-Questions.md)
-- [Interview Questions](Databricks/Interview-Questions.md)
+
 - [Managed Identities](Databricks/Managed-Identities.md)
 - [Storage Credential Naming](Databricks/Storage-Credential-Naming.md)
 - [Troubleshooting External Location](Databricks/Troubleshooting-External-Location.md)
@@ -29,7 +29,7 @@ Welcome to the organized Wiki.
 
 ## Azure & Cloud Security
 - [AKS Design Tasks](Azure/AKS-Design-Tasks.md)
-- [Bastion](Azure/Bastion.md)
+
 - [Bastion 4](Azure/Bastion-4.md)
 - [Cloud IAM Controls](Azure/Cloud-IAM-Controls.md)
 - [Cloud Security Engineer Role](Azure/Cloud-Security-Engineer-Role.md)
@@ -48,16 +48,4 @@ Welcome to the organized Wiki.
 - [SPN](Azure/SPN.md)
 - [VM Linux](Azure/VM-Linux.md)
 
-## Meeting Notes
-- [Azure Bastion Meeting](Meeting-Notes/Azure-Bastion-Meeting.md)
-- [Bhavana re groups](Meeting-Notes/Bhavana-re-groups.md)
-- [Identity Governance SailPoint Cloud Summary](Meeting-Notes/Identity-Governance-SailPoint-Cloud-Summary.md)
-- [SailPoint Meeting](Meeting-Notes/SailPoint-meeting.md)
-- [SailPoint NERM Minutes](Meeting-Notes/SailPoint-NERM-minutes.md)
 
-## Miscellaneous
-- [AS IS Architecture](Misc/AS-IS-Architecture.md)
-- [Data and Tech Architecture](Misc/Data-and-Tech-Architecture.md)
-- [OAT](Misc/OAT.md)
-- [SOS](Misc/SOS.md)
-- [WARA](Misc/WARA.md)
