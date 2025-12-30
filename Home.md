@@ -39,7 +39,6 @@ Welcome to the organized Wiki.
 - [IAM Checklist](Azure/IAM-checklist.md)
 - [IAM Comprehensive List](Azure/IAM-Comprehensive-List.md)
 - [Identity](Azure/Identity.md)
-- [Jump Server Options](Azure/Jump-Server-Options.md)
 - [KQL ACR Access](Azure/KQL-ACR-Access.md)
 - [KQL Azure Gateway](Azure/KQL-Azure-Gateway.md)
 - [KQL Sign in Logs](Azure/KQL-Sign-in-Logs.md)
