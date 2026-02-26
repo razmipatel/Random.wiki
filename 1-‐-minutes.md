@@ -1,88 +1,84 @@
-### Key outcomes (what you need to know)
+## Key outcomes (what you can action)
 
-- The call was about **turning an existing Test-only task list into a complete plan for Production**, with **clear owners and dependencies**.
-- A major open point is **change classification** (existing vs new service) and whether it triggers **ARB / heavier governance**.
-- Delivery to Prod depends heavily on **SailPoint/Entra connector deployments** (Dev → Pre-Prod → Prod), **Access Package build-out**, and a **workaround for PIM-enabled group membership aggregation** until SailPoint ships a fix.
+- **Agreed approval model (2-stage):** *Hiring/Line Manager* → *B2B Sponsor / Partner Relationship Manager group*.
+- **Approver groups:** SailPoint approvals must use **SailPoint Work Groups**, but you can **drive membership from AD groups** (AD group ↔ SailPoint role/workgroup mapping via aggregation), so ownership and change control can stay “in AD”.
+- **Who can submit the form:** still open, but direction is to **restrict form visibility to a controlled “B2B Submitters” population** (likely AD-driven), rather than exposing it to everyone who can log into SailPoint.
+- **Scaling beyond Globant:** form will start with **Globant**, but design assumes a **partner dropdown** that will route to **partner-specific sponsor groups** as more partners are onboarded.
+- **Delivery governance:** Sam will create the **Jira Epic + initial story structure**, then Sean/Ian will deep-dive and help with **Git/branching/promotion across SailPoint environments**.
 
 * * *
 
-## Summary of the planning call
+## Summary of the call (B2B workflow approvals)
 
-### 1) Purpose of the session
+### 1) Why the call happened
 
-- Razmi was helping **Brian** by expanding the plan: ensuring tasks are captured, marked as **Completed / In Progress / Not Started**, and clarifying that “Completed” work is largely **in Test**.
-- Focus was on what must happen to move from **Test → Pre-Prod → Prod**, and who owns each activity.
+- Simon/Sean have built the **B2B request form in SailPoint**.
+- The missing piece is the **approval workflow** and the **operating model** for who can submit/approve, and how the approver groups are managed.
 
-### 2) Governance / Change classification decision (open)
+### 2) Decision: approval flow to implement
 
-- Raquel (new PM) raised a key issue: is this change an **existing service enhancement** or a **new service**?
-- Razmi + Brian’s view: it’s **existing** (so ideally no ARB), but **needs confirmation**.
-- Brian will follow up / challenge the classification and potentially involve a more experienced delivery lead (“Don …”) to help navigate the process.
-- There’s also a nuance: **Access Packages are “new” as a capability**, and **SailPoint forms may be the first use in the bank**, which could push it toward stricter governance.
+- The call converged on reusing the earlier iRequest-style approach:
 
-### 3) Ownership model for ongoing operations (open)
+    1. **Line Manager (Hiring Manager) approval** — manager of the AIB requester/submitter (capturable in SailPoint).
+    2. **B2B Sponsor approval** — a **group** of AIB staff who own the partner relationship (partner mgmt / programme owner / relationship managers).
+- A possible “third approver” (Identity/Security) was discussed early on, but **no decision** was made to add it now; focus is on the **two-level control** as the workable baseline.
 
-- Brian has a planned discussion with **Shea (Identity Management team)** to confirm whether they will own **ongoing Access Package creation and maintenance**.
-- Ongoing ownership is split:
+### 3) How approvals will be implemented technically (SailPoint groups vs AD groups)
 
-    - **Entra Entitlement Management side**: potentially owned by Identity Management.
-    - **SailPoint side**: still needs clarity, including how exceptions are handled.
+- Concern raised: SailPoint forms support approvals via **SailPoint Work Groups** (not directly “AD group approvals”).
+- Resolution: you can still manage membership in **AD**, and have SailPoint **aggregate** that into the right **Work Group**:
 
-### 4) Access Package inputs: “group matrix” dependency
+    - Users are placed into **AD groups**.
+    - SailPoint aggregation/roles map those users into **Work Groups**.
+    - Those Work Groups are then used for **form approvals**.
+- This matches how people already get SailPoint access (auditor/admin/etc.) today: **AD group → aggregation → SailPoint work group/roles**.
 
-- Because access has historically been done via change requests mapping people to groups, the team needs a **group matrix / role-to-groups mapping**:
+### 4) Who should be allowed to submit the form (form visibility / access control)
 
-    - Example: “Developer type X needs groups A/B/C; developer type Y needs X/Y/Z.”
-- Brian to follow up with **Maurice Logan** to produce this matrix.
-- This matrix becomes a hard dependency for building consistent Access Packages in Prod.
+- This was flagged as a key control point and not fully settled.
+- Options discussed:
 
-### 5) Policy decisions still required (Razmi to draft / automate)
+    - **Loose control**: leave form accessible to anyone with SailPoint access and rely on approvals to reject bad requests.
+    - **Preferred direction**: restrict form access to a controlled population (e.g., “**B2B Submitters**” work group), likely driven by **AD group membership**.
+- Rationale: this is the **first SailPoint form use case**, so establishing a repeatable pattern for **permissioning forms per use case** matters.
 
-They need agreement on policy parameters such as:
+### 5) Partner model and how it grows
 
-- **Approver model** (internal vs external request paths; number/type of approvers).
-- **Access duration** (e.g., 90 days vs permanent).
-- **How removal happens** (expiration vs certification/access review campaigns).
+- Current delivery scope: **B2B for Globant** (first partner).
+- Forward-looking: introduce a **Partner dropdown** on the form so approvals can route to the correct **partner sponsor group** (per partner).
+- Assumption: sponsors are **AIB staff** (not external).
 
-Razmi confirmed:
+### 6) Operational onboarding / change process for new partners
 
-- He has already automated **catalogues** and **access packages** creation, and will implement **policies** in a flexible way (duration/logic configurable once decisions are made).
-- **Frank** will use Razmi’s automation scripts to create Access Packages—**but only after** the connector is deployed and the group matrix exists.
+- It was implied that onboarding a new partner will require a **bundle of tasks**, likely managed under a **change record/template**, including:
 
-### 6) SailPoint Entra ID connector rollout (critical path)
+    - Identity tasks (e.g., Frank/Identity Mgmt actions)
+    - Update the form to add partner option(s)
+    - Create/maintain **AD groups** for submitters and sponsor approvers (and their mapped SailPoint work groups)
+    - Ensure approvers have the right SailPoint access to action approvals
 
-- A **new Entra ID connector** is deployed in **Dev** and used for testing / plugin development.
-- It still must be deployed into **Pre-Prod** and then **Prod** (owner likely **Ian Siri / SailPoint team**).
-- Expected approach:
+### 7) Delivery tracking / Jira + engineering workflow
 
-    - Deploy to Pre-Prod → validate → promote to Prod → validate again.
-- A key unknown: whether SailPoint has **fixed deployment windows** (monthly/quarterly) or can deploy ad hoc. Brian noted he’d check.
+- Sam will:
 
-### 7) PIM-enabled group membership aggregation issue (risk + workaround)
+    - Create the **Epic** and initial **story structure** in Jira.
+    - Review with Razmi on Tuesday.
+- Sean/Ian will then support:
 
-- Current limitation: SailPoint out-of-the-box can aggregate:
+    - **Branching/repo setup** (Git), PR workflow
+    - Moving the workflow through **SailPoint environments** (Dev/Test/Prod promotion approach)
 
-    - Entra roles (PIM eligible roles) ✅
-    - Standard group memberships ✅
-    - **BUT NOT PIM-enabled group memberships** ❌ (eligible membership data).
-- Microsoft has resolved a related issue; SailPoint will incorporate it in a **future IIQ version**.
-- Until that release exists, Razmi provided a **PowerShell-based workaround** to pull the entitlements; **Sean Gallagher** is assessing how to implement it and how it will appear/behave in SailPoint once ingested.
-- Sean’s work was marked ~**10%** (early stage), and this becomes a dependency for enabling the capability in Prod.
+* * *
 
-### 8) Certifications / Access reviews sequencing
+## Open questions / follow-ups captured
 
-- Once the PIM-group workaround is implemented in Prod, **Sean + J (Infosys)** can:
+- **Form access control:** exact rule for who can submit (AD group? employee-type filter? grade/people-leader policy?) needs to be decided.
+- **Partner sponsor definition:** confirm whether sponsor is **programme owner** vs **partner management** vs **relationship manager** per partner, and how many sponsors per partner.
+- **Access for approvers:** confirm if approvers need additional SailPoint access/roles (and whether iRequest is used to grant that access).
+- **New partner onboarding “template”:** agree the standard set of tasks and owners when adding a new partner (groups, dropdown update, identity steps, etc.).
 
-    - Review groups
-    - Configure **certification campaigns**
-- Dependency was explicitly called out: **Prod enablement before certification setup**.
+* * *
 
-### 9) Documentation responsibilities
+## Suggested “one-liner” outcome statement (for your notes/Jira)
 
-- **Raquel** owns the delivery framework / control documents and has the latest **HLD/LLD templates/versions (ARB format)**.
-- Documentation for the **B2B form** sits with **Simon / Morris** (Razmi not heavily involved there).
-
-### 10) Actions agreed in-call
-
-- Razmi will send wording to help capture the **PIM-group limitation as a formal risk** (dependency on a future SailPoint release).
-- Brian will take the expanded plan and “start chipping away,” validating dependencies and confirming deployment schedule/governance path.
+“Implement SailPoint B2B onboarding approvals using a 2-stage workflow (Line Manager → Partner Sponsor work group), with SailPoint work groups mapped from AD groups via aggregation; restrict form submission to a controlled submitter population and scale via partner dropdown + partner-specific sponsor groups.”
