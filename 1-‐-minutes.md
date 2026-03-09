@@ -1,86 +1,254 @@
-**Summary of the Call**
+**Summary of the Multi-Region Azure Call**
 
-**Key Points (Executive Summary)**
+**Key Takeaways**
 
-- Brian will likely be unavailable for some time due to the death of his father.
-- You have been asked to **step in and help drive the governance model for Access Packages**, particularly around approvals and personas.
-- A discussion with **Frank on Monday** is expected to progress this work.
-- The intended model is that **workload owners define Access Packages and roles**, while **Identity runs automation scripts to create them**.
-- **Certification responsibilities will sit with the resource/workload owners**, not the Identity team, and will be handled through SailPoint campaigns once ready.
-- The immediate priority is to **get an initial version operational quickly**, even if it is not fully refined.
-
-* * *
-
-## Detailed Notes
-
-### 1. Brian’s Availability
-
-- Brian will likely be away from work due to a **family bereavement (his father has passed away)**.
-- As a result, some of the tasks he was expected to help with—particularly around **Access Package governance and role ownership**—need interim support.
-
-### 2. Request for Your Support
-
-You were asked to **lean in and help progress the governance aspects of Access Packages**, specifically:
-
-- Clarifying **who approves Access Package requests**.
-- Defining **personas/roles responsible for access governance**.
-- Helping establish **a workable operating model** for the initial rollout.
-
-This is considered important for progressing the **B2B onboarding work**.
-
-### 3. Planned Discussion with Frank
-
-- You are expected to **discuss this with Frank on Monday**.
-- The goal is to help clarify:
-
-    - Governance personas
-    - Ownership model
-    - Approval responsibilities
-
-This will help move the project forward despite Brian’s absence.
-
-### 4. Proposed Operating Model for Access Packages
-
-The intended design is:
-
-**Workload Owners**
-
-- Define roles required for their project or application.
-- Identify the access required for each role.
-- Define the associated Access Packages.
-
-Example:
-
-- A project may define **4 roles**, resulting in **4 Access Packages**.
-
-**Identity Team**
-
-- Executes the **automation scripts** to create Access Packages.
-- Provides the **technical implementation**, not the governance ownership.
-
-**Certification**
-
-- Quarterly access certification will be required.
-- This will be handled through **SailPoint certification campaigns**.
-- Responsibility will sit with the **same owners who define the packages**, not the Identity team.
-
-### 5. Immediate Goal
-
-The priority is to:
-
-- **Get the first set of Access Packages operational quickly.**
-- Accept that the first version **does not need to be perfect**.
-- Establish a **working governance model that can be improved later**.
-
-### 6. Logistics
-
-- Simon will be **in London Monday–Tuesday**, reachable by phone or email if needed.
-- Further follow-up will happen once he returns.
+- AIB is expanding its Azure footprint from **North Europe (Ireland)** to a **secondary region: Sweden Central**.
+- The objective is **Disaster Recovery (DR)** for the **Mobile 4 platform**, not high availability.
+- The **target RTO is 4 hours**, with a **DR exercise scheduled for 13 June (Week 15)**.
+- The work will progress through **Design → Build → Deployment → Testing → DR Exercise → Hypercare**.
+- Initial work focuses on **landing zone capabilities, networking, and connectivity**, followed by workload enablement (primarily **AKS**).
+- Several services and workloads (e.g., **Databricks, Teradata, some databases**) remain **out of scope**.
 
 * * *
 
-✅ **Outcome of the Call**
+# Multi-Region Azure Call – Summary
 
-- You will **help drive Access Package governance temporarily**.
-- You will **align with Frank on Monday** to clarify personas and approval responsibilities.
-- The team will **move ahead with the first batch of Access Packages** using the proposed ownership model.
+## 1. Objective of the Initiative
+
+The program aims to **extend AIB’s Azure environment from a single-region deployment (North Europe) to a secondary region (Sweden Central)** to support **Disaster Recovery for Mobile 4 services**.
+
+Key objectives:
+
+- Implement **DR capability for critical Mobile 4 workloads**
+- Establish a **secondary landing zone in Sweden Central**
+- Enable **failover capability within a 4-hour RTO**
+- Prepare for a **DR test scheduled for 13 June**
+
+This initiative focuses specifically on **resilience**, not active-active architecture.
+
+* * *
+
+# 2. Scope of the Work
+
+## In Scope
+
+The following elements will be implemented in the secondary region:
+
+### Core Platform
+
+- Landing zone foundation
+- Logging and monitoring
+- Security controls
+- Base networking
+
+### Connectivity
+
+- Hub networking
+- ExpressRoute connectivity
+- Gateways
+- Firewalls
+- Traffic routing changes
+
+### Application Layer
+
+- **AKS clusters supporting Mobile 4 services**
+- Deployment pipelines enabling applications to deploy into Sweden Central
+
+### Environments in the Secondary Region
+
+Three environments will exist:
+
+| Environment | Purpose |
+| --- | --- |
+| **Lab** | Infrastructure testing and validation |
+| **Pre-Production** | Application validation |
+| **Production** | DR failover target |
+
+The **lab environment** will primarily validate infrastructure components such as networking, connectivity, and failover mechanics.
+
+* * *
+
+# 3. Out of Scope
+
+Several workloads are excluded from the current DR scope:
+
+- Databricks
+- Teradata
+- Some database workloads
+- Meniga application
+- Certain value stream databases (decision pending)
+
+Reason for exclusions:
+
+- **Application complexity**
+- **Difficulty synchronising data across regions**
+
+For example:
+
+- The **Meniga application** was excluded due to **data synchronisation complexity across regions**.
+
+* * *
+
+# 4. DR Architecture Approach
+
+### Strategy
+
+This design implements **Disaster Recovery, not High Availability**.
+
+Implications:
+
+- No **active-active architecture**
+- No **blue-green deployments**
+- Services remain **primary in Ireland**
+- Sweden Central acts as a **standby DR region**
+
+### Example Database Model
+
+If databases are included later:
+
+| Region | Role |
+| --- | --- |
+| Ireland | Primary (read/write) |
+| Sweden | Secondary (read-only until failover) |
+
+Failover would be managed using **cluster failover mechanisms**.
+
+* * *
+
+# 5. Traffic and Workload Distribution
+
+For networking and connectivity:
+
+- **Hub networking will be fully replicated** in Sweden Central.
+
+For workloads:
+
+- Only **5–10% of workload capacity initially deployed in Sweden**.
+
+This supports:
+
+- Failover readiness
+- Infrastructure validation
+- Reduced cost footprint
+
+* * *
+
+# 6. Design and Delivery Timeline
+
+### Phase 1 – Design (3–4 weeks)
+
+Activities:
+
+- Technical workshops
+- Architectural decisions
+- Low-level design definition
+- Risk and dependency identification
+
+### Phase 2 – Build
+
+Deployment of:
+
+- Landing zone components
+- Networking and connectivity
+- Security baseline
+
+### Phase 3 – Workload Enablement
+
+- AKS deployment
+- Pipeline deployment capability
+- Application onboarding
+
+### Phase 4 – Testing
+
+Testing will include:
+
+- Infrastructure validation
+- Connectivity checks
+- DR readiness testing
+
+### Phase 5 – DR Exercise
+
+- **Scheduled: Saturday 13 June**
+- Simulated failover event
+
+### Phase 6 – Hypercare
+
+- **3–4 weeks post-DR test**
+
+* * *
+
+# 7. Key Risks and Dependencies Identified
+
+Several technical risks still need validation:
+
+### Azure Platform Limits
+
+- CPU quota limits
+- Subscription limits
+- Availability zone capacity in Sweden Central
+
+### Infrastructure Readiness
+
+- ExpressRoute connectivity
+- Networking topology replication
+
+### Design Dependencies
+
+- Final decision on database inclusion
+- Traffic management updates (Front Door / Akamai)
+
+These items will be addressed during the **design workshops starting this week**.
+
+* * *
+
+# 8. Governance and Stakeholders
+
+A stakeholder list has been created covering:
+
+- Cloud Infrastructure
+- Networking
+- Security
+- Microsoft CSA team
+- Enterprise Architecture
+- Application teams
+
+A **RACI model will be created** to clarify ownership.
+
+Leadership has designated **Multi-Region as a priority initiative**, meaning:
+
+- Regular **stand-ups**
+- Weekly **leadership reporting**
+- Strict milestone tracking
+
+* * *
+
+# 9. Next Steps
+
+Immediate next steps:
+
+1. Conduct **technical workshops to refine design**
+2. Define **detailed prerequisites and deployment dependencies**
+3. Confirm **database scope decisions**
+4. Validate **Azure capacity and quotas in Sweden Central**
+5. Finalise **HLD and LLD documentation**
+6. Establish **environment deployment cadence**
+
+* * *
+
+✅ **Bottom line:**  
+AIB is implementing a **Sweden Central DR region for Mobile 4**, focusing on **warm-standby recovery within a 4-hour RTO**, with the goal of validating the design through a **DR exercise in June**.
+
+* * *
+
+## One strategic question worth raising in your architecture discussions
+
+Given your environment includes **AKS, SQL, and significant networking complexity**, it would be valuable to confirm:
+
+**How traffic failover will be orchestrated across layers:**
+
+- DNS / Front Door
+- AKS ingress
+- API gateways
+- database failover mechanisms
+
+Many DR programs fail because **traffic orchestration isn't clearly defined early**.
