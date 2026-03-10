@@ -1,254 +1,221 @@
-**Summary of the Multi-Region Azure Call**
+# Call Summary
 
-**Key Takeaways**
+## 1. Purpose of the Session
 
-- AIB is expanding its Azure footprint from **North Europe (Ireland)** to a **secondary region: Sweden Central**.
-- The objective is **Disaster Recovery (DR)** for the **Mobile 4 platform**, not high availability.
-- The **target RTO is 4 hours**, with a **DR exercise scheduled for 13 June (Week 15)**.
-- The work will progress through **Design → Build → Deployment → Testing → DR Exercise → Hypercare**.
-- Initial work focuses on **landing zone capabilities, networking, and connectivity**, followed by workload enablement (primarily **AKS**).
-- Several services and workloads (e.g., **Databricks, Teradata, some databases**) remain **out of scope**.
+The call focused on reviewing and testing the **SailPoint B2B user onboarding form** that creates external users and integrates with **Entra ID B2B invitations and group assignment**.
 
-* * *
+The objective was to validate:
 
-# Multi-Region Azure Call – Summary
-
-## 1. Objective of the Initiative
-
-The program aims to **extend AIB’s Azure environment from a single-region deployment (North Europe) to a secondary region (Sweden Central)** to support **Disaster Recovery for Mobile 4 services**.
-
-Key objectives:
-
-- Implement **DR capability for critical Mobile 4 workloads**
-- Establish a **secondary landing zone in Sweden Central**
-- Enable **failover capability within a 4-hour RTO**
-- Prepare for a **DR test scheduled for 13 June**
-
-This initiative focuses specifically on **resilience**, not active-active architecture.
+- The **workflow logic**
+- **Approval steps**
+- **Email notifications**
+- **Group assignment for partners**
+- The overall **end-to-end onboarding flow**
 
 * * *
 
-# 2. Scope of the Work
+# 2. Current Implementation Status
 
-## In Scope
+### B2B Form Workflow
 
-The following elements will be implemented in the secondary region:
+The form currently supports:
 
-### Core Platform
+1. **Request creation**
+2. **Manager approval**
+3. **Governance group approval**
+4. **B2B user creation**
+5. **User invitation to Entra ID**
+6. **Assignment to the partner baseline group**
 
-- Landing zone foundation
-- Logging and monitoring
-- Security controls
-- Base networking
+The test demonstrated that:
 
-### Connectivity
+- Workflow approval logic works.
+- Email notifications are triggered.
+- Actions (approve/reject) behave correctly in the workflow.
 
-- Hub networking
-- ExpressRoute connectivity
-- Gateways
-- Firewalls
-- Traffic routing changes
+However, some capabilities are **not yet fully implemented or testable**.
 
-### Application Layer
+* * *
 
-- **AKS clusters supporting Mobile 4 services**
-- Deployment pipelines enabling applications to deploy into Sweden Central
+# 3. Key Technical Limitations Identified
 
-### Environments in the Secondary Region
+### 1. Email Notifications
 
-Three environments will exist:
+- Notifications are currently **redirected to files** on the server.
+- Access to the server is required to verify email outputs.
+- Full validation will only be possible in **pre-production**.
 
-| Environment | Purpose |
+* * *
+
+### 2. Lifecycle Management Not Yet Implemented
+
+Lifecycle automation (e.g., **automatic offboarding based on end date**) is still being developed.
+
+Current status:
+
+- Start date and end date logic partially defined.
+- End date constraints expected (30–180 days).
+- **Automatic deprovisioning logic still under investigation.**
+
+* * *
+
+### 3. Domain Validation Missing
+
+The form currently does **not validate whether the email domain matches the selected partner**.
+
+Example problem:
+
+- User selects **Accenture** as partner
+- Email entered = `user@avanade.com`
+
+This would incorrectly assign the user to the wrong partner group.
+
+**Action:**  
+Implement domain validation.
+
+Possible implementation:
+
+- Match **email domain ↔ partner group naming convention**.
+
+* * *
+
+# 4. Proposed Solution – Central Configuration (Custom Object)
+
+The team agreed to create a **central configuration file (custom object)** that the form will read dynamically.
+
+This will store partner configuration data.
+
+### Example Structure
+
+For each partner the configuration will contain:
+
+| Attribute | Purpose |
 | --- | --- |
-| **Lab** | Infrastructure testing and validation |
-| **Pre-Production** | Application validation |
-| **Production** | DR failover target |
+| Partner name | Used in form dropdown |
+| Email domain | Validation rule |
+| Baseline B2B group | Entra group to assign |
+| Redirect URL | Invitation redirect |
+| Manager approval group | First approval step |
+| Governance group | Secondary approval |
 
-The **lab environment** will primarily validate infrastructure components such as networking, connectivity, and failover mechanics.
+Example entry:
 
-* * *
-
-# 3. Out of Scope
-
-Several workloads are excluded from the current DR scope:
-
-- Databricks
-- Teradata
-- Some database workloads
-- Meniga application
-- Certain value stream databases (decision pending)
-
-Reason for exclusions:
-
-- **Application complexity**
-- **Difficulty synchronising data across regions**
-
-For example:
-
-- The **Meniga application** was excluded due to **data synchronisation complexity across regions**.
+    Partner: AccentureDomain: accenture.comBaselineGroup: AZZ-RBAC-B2B-AccentureRedirectURL: https://portal.aib.ieManagerGroup: Accenture-Relationship-Managers
 
 * * *
 
-# 4. DR Architecture Approach
+### Benefits of This Approach
 
-### Strategy
-
-This design implements **Disaster Recovery, not High Availability**.
-
-Implications:
-
-- No **active-active architecture**
-- No **blue-green deployments**
-- Services remain **primary in Ireland**
-- Sweden Central acts as a **standby DR region**
-
-### Example Database Model
-
-If databases are included later:
-
-| Region | Role |
-| --- | --- |
-| Ireland | Primary (read/write) |
-| Sweden | Secondary (read-only until failover) |
-
-Failover would be managed using **cluster failover mechanisms**.
+- **Future-proof**
+- No need to modify the form for each new partner
+- Easier onboarding of new partners
+- Centralized configuration management
 
 * * *
 
-# 5. Traffic and Workload Distribution
+# 5. Partner Onboarding Process Alignment
 
-For networking and connectivity:
+The discussion clarified that **SailPoint configuration will be part of the wider partner onboarding process**.
 
-- **Hub networking will be fully replicated** in Sweden Central.
+Steps will include:
 
-For workloads:
+1. Create **partner B2B group in Entra ID**
+2. Configure **Conditional Access policies**
+3. Enable **cross-tenant authentication**
+4. Configure **SailPoint custom object**
+5. Enable onboarding through the form
 
-- Only **5–10% of workload capacity initially deployed in Sweden**.
-
-This supports:
-
-- Failover readiness
-- Infrastructure validation
-- Reduced cost footprint
+This ensures governance consistency.
 
 * * *
 
-# 6. Design and Delivery Timeline
+# 6. Approval Workflow
 
-### Phase 1 – Design (3–4 weeks)
+Current approval flow:
 
-Activities:
+1️⃣ Request submitted  
+2️⃣ **Relationship Manager approval**  
+3️⃣ **B2B Governance group approval**  
+4️⃣ Account creation and invite
 
-- Technical workshops
-- Architectural decisions
-- Low-level design definition
-- Risk and dependency identification
+Future improvement:
 
-### Phase 2 – Build
-
-Deployment of:
-
-- Landing zone components
-- Networking and connectivity
-- Security baseline
-
-### Phase 3 – Workload Enablement
-
-- AKS deployment
-- Pipeline deployment capability
-- Application onboarding
-
-### Phase 4 – Testing
-
-Testing will include:
-
-- Infrastructure validation
-- Connectivity checks
-- DR readiness testing
-
-### Phase 5 – DR Exercise
-
-- **Scheduled: Saturday 13 June**
-- Simulated failover event
-
-### Phase 6 – Hypercare
-
-- **3–4 weeks post-DR test**
+- Approver should be **automatically selected based on partner**.
+- The user requesting access should **not select the manager manually**.
 
 * * *
 
-# 7. Key Risks and Dependencies Identified
+# 7. Testing Constraints
 
-Several technical risks still need validation:
+Testing limitations include:
 
-### Azure Platform Limits
+- Email verification not possible yet.
+- Domain validation not implemented.
+- Lifecycle automation incomplete.
+- Only one partner group currently exists.
 
-- CPU quota limits
-- Subscription limits
-- Availability zone capacity in Sweden Central
+To properly test the system the team needs:
 
-### Infrastructure Readiness
+- Additional **partner groups**
+- Additional **work groups**
+- Multiple **test domains**
 
-- ExpressRoute connectivity
-- Networking topology replication
+Example test partners:
 
-### Design Dependencies
-
-- Final decision on database inclusion
-- Traffic management updates (Front Door / Akamai)
-
-These items will be addressed during the **design workshops starting this week**.
-
-* * *
-
-# 8. Governance and Stakeholders
-
-A stakeholder list has been created covering:
-
-- Cloud Infrastructure
-- Networking
-- Security
-- Microsoft CSA team
-- Enterprise Architecture
-- Application teams
-
-A **RACI model will be created** to clarify ownership.
-
-Leadership has designated **Multi-Region as a priority initiative**, meaning:
-
-- Regular **stand-ups**
-- Weekly **leadership reporting**
-- Strict milestone tracking
+- Avanade
+- Accenture
+- IBM
 
 * * *
 
-# 9. Next Steps
+# 8. UI Limitation
 
-Immediate next steps:
+A minor SailPoint UI limitation was identified:
 
-1. Conduct **technical workshops to refine design**
-2. Define **detailed prerequisites and deployment dependencies**
-3. Confirm **database scope decisions**
-4. Validate **Azure capacity and quotas in Sweden Central**
-5. Finalise **HLD and LLD documentation**
-6. Establish **environment deployment cadence**
+- Form buttons cannot dynamically change labels depending on context.
+- The same form must support **requester and approver actions**.
 
-* * *
+Workaround:
 
-✅ **Bottom line:**  
-AIB is implementing a **Sweden Central DR region for Mobile 4**, focusing on **warm-standby recovery within a 4-hour RTO**, with the goal of validating the design through a **DR exercise in June**.
+- Use a **generic label** (Approve / Reject / Next).
 
 * * *
 
-## One strategic question worth raising in your architecture discussions
+# 9. Actions and Next Steps
 
-Given your environment includes **AKS, SQL, and significant networking complexity**, it would be valuable to confirm:
+### Mike
 
-**How traffic failover will be orchestrated across layers:**
+- Implement **email domain validation**
+- Build **custom object configuration**
+- Continue work on **lifecycle automation**
+- Redesign configuration structure
 
-- DNS / Front Door
-- AKS ingress
-- API gateways
-- database failover mechanisms
+* * *
 
-Many DR programs fail because **traffic orchestration isn't clearly defined early**.
+### Razmi
+
+- Create **additional test partner groups**
+- Provide **test partner domains and URLs**
+
+* * *
+
+### Simon
+
+- Send **summary email with confirmed requirements**
+- Coordinate next **testing round**
+
+* * *
+
+### Team
+
+- Perform **full workflow test** once updates are completed.
+
+* * *
+
+# 10. Next Milestone
+
+A **second testing session is planned (likely tomorrow)** once:
+
+- Configuration logic is updated
+- Additional test partners exist
+- Lifecycle logic progresses further
