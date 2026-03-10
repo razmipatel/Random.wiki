@@ -1,221 +1,299 @@
-# Call Summary
+### Key Takeaways
 
-## 1. Purpose of the Session
-
-The call focused on reviewing and testing the **SailPoint B2B user onboarding form** that creates external users and integrates with **Entra ID B2B invitations and group assignment**.
-
-The objective was to validate:
-
-- The **workflow logic**
-- **Approval steps**
-- **Email notifications**
-- **Group assignment for partners**
-- The overall **end-to-end onboarding flow**
+- **Platform subscriptions will be stretched across both regions** (North Europe and Sweden Central) rather than creating duplicates.
+- **Workload subscriptions may be duplicated per region** to support DR and operational control.
+- **IAM constructs (RBAC groups, Service Principals, Managed Identities)** remain largely unchanged but must be replicated where resources are regional.
+- **Policies and quotas are mostly region-aware**, so a single subscription can safely operate across multiple regions.
+- **Operational concerns identified:** Log Analytics design, DR observability, Key Vault replication, and regional policy targeting.
 
 * * *
 
-# 2. Current Implementation Status
+# Multi-Region IAM Call – Summary
 
-### B2B Form Workflow
+## 1. Objective of the Meeting
 
-The form currently supports:
+The meeting focused on **Identity and Access Management (IAM) considerations for expanding Azure into a second region (Sweden Central)**.
 
-1. **Request creation**
-2. **Manager approval**
-3. **Governance group approval**
-4. **B2B user creation**
-5. **User invitation to Entra ID**
-6. **Assignment to the partner baseline group**
+Specifically:
 
-The test demonstrated that:
+- How **subscriptions should be organised** in a multi-region architecture.
+- Impact on **RBAC, Service Principals (SPs), Managed Identities, policies, and IAM resources**.
+- Whether to **extend existing subscriptions or create new ones**.
 
-- Workflow approval logic works.
-- Email notifications are triggered.
-- Actions (approve/reject) behave correctly in the workflow.
-
-However, some capabilities are **not yet fully implemented or testable**.
+The discussion emphasised **challenging earlier assumptions** and agreeing on the **target IAM design rather than lab-only implementations**.
 
 * * *
 
-# 3. Key Technical Limitations Identified
+# 2. Subscription Strategy Decision
 
-### 1. Email Notifications
+### Platform Subscriptions
 
-- Notifications are currently **redirected to files** on the server.
-- Access to the server is required to verify email outputs.
-- Full validation will only be possible in **pre-production**.
+Agreement was reached to **extend the existing platform subscriptions across both regions**.
 
-* * *
+These include:
 
-### 2. Lifecycle Management Not Yet Implemented
+- **Connectivity**
+- **Identity**
+- **Management**
 
-Lifecycle automation (e.g., **automatic offboarding based on end date**) is still being developed.
+**Rationale**
 
-Current status:
+- Aligns with **Microsoft Cloud Adoption Framework (CAF)** guidance.
+- Subscriptions are **logical billing boundaries**, not regional boundaries.
+- **Regional quotas already exist within a subscription**, so a new subscription is not required.
+- Simpler operational model and avoids unnecessary complexity.
 
-- Start date and end date logic partially defined.
-- End date constraints expected (30–180 days).
-- **Automatic deprovisioning logic still under investigation.**
+**Implementation details**
 
-* * *
+- Platform subscriptions will host resources in **both North Europe and Sweden Central**.
+- Resource groups and naming conventions will distinguish the region.
 
-### 3. Domain Validation Missing
+Example approach:
 
-The form currently does **not validate whether the email domain matches the selected partner**.
-
-Example problem:
-
-- User selects **Accenture** as partner
-- Email entered = `user@avanade.com`
-
-This would incorrectly assign the user to the wrong partner group.
-
-**Action:**  
-Implement domain validation.
-
-Possible implementation:
-
-- Match **email domain ↔ partner group naming convention**.
+    Subscription: Connectivity RG-NWE-Hub RG-SWE-Hub
 
 * * *
 
-# 4. Proposed Solution – Central Configuration (Custom Object)
+### Workload Subscriptions
 
-The team agreed to create a **central configuration file (custom object)** that the form will read dynamically.
+For **workloads (application landing zones)** the team may create **separate subscriptions in the new region**.
 
-This will store partner configuration data.
+Possible reasons:
 
-### Example Structure
+- Operational control
+- Explicit DR permissions
+- Avoid accidental operations on the wrong region
+- Workstream isolation
 
-For each partner the configuration will contain:
-
-| Attribute | Purpose |
-| --- | --- |
-| Partner name | Used in form dropdown |
-| Email domain | Validation rule |
-| Baseline B2B group | Entra group to assign |
-| Redirect URL | Invitation redirect |
-| Manager approval group | First approval step |
-| Governance group | Secondary approval |
-
-Example entry:
-
-    Partner: AccentureDomain: accenture.comBaselineGroup: AZZ-RBAC-B2B-AccentureRedirectURL: https://portal.aib.ieManagerGroup: Accenture-Relationship-Managers
+However, **billing ownership remains the same**, so subscriptions are not being split for financial reasons.
 
 * * *
 
-### Benefits of This Approach
+# 3. RBAC and IAM Design Implications
 
-- **Future-proof**
-- No need to modify the form for each new partner
-- Easier onboarding of new partners
-- Centralized configuration management
+### RBAC Structure
 
-* * *
+- RBAC groups remain **global (Entra ID groups)**.
+- Access can be scoped using:
 
-# 5. Partner Onboarding Process Alignment
+    - Resource groups
+    - Resources
+    - Regions
 
-The discussion clarified that **SailPoint configuration will be part of the wider partner onboarding process**.
+Example:
 
-Steps will include:
+- Same RBAC group
+- Assigned permissions to resources in both regions.
 
-1. Create **partner B2B group in Entra ID**
-2. Configure **Conditional Access policies**
-3. Enable **cross-tenant authentication**
-4. Configure **SailPoint custom object**
-5. Enable onboarding through the form
-
-This ensures governance consistency.
+No IAM redesign required.
 
 * * *
 
-# 6. Approval Workflow
+### Service Principals
 
-Current approval flow:
+Deployment service principals require access to:
 
-1️⃣ Request submitted  
-2️⃣ **Relationship Manager approval**  
-3️⃣ **B2B Governance group approval**  
-4️⃣ Account creation and invite
+- Hub VNets (Connectivity subscription)
+- DNS zones (Identity subscription)
+- Log Analytics workspace (Management subscription)
+- Other core platform resources
 
-Future improvement:
-
-- Approver should be **automatically selected based on partner**.
-- The user requesting access should **not select the manager manually**.
+Some permissions may need **extending to the Sweden region resources**.
 
 * * *
 
-# 7. Testing Constraints
+### Managed Identities
 
-Testing limitations include:
+Managed identities are **regional resources**, therefore:
 
-- Email verification not possible yet.
-- Domain validation not implemented.
-- Lifecycle automation incomplete.
-- Only one partner group currently exists.
+- Must be **created in each region**
+- Permissions must be **replicated**
 
-To properly test the system the team needs:
+Example:
 
-- Additional **partner groups**
-- Additional **work groups**
-- Multiple **test domains**
+    Managed Identity - North EuropeManaged Identity - Sweden Central
 
-Example test partners:
-
-- Avanade
-- Accenture
-- IBM
+Same RBAC groups can still be used.
 
 * * *
 
-# 8. UI Limitation
+# 4. Azure Policy Considerations
 
-A minor SailPoint UI limitation was identified:
+Policies mostly remain unchanged because:
 
-- Form buttons cannot dynamically change labels depending on context.
-- The same form must support **requester and approver actions**.
+- Management group hierarchy stays the same.
+- Policies can **target regions explicitly**.
 
-Workaround:
+Possible updates include:
 
-- Use a **generic label** (Approve / Reject / Next).
+- Expanding **Allowed Locations policy** to include Sweden Central.
+- Creating **region-specific policies** where needed.
 
-* * *
+Example use case:
 
-# 9. Actions and Next Steps
-
-### Mike
-
-- Implement **email domain validation**
-- Build **custom object configuration**
-- Continue work on **lifecycle automation**
-- Redesign configuration structure
+- Forward logs to a region-specific Event Hub.
 
 * * *
 
-### Razmi
+# 5. Regional Resource Considerations
 
-- Create **additional test partner groups**
-- Provide **test partner domains and URLs**
+Some services **cannot be stretched globally** and must be duplicated.
 
-* * *
+### Key Vault
 
-### Simon
+Key Vaults are **region-bound**.
 
-- Send **summary email with confirmed requirements**
-- Coordinate next **testing round**
+Therefore:
 
-* * *
-
-### Team
-
-- Perform **full workflow test** once updates are completed.
+- A new Key Vault must be created in Sweden Central.
+- Secrets and certificates must be replicated.
+- Applications will need **credentials from both vaults**.
 
 * * *
 
-# 10. Next Milestone
+### Log Analytics and Monitoring
 
-A **second testing session is planned (likely tomorrow)** once:
+A major design question emerged around observability.
 
-- Configuration logic is updated
-- Additional test partners exist
-- Lifecycle logic progresses further
+Current situation:
+
+- Dev, Test, and Prod logs all feed into **one Log Analytics workspace**.
+
+Concerns raised:
+
+- Cost management
+- DR monitoring if North Europe becomes unavailable
+- Troubleshooting during regional failover
+
+Potential improvements:
+
+- Separate **Prod vs Non-Prod workspaces**
+- Regional logging strategy
+- Revisit architecture in upcoming monitoring workshop.
+
+* * *
+
+### Event Hub / SIEM Integration
+
+Operational logs currently flow through:
+
+    Log Analytics → Event Hub → Splunk
+
+Risk identified:
+
+- If North Europe is down, **event streaming may also fail**.
+
+This needs further analysis in the observability design session.
+
+* * *
+
+# 6. Quotas and Subscription Limits
+
+Azure quotas are **region-specific even within the same subscription**.
+
+Example:
+
+    Subscription: ConnectivityNorth Europe: vCPU quotaSweden Central: separate vCPU quota
+
+Implications:
+
+- No need for separate subscriptions for capacity.
+- Quotas must be monitored and increased per region when needed.
+
+* * *
+
+# 7. Naming and Resource Organisation
+
+To distinguish regional resources, the following approaches will be used:
+
+### Resource Groups
+
+Example:
+
+    RG-NWE-HubRG-SWE-Hub
+
+### Resource Naming
+
+Identifiers will include region codes such as:
+
+- **NEU / WEU**
+- **SWE / SDC**
+
+This ensures resources remain identifiable even within the same subscription.
+
+* * *
+
+# 8. Lab Environment Decision
+
+The lab environment previously created **duplicate subscriptions for the new region**.
+
+Decision:
+
+- These will be **decommissioned**.
+- Lab will be **redeployed using the same subscription model as production**.
+
+* * *
+
+# 9. Action Items
+
+### 1. Log Analytics DR Design
+
+Determine how logs remain accessible if **North Europe becomes unavailable**.
+
+### 2. Key Vault Replication
+
+Define how secrets and certificates are replicated across regions.
+
+### 3. Regional Observability Architecture
+
+Review:
+
+- Log Analytics design
+- Event Hub dependencies
+- Splunk forwarding
+
+Discussion scheduled for the monitoring workshop.
+
+* * *
+
+# 10. Final Architecture Direction
+
+**Platform Layer**
+
+Single subscription spanning regions:
+
+    ManagementIdentityConnectivity
+
+**Workload Layer**
+
+Separate subscriptions per workload and potentially per region.
+
+* * *
+
+## Strategic Observation
+
+The architecture is following a **CAF-aligned multi-region extension model**, where:
+
+- **Platform = shared across regions**
+- **Landing zones = region-aware**
+
+This reduces governance complexity while still allowing **operational separation for application workloads**.
+
+Microsoft typically recommends this model for **DR expansion rather than geo-active architectures**.
+
+Source:
+
+- Microsoft Cloud Adoption Framework – Landing Zone Design Areas
+- Azure Subscription Design Guidance (Microsoft Docs)
+
+* * *
+
+💡 **Strategic question worth exploring for your architecture**
+
+Given that you already run **centralised platform subscriptions**, would it make sense to eventually introduce a **secondary management subscription in the DR region** for:
+
+- monitoring
+- automation
+- security operations
+
+This can prevent **control-plane dependencies on the primary region** during DR events.
