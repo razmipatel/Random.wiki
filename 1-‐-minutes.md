@@ -1,299 +1,177 @@
-### Key Takeaways
+**Summary of the call**
 
-- **Platform subscriptions will be stretched across both regions** (North Europe and Sweden Central) rather than creating duplicates.
-- **Workload subscriptions may be duplicated per region** to support DR and operational control.
-- **IAM constructs (RBAC groups, Service Principals, Managed Identities)** remain largely unchanged but must be replicated where resources are regional.
-- **Policies and quotas are mostly region-aware**, so a single subscription can safely operate across multiple regions.
-- **Operational concerns identified:** Log Analytics design, DR observability, Key Vault replication, and regional policy targeting.
+- The team tested how **SailPoint certification campaigns** interact with **Entra ID Access Packages**.
+- The goal was to ensure that **only the Access Package appears in certifications**, not the individual groups or roles inside it.
+- A test certification was run, but the results showed **licenses and roles instead of Access Packages**, indicating the application configuration is not set correctly.
+- The conclusion was that the **Entra ID application configuration in SailPoint needs to be updated** so the **Access Package object type is the certifiable entitlement**.
+- The next step is to involve the **application onboarding/configuration owner (Usha)** to modify the configuration.
 
 * * *
 
-# Multi-Region IAM Call – Summary
+# Detailed Call Summary
 
-## 1. Objective of the Meeting
+## 1. Objective of the session
 
-The meeting focused on **Identity and Access Management (IAM) considerations for expanding Azure into a second region (Sweden Central)**.
+The purpose of the call was to test whether **SailPoint certification campaigns** could correctly certify **Entra ID Access Packages**.
+
+The intended design:
+
+- Certification reviewers should **only see the Access Package**.
+- If the Access Package is revoked:
+
+    - **Entra ID automatically removes the user from all groups inside the package**.
+- Reviewers **should not see individual groups or roles**, as this would create confusion.
+
+This aligns with the desired governance model:
+
+    Certification target = Access PackageNOT = individual groups inside the package
+
+* * *
+
+# 2. Configuration issue discovered
+
+During the test, the team examined the **termination options and entitlement revocation behaviour**.
+
+Key finding:
+
+- The application was configured with **“Do Nothing”** for revocation actions.
+- If left this way:
+
+    - Certification revocations **will not trigger the connector**.
+    - No entitlement changes will occur.
+
+They changed the setting to the **standard termination option used for two-way connectors** so SailPoint could trigger actions.
+
+* * *
+
+# 3. Certification test execution
+
+A test certification campaign was run against the **Entra ID application**.
+
+Steps performed:
+
+1. Attempted to filter entitlements for:
+
+    - **Access Packages**
+2. Checked the **object type configuration**
+3. Ran a certification to see what entitlements appear.
+
+* * *
+
+# 4. Test results
+
+The certification results did **not show Access Packages**.
+
+Instead, the results showed:
+
+- Licenses
+- Roles
+- Other unrelated entitlements
+
+This indicated that:
+
+> 
+> The Access Package object type is not configured as **certifiable** in the application schema.
+
+Therefore the certification engine **cannot target Access Packages correctly**.
+
+* * *
+
+# 5. Desired behaviour
+
+The correct setup should be:
+
+Certification reviewers see **only the Access Package**, not the underlying components.
+
+Example:
+
+    User: John SmithCertification item:✔ Access Package: Globant-Azure-Developer
+
+Not:
+
+    User: John SmithCertification items:❌ Group 1❌ Group 2❌ Role 1❌ Access Package
+
+Reason:
+
+- Removing the package automatically removes group memberships in Entra ID.
+- Showing groups creates **duplicate revocation decisions and governance confusion**.
+
+* * *
+
+# 6. Root cause
+
+The SailPoint **application configuration for Entra ID** likely needs modification.
 
 Specifically:
 
-- How **subscriptions should be organised** in a multi-region architecture.
-- Impact on **RBAC, Service Principals (SPs), Managed Identities, policies, and IAM resources**.
-- Whether to **extend existing subscriptions or create new ones**.
+- **Native Object Type = Access Package**
+- Marked as **certifiable entitlement**
 
-The discussion emphasised **challenging earlier assumptions** and agreeing on the **target IAM design rather than lab-only implementations**.
-
-* * *
-
-# 2. Subscription Strategy Decision
-
-### Platform Subscriptions
-
-Agreement was reached to **extend the existing platform subscriptions across both regions**.
-
-These include:
-
-- **Connectivity**
-- **Identity**
-- **Management**
-
-**Rationale**
-
-- Aligns with **Microsoft Cloud Adoption Framework (CAF)** guidance.
-- Subscriptions are **logical billing boundaries**, not regional boundaries.
-- **Regional quotas already exist within a subscription**, so a new subscription is not required.
-- Simpler operational model and avoids unnecessary complexity.
-
-**Implementation details**
-
-- Platform subscriptions will host resources in **both North Europe and Sweden Central**.
-- Resource groups and naming conventions will distinguish the region.
-
-Example approach:
-
-    Subscription: Connectivity RG-NWE-Hub RG-SWE-Hub
+This configuration is typically handled during **application onboarding**.
 
 * * *
 
-### Workload Subscriptions
+# 7. Next actions
 
-For **workloads (application landing zones)** the team may create **separate subscriptions in the new region**.
+### 1️⃣ Contact Usha (application configuration owner)
 
-Possible reasons:
+She manages the configuration of onboarded applications.
 
-- Operational control
-- Explicit DR permissions
-- Avoid accidental operations on the wrong region
-- Workstream isolation
+Task:
 
-However, **billing ownership remains the same**, so subscriptions are not being split for financial reasons.
+- Update the Entra ID application configuration so that:
 
-* * *
-
-# 3. RBAC and IAM Design Implications
-
-### RBAC Structure
-
-- RBAC groups remain **global (Entra ID groups)**.
-- Access can be scoped using:
-
-    - Resource groups
-    - Resources
-    - Regions
-
-Example:
-
-- Same RBAC group
-- Assigned permissions to resources in both regions.
-
-No IAM redesign required.
+    - **Only Access Packages are certifiable entitlements**
+    - Groups/roles are hidden from certification campaigns.
 
 * * *
 
-### Service Principals
+### 2️⃣ Re-run certification test
 
-Deployment service principals require access to:
+After configuration changes:
 
-- Hub VNets (Connectivity subscription)
-- DNS zones (Identity subscription)
-- Log Analytics workspace (Management subscription)
-- Other core platform resources
-
-Some permissions may need **extending to the Sweden region resources**.
+- Run a new certification campaign.
+- Validate that **only Access Packages appear**.
 
 * * *
 
-### Managed Identities
+### 3️⃣ Test revocation behaviour
 
-Managed identities are **regional resources**, therefore:
+Confirm that revoking the package:
 
-- Must be **created in each region**
-- Permissions must be **replicated**
-
-Example:
-
-    Managed Identity - North EuropeManaged Identity - Sweden Central
-
-Same RBAC groups can still be used.
+- Triggers SailPoint connector
+- Removes the package in Entra ID
+- Automatically removes user from underlying groups.
 
 * * *
 
-# 4. Azure Policy Considerations
+# 8. Governance note raised
 
-Policies mostly remain unchanged because:
+If this feature will be used by **AIB managers for certifications**, it must go through:
 
-- Management group hierarchy stays the same.
-- Policies can **target regions explicitly**.
+- End-to-end testing
+- UAT
+- Certification workflow validation
 
-Possible updates include:
-
-- Expanding **Allowed Locations policy** to include Sweden Central.
-- Creating **region-specific policies** where needed.
-
-Example use case:
-
-- Forward logs to a region-specific Event Hub.
+This ensures it works correctly before being rolled out.
 
 * * *
 
-# 5. Regional Resource Considerations
+✅ **Final Outcome**
 
-Some services **cannot be stretched globally** and must be duplicated.
-
-### Key Vault
-
-Key Vaults are **region-bound**.
-
-Therefore:
-
-- A new Key Vault must be created in Sweden Central.
-- Secrets and certificates must be replicated.
-- Applications will need **credentials from both vaults**.
+| Item | Status |
+| --- | --- |
+| Certification test | Completed |
+| Access Packages visible in certification | ❌ Not working |
+| Root cause | App configuration missing certifiable object type |
+| Required action | Usha to update Entra ID app configuration |
+| Next step | Re-run certification after fix |
 
 * * *
 
-### Log Analytics and Monitoring
+💡 **Architectural observation (relevant to your design work)**  
+Your approach is actually **the correct governance pattern**:
 
-A major design question emerged around observability.
+    SailPoint certifies Access PackagesEntra ID enforces group membership
 
-Current situation:
-
-- Dev, Test, and Prod logs all feed into **one Log Analytics workspace**.
-
-Concerns raised:
-
-- Cost management
-- DR monitoring if North Europe becomes unavailable
-- Troubleshooting during regional failover
-
-Potential improvements:
-
-- Separate **Prod vs Non-Prod workspaces**
-- Regional logging strategy
-- Revisit architecture in upcoming monitoring workshop.
-
-* * *
-
-### Event Hub / SIEM Integration
-
-Operational logs currently flow through:
-
-    Log Analytics → Event Hub → Splunk
-
-Risk identified:
-
-- If North Europe is down, **event streaming may also fail**.
-
-This needs further analysis in the observability design session.
-
-* * *
-
-# 6. Quotas and Subscription Limits
-
-Azure quotas are **region-specific even within the same subscription**.
-
-Example:
-
-    Subscription: ConnectivityNorth Europe: vCPU quotaSweden Central: separate vCPU quota
-
-Implications:
-
-- No need for separate subscriptions for capacity.
-- Quotas must be monitored and increased per region when needed.
-
-* * *
-
-# 7. Naming and Resource Organisation
-
-To distinguish regional resources, the following approaches will be used:
-
-### Resource Groups
-
-Example:
-
-    RG-NWE-HubRG-SWE-Hub
-
-### Resource Naming
-
-Identifiers will include region codes such as:
-
-- **NEU / WEU**
-- **SWE / SDC**
-
-This ensures resources remain identifiable even within the same subscription.
-
-* * *
-
-# 8. Lab Environment Decision
-
-The lab environment previously created **duplicate subscriptions for the new region**.
-
-Decision:
-
-- These will be **decommissioned**.
-- Lab will be **redeployed using the same subscription model as production**.
-
-* * *
-
-# 9. Action Items
-
-### 1. Log Analytics DR Design
-
-Determine how logs remain accessible if **North Europe becomes unavailable**.
-
-### 2. Key Vault Replication
-
-Define how secrets and certificates are replicated across regions.
-
-### 3. Regional Observability Architecture
-
-Review:
-
-- Log Analytics design
-- Event Hub dependencies
-- Splunk forwarding
-
-Discussion scheduled for the monitoring workshop.
-
-* * *
-
-# 10. Final Architecture Direction
-
-**Platform Layer**
-
-Single subscription spanning regions:
-
-    ManagementIdentityConnectivity
-
-**Workload Layer**
-
-Separate subscriptions per workload and potentially per region.
-
-* * *
-
-## Strategic Observation
-
-The architecture is following a **CAF-aligned multi-region extension model**, where:
-
-- **Platform = shared across regions**
-- **Landing zones = region-aware**
-
-This reduces governance complexity while still allowing **operational separation for application workloads**.
-
-Microsoft typically recommends this model for **DR expansion rather than geo-active architectures**.
-
-Source:
-
-- Microsoft Cloud Adoption Framework – Landing Zone Design Areas
-- Azure Subscription Design Guidance (Microsoft Docs)
-
-* * *
-
-💡 **Strategic question worth exploring for your architecture**
-
-Given that you already run **centralised platform subscriptions**, would it make sense to eventually introduce a **secondary management subscription in the DR region** for:
-
-- monitoring
-- automation
-- security operations
-
-This can prevent **control-plane dependencies on the primary region** during DR events.
+This avoids **entitlement sprawl in certifications**, which is a common problem when groups are certified individually.
