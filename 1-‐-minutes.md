@@ -1,5 +1,21 @@
-Entra ID Entitlement Management uses Access Packages to provide a controlled, request-based way for users to gain access to defined resources. In this design, each Access Package contains one or more AZZ-RBAC Entra ID security groups that are already used for Azure RBAC (and, where applicable, group-based Entra role assignments). The key principle is that the package grants users PIM-eligible membership in those groups rather than permanent privilege: once an assignment is approved and provisioned, the user can only exercise privileged access by performing a separate PIM activation (time-bound, with MFA/justification/approval as required by PIM).
+SailPoint Professional Services has developed a custom module to support the integration between SailPoint IIQ and Microsoft Entra ID. The module provides the functionality required to create, update and remove external B2B identities in Entra ID through controlled workflows initiated from SailPoint, allowing AIB to manage the guest user lifecycle from a central governance platform. It also enables governed integration points for managing Entra ID access-related processes that are not fully addressed through the standard out-of-the-box connector.
 
-Access Packages are governed by assignment policies that define who can request, what information must be provided (e.g., justification and business context), and the approval workflow. For internal users, a typical policy allows requests from defined internal populations and routes approvals through manager and/or resource owner stages, with stricter multi-stage approvals for production or Tier-0 packages. For external users, policies are scoped to Connected Organisations, which represent trusted partner organisations in Entitlement Management; this allows you to publish specific packages to specific partners and apply tighter controls (e.g., sponsor-based accountability, shorter eligibility windows, and stricter approval routing).
+At a high level, the module is capable of supporting:
 
-The approval (“reviewer”) workflow is therefore the front-door governance control: requestors submit via My Access with justification, designated approvers validate need and separation-of-duties, and—only after approval—Entitlement Management assigns the user as eligible in the target AZZ-RBAC group(s). External requests follow the same pattern but are constrained to users from the relevant Connected Organisation and typically include a sponsor/owner approval step before the resource owner (and optional security approver for high privilege). This keeps the entitlement decision (who may be eligible) separate from the operational elevation decision (when they become active via PIM), while maintaining consistent, auditable workflows for both internal and B2B access.
+B2B guest user onboarding in Entra ID
+
+Updates to B2B user attributes and account details
+
+B2B user deprovisioning and removal processes
+
+Invocation of custom REST API services from SailPoint IIQ
+
+Execution of custom rules and automation to support Entra ID operations
+
+Management of Entra ID group membership use cases where required
+
+Support for PIM-enabled group eligibility assignment and removal workflows
+
+Integration support for Access Package-related governance processes in Entra ID Governance
+
+The module supports additional functionality beyond the scope of this design; however, those capabilities are intended for other project deliveries and future use cases. For the purposes of this design, the focus is limited to B2B user lifecycle management and Access Packages within Entra ID Governance.
