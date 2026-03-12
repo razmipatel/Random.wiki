@@ -1,126 +1,105 @@
-**Summary of the Delivery Call**
+### Summary of Azure Multi-Region Daily Stand-Up
 
-**Key points (quick overview):**
+**Key points**
 
-- Razmi will produce the **High-Level Design (HLD)** and **Low-Level Design (LLD)** for the solution.
-- The design focuses mainly on **Entra ID access packages and B2B access**, while **SailPoint components are being developed by Simon**.
-- Documentation will primarily show the **end-to-end process flow between SailPoint and Entra ID** rather than creating a completely separate SailPoint design.
-- A shared **document repository and templates for HLD/LLD** will be created for storing the deliverables.
-- Razmi will **roll off the project next Tuesday**, so the focus is on completing the core design documentation before then.
-
-* * *
-
-# Delivery Call – Detailed Summary
-
-## 1. Documentation Scope
-
-The discussion focused on clarifying **which documents need to be produced and how the solution should be documented**.
-
-- Razmi will create the **High-Level Design (HLD)** and **Low-Level Design (LLD)**.
-- These documents will cover:
-
-    - **Entra ID accounts and groups**
-    - **Azure RBAC groups used for access control**
-    - **Entra ID Access Packages**
-    - **B2B user onboarding and access flow**
-- The documentation should explain **how the solution works end-to-end**, particularly how identities and access move between SailPoint and Entra ID.
-
-## 2. SailPoint vs Entra ID Documentation
-
-There was discussion about whether **SailPoint components should be documented separately**.
-
-Conclusion:
-
-- SailPoint already exists in AIB and is not a new platform.
-- The current project **adds new capabilities (forms and B2B onboarding)** rather than introducing SailPoint itself.
-- Therefore:
-
-    - The **primary design document will describe the overall flow**.
-    - Any deeper SailPoint-specific design may be handled later or by the SailPoint team.
-
-### Solution Components Discussed
-
-The architecture includes:
-
-- **SailPoint**
-
-    - Identity cube creation
-    - New SailPoint form replacing the previous iRequest form
-    - B2B user onboarding workflow
-- **Microsoft Entra ID**
-
-    - B2B guest identities
-    - RBAC groups controlling Azure access
-    - **Access Packages** for controlled entitlement management
-
-Two main processes exist:
-
-1. **SailPoint-driven B2B onboarding**
-
-    - Form submission
-    - Identity cube creation
-    - Invitation to Entra ID
-    - Access assignment
-2. **Access Package request flow**
-
-    - Request-based access to AZZ-RBAC groups
-    - Managed through Entra ID Governance
-
-## 3. Documentation Structure
-
-A shared location will be created with two main areas:
-
-**Delivery framework documents**
-
-- High-Level Design (HLD)
-- Low-Level Design (LLD)
-
-**Supporting documentation**
-
-- Additional technical notes
-- Supporting design details
-- Process documentation
-
-Razmi will also include the **Access Package Runbook**, which explains how the identity management team operates the scripts used to manage access packages.
-
-## 4. Testing and Deployment Phases
-
-The team discussed upcoming implementation steps.
-
-Current phase:
-
-- Development and documentation
-
-Next phases:
-
-1. **Pre-Production Deployment**
-
-    - Full process testing
-    - Validation of the end-to-end workflow
-2. **Testing and QA**
-
-    - Formal test plan
-    - Process validation
-3. **Production Release**
-
-A formal **QA or testing plan will likely be required later**, but it is **not an immediate deliverable**.
-
-## 5. Resource and Timeline Considerations
-
-Razmi confirmed that:
-
-- He will **roll off the project next Tuesday** and move to another Cloud Foundations engagement.
-- The goal is to complete **around 90% of the HLD before leaving**.
-- Remaining refinements may be handled by others after his departure.
-- Razmi will still be available for **questions or clarifications**.
-
-## 6. Administrative Notes
-
-- A shared document space and templates will be created and shared.
-- Tuesday is **St. Patrick’s Day (Irish public holiday)**, which may affect availability for Ireland-based team members.
-- Razmi plans to **work that day to complete documentation** before transitioning to the new project.
+- The team has begun **daily stand-ups to coordinate the Azure multi-region design effort**, focusing on blockers and alignment rather than detailed status updates.
+- Current workstreams include **identity design updates, ExpressRoute design, disaster recovery planning, and ingress architecture**.
+- Several **design dependencies and open questions remain**, particularly around **DR definitions (RTO/RPO), DNS architecture, and cross-team ownership of ingress components**.
+- Most teams are **still in the design phase**, with more detailed work expected to progress next week.
 
 * * *
 
-✅ **Overall outcome of the call:**  
-Agreement on the **documentation approach, scope, and structure**, with Razmi focusing on producing the **HLD/LLD covering the end-to-end identity flow between SailPoint and Entra ID**, while SailPoint-specific details may be expanded later if required.
+## 1. Stand-Up Format and Objectives
+
+- This was the **first structured daily stand-up** for the multi-region initiative.
+- The meeting will:
+
+    - Focus on **blockers, risks, and coordination**, not deep status reporting.
+    - Shift focus depending on the phase (e.g., design, build, operations).
+- Current emphasis is **design work across multiple infrastructure components**.
+
+* * *
+
+## 2. Workstream Updates
+
+### SECO / Database Design
+
+- Initial design discussion completed.
+- The architect is currently handling **change requests related to build activities**.
+- **High-Level Design (HLD)** work will begin **next week**.
+- No blockers identified.
+
+* * *
+
+### ExpressRoute Design
+
+- ExpressRoute architecture work is underway.
+- Follow-up discussions have clarified **design direction and technical details**.
+- Work continues on refining the design documentation.
+- No major blockers reported.
+
+* * *
+
+### Identity Architecture (Razmi)
+
+- Question raised regarding whether to **update the existing Identity HLD**.
+- Decision:
+
+    - **Existing ratified designs cannot be modified** for audit and traceability reasons.
+    - Instead:
+
+        - **Copy the existing design**
+        - Create a **new version**
+        - Highlight only **changes required for multi-region support**.
+- Identity design work will **start next week**.
+
+* * *
+
+## 3. Disaster Recovery Planning
+
+Discussion raised around **availability and DR assumptions**.
+
+Key gaps identified:
+
+- No **formal list of failure scenarios** defined yet.
+- DR events and availability risks need to be defined at the **business level**, not only technical.
+- These scenarios will shape architecture decisions.
+
+Example considerations raised:
+
+- Loss of application services or web capabilities.
+- Need to evaluate **partial feature availability vs full failover**.
+
+Next steps:
+
+- **Dan is preparing a list of failure scenarios**.
+- These will inform DR architecture decisions.
+
+* * *
+
+## 4. RTO and RPO Clarification
+
+- **RTO (Recovery Time Objective)** has been discussed previously.
+- **RPO (Recovery Point Objective)** values were requested by the team.
+- Some numbers exist but require verification before sharing.
+
+* * *
+
+## 5. Ingress Architecture Ownership
+
+The ingress architecture is complex and involves **multiple teams and technologies**.
+
+Proposed ownership model:
+
+| Component | Owner |
+| --- | --- |
+| Akamai layer | Jordan / Barry |
+| Azure Front Door → Application layer | Sachin |
+| Checkpoint infrastructure | Air team |
+| Firewall layer | Sachin |
+| DNS | Shared (Azure + Air responsibilities) |
+| Private Link / Private Endpoints | Sachin |
+
+Leadership coordination:
+
+- A central coordination group (including **Ramesh, Andy, Sachin, Daniel and others**) will ensure **integration across all components**.
