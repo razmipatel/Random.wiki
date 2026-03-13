@@ -1,96 +1,185 @@
-# Weekly / status call summary
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#2-weekly--status-call-summary)
+**Summary of the Multi-Region Daily Stand-up**
 
-## Main outcome
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#main-outcome-1)
+**Key Points**
 
-The status portion focused on **scope, hours, ownership, and prioritisation**. The key message was that **remaining hours are tight**, and the move away from iRequest has introduced extra SailPoint development effort that must now be estimated and prioritised.
+- All planned **technical workshops for the week were completed**, giving the team enough clarity to move into the **design documentation phase**.
+- The team is now focused on producing **High-Level Designs (HLDs)** for the multi-region architecture ahead of upcoming architecture review milestones.
+- **Scope discipline is critical**: the project timeline is compressed (3 months instead of 6), so only **minimum DR capabilities for the second region** will be implemented initially.
+- The second region is intended primarily as a **disaster recovery site for workloads currently hosted in North Europe**, not a fully replicated production environment.
+- Teams are progressing across **ELZ, networking, ingress/egress architecture, connectivity, and monitoring**, with most work moving into documentation and diagram creation.
 
-## Key points
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#key-points)
+* * *
 
-### 1. Remaining hours are limited
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#1-remaining-hours-are-limited)
+# Detailed Call Summary
 
-- The team has **around 70 remaining hours in total**
-- This is not just for one item; it appears to be across the relevant remaining work
+## 1. Project Status & Direction
 
-### 2. Scope has increased
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#2-scope-has-increased)
+- All scheduled **multi-region design workshops** (including Microsoft participation) were completed successfully.
+- The team now has a **clear direction of travel for the architecture**, though detailed technical work is still required.
+- Focus has shifted to:
 
-- Work that was originally expected to sit with **iRequest** is now being absorbed into:
+    - Producing **design documentation**
+    - Preparing **architecture diagrams**
+    - Capturing **scenarios and architecture decisions**
 
-    - SailPoint forms
-    - SailPoint workflow logic
-    - lifecycle automation
-- As a result, effort is higher than originally anticipated
+Upcoming milestones:
 
-### 3. Need for updated task list and ownership
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#3-need-for-updated-task-list-and-ownership)
+- **Architecture submission in ~2 weeks**
+- **HLD presentation shortly after**
+- Work must progress quickly to avoid delays that could cascade into downstream milestones.
 
-- Razmi’s existing task list was called out as very useful
-- It needs to be kept updated with:
+* * *
 
-    - current owners
-    - any cross-team support activity
-    - clear accountability
-- The goal is to avoid consuming unplanned hours from the wrong resource pool
+# Workstream Updates
 
-### 4. Mike to estimate B2B lifecycle work
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#4-mike-to-estimate-b2b-lifecycle-work)
+## Enterprise Landing Zone (ELZ)
 
-- Before any prioritisation decision can be made, Mike needs to estimate the effort for:
+- Key questions from workshops have been answered.
+- Work has begun on:
 
-    - the B2B lifecycle requirements discussed earlier
-    - associated workflow/design changes
+    - **High-Level Design documentation**
+    - **Architecture diagrams**
+    - **“As-is vs To-be” architecture views**
+- A follow-up discussion is scheduled on **DevOps and automation aspects**, which may influence some design areas.
 
-### 5. Prioritisation deferred until next week
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#5-prioritisation-deferred-until-next-week)
+* * *
 
-- The group agreed this cannot really be finalised until **Brian is back**
-- Brian is expected to be the person who decides:
+## Networking & Connectivity
 
-    - priorities
-    - what fits within budget/hours
-    - whether items move ahead now or later
+- Networking team has begun:
 
-### 6. Communications need to be centralised
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#6-communications-need-to-be-centralised)
+    - Creating **high-level connectivity diagrams**
+    - Preparing architecture documentation.
+- Need clarity on:
 
-- A request was made to ensure key stakeholders are copied into emails and meetings so they do not miss important updates
-- There is a need for more **centralised communication and visibility**
+    - **External integrations for the Mobile 4 application**
+    - Which integrations require **private endpoints** or external connectivity.
+- Some external integrations (e.g., those not using private link) currently **route through proxies** and need to remain visible in the design.
 
-### 7. Entra connector / migration topic
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#7-entra-connector--migration-topic)
+* * *
 
-There was also discussion about the Entra connector and migration work:
+## ExpressRoute & Firewall (Checkpoint)
 
-- A **new Entra ID connector/application** is needed for B2B invitation and provisioning capability
-- In dev, the team has already deployed a **new connector**
-- A future decision is required on whether to:
+- Initial architecture discussions are complete.
+- Design work can begin, pending confirmation with the broader networking team.
+- Automation of **Checkpoint deployment** is being explored.
 
-    - extend the existing connector, or
-    - continue with the new connector and eventually retire the older approach
-- This is not just a SailPoint technical decision; it needs **AIB-side direction** from Brian and Simon
+* * *
 
-### 8. Access package support
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#8-access-package-support)
+## Ingress / Egress Architecture
 
-- The connector/workflow direction also needs to support:
+- Design options for the **egress architecture** will be documented next week.
+- One risk identified:
 
-    - B2B invite provisioning
-    - extension actions
-    - eventual handling of access package-related functionality
+    - **Layer-7 capabilities (CDN, compression)** may be excluded from scope.
+- This reduction in scope must be formally **documented as a risk** because it affects resilience goals.
 
-## Weekly/status next steps
-[<svg class="octicon octicon-link" viewbox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>](https://github.com/razmipatel/Random/wiki/1-%E2%80%90-minutes#weeklystatus-next-steps)
+* * *
 
-- Mike to estimate the effort for the B2B lifecycle work
-- Razmi’s task list to be updated with clearer ownership
-- Brian/Simon to review priorities once back
-- Follow-up likely **next week**, probably no earlier than **Wednesday**, given holiday/availability constraints
-- Decision still needed on:
+## Front Door / Gateway / Firewall Responsibilities
 
-    - connector direction
-    - migration effort
-    - what can realistically be delivered within remaining hours
+Responsibilities for edge services were clarified:
+
+| Component | Owner |
+| --- | --- |
+| Azure Front Door | Sachin / Connectivity team |
+| Application Gateway | Sachin / Connectivity team |
+| Akamai | Networking |
+| Checkpoint Firewall | Networking |
+| Firewall configuration | Connectivity |
+
+* * *
+
+## Logging and Monitoring
+
+- Progress delayed due to **personal circumstances affecting the responsible engineer**.
+- If the person does not return next week, the workstream will be **reassigned**.
+
+* * *
+
+## Splunk Logging Architecture
+
+- Discussion underway with the Splunk team on **how the service will operate in a second region**.
+- The team will return with **deployment options** which will then be evaluated against:
+
+    - Cost
+    - Resilience
+    - Risk
+
+* * *
+
+## Storage & Data Replication
+
+- There was discussion about **storage accounts and replication strategies**.
+- No universal solution exists since **replication requirements vary by service**.
+- The team will define a **high-level strategy**, while individual services decide their replication requirements.
+
+However, a key decision from leadership:
+
+> 
+> **Data replication for this phase is largely out of scope.**
+
+This significantly simplifies the design.
+
+* * *
+
+# Strategic Direction for the Multi-Region Design
+
+The most important message from the call was around **scope and expectations**.
+
+### Project Timeline
+
+- Originally a **6-month project**, now compressed into **3 months**.
+
+### Design Goal
+
+- Build a **DR capability for Mobile 4 workloads**, not a full active-active multi-region platform.
+
+### Disaster Scenario Being Designed For
+
+- Complete failure of the **North Europe Azure region**.
+
+### Recovery Expectations
+
+- **4-hour recovery objective**
+- **Degraded service is acceptable**
+- Only **critical components of Mobile 4** will run in the DR region.
+
+### Scope Reduction Decisions
+
+To meet the timeline:
+
+- Data replication is largely excluded.
+- Full production-grade hosting capability is not required.
+- Some components may remain single-region for Phase 1.
+
+This will enable the team to deliver a **Phase 1 DR capability**, with further improvements in later phases.
+
+* * *
+
+# Phase Approach
+
+**Phase 1**
+
+- Meet June milestone.
+- Provide basic DR capability.
+- Degraded service acceptable.
+
+**Phase 2**
+
+- Improve resilience.
+- Expand services replicated to DR.
+- Enhance platform maturity.
+
+* * *
+
+# Delivery Expectations
+
+- Work will follow a **weekly delivery cadence**.
+- Any blockers must be **escalated immediately**.
+- The primary objective is **meeting the timeline**, not perfecting the platform.
+
+* * *
+
+✅ **Overall conclusion:**  
+The multi-region project has moved out of discovery and into **design production**. The architecture direction is now largely agreed, with the focus shifting to documenting HLDs while strictly managing scope to ensure the DR capability can be delivered within the compressed project timeline.
