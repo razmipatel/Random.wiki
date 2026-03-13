@@ -1,102 +1,245 @@
-**Summary**  
-The call focused on shaping the **high-level ELZ design** for a **secondary Azure region in Sweden Central**, with an emphasis on resilience, regional service design, and identifying gaps that need deeper technical follow-up. The team confirmed several key architectural decisions, including **Sweden Central as the secondary region**, a **warm standby model**, and a pattern where **platform subscriptions span both regions** while **workload subscriptions remain region-specific**. Most of the remaining discussion centred on how to handle regional dependencies for shared services such as **Terraform state, Key Vault, ACR, Log Analytics, Event Hubs, DNS, and monitoring**.
+The call focused first on **B2B guest lifecycle management in SailPoint**, with agreement that **Entra ID does not hold or enforce guest end dates**, so lifecycle controls must be handled by **SailPoint**. The team aligned on a simplified model: SailPoint will use the stored end date to send notifications, remove access, delete the Entra guest account, and clean up the SailPoint identity cube. Reactivation is **not** being designed as a special workflow for now; if access is needed again, the user should be requested again through the normal process.
 
-### Key decisions agreed
+The second part of the call shifted to **delivery status, ownership, and remaining effort**. The main concern is that only **around 70 hours remain** across the work, while scope has grown because items originally expected to be handled by iRequest now require custom SailPoint form and workflow development. Mike will estimate the effort for the B2B lifecycle requirements, and Brian/Simon will need to decide priorities next week.
 
-- **Sweden Central** is the agreed **secondary region**.
-- The overall design approach is **warm standby**:
+* * *
 
-    - Full but scaled-down functional footprint in the secondary region.
-    - Initial scope is focused on **pre-prod and prod for M4**.
-- **Global VNet peering** will be used initially to provide connectivity between **North Europe and Sweden Central** over the Microsoft backbone.
-- **ExpressRoute** will also be extended to the second region, although this may lag behind the initial setup.
-- **Platform subscriptions** such as **connectivity, identity, and management** will **span both regions**.
-- **Workload subscriptions** will be **separate per region**, for example one set in North Europe and equivalent subscriptions in Sweden Central.
-- The group agreed that **every design choice must be tested against a North Europe outage scenario**.
+# 1) SailPoint B2B call summary
 
-### Main technical themes discussed
+## Main outcome
 
-**1. Terraform state and global resources**  
-A major concern was raised around **Terraform state placement**, especially for **global services** like **Front Door** and **DNS**. The issue is not whether the global service itself remains available, but whether the team would still be able to **make configuration changes during a North Europe outage** if the Terraform state or related resource definitions are tied to North Europe. This was flagged for a **dedicated follow-up workshop**, likely with Microsoft input.
+The team confirmed that **guest account lifecycle must be governed from SailPoint**, not Entra ID, because Entra guest accounts do not natively store or enforce the required end date in the way the project needs.
 
-**2. DNS**  
-DNS was recognised as a **global service**, but the current implementation and future direction still need more work. There was discussion about the current tactical DNS solution, likely involving **Azure Firewall and Infoblox**, and whether this should be revisited as part of the multi-region design. No final design decision was taken here.
+## Key decisions and discussion points
 
-**3. Azure Key Vault**  
-There is **no native cross-region replication option** for their chosen setup because **Sweden Central is not the paired region** for North Europe. The direction of travel is:
+### 1. Lifecycle ownership
 
-- Use **separate Key Vaults per application and per region**.
-- If secret synchronisation is needed between regions, it will have to be **engineered manually**, likely via **pipeline-based automation**.
-- Microsoft recommended caution here to avoid introducing **sync drift** or an unnecessarily broad **blast radius**.
+- **Entra ID will not manage expiry automatically** for these B2B guest accounts.
+- The lifecycle will instead depend on **SailPoint using the end date held in the identity record**.
+- Although Entra ID Governance could manage parts of guest lifecycle, the agreed direction is that **SailPoint remains the lifecycle authority** for this use case.
 
-**4. Azure Container Registry (ACR)**  
-Unlike Key Vault, ACR has a more straightforward path:
+### 2. Leaver process
 
-- **Geo-replication** is available natively.
-- The ACR in North Europe can replicate to Sweden Central.
-- The understanding from the call was that this is an **active-active style capability**, not just a passive backup copy.
-- A follow-up question was raised to confirm exactly how releases behave if North Europe is unavailable.
+- The existing standard leaver process, which depends on source-system population changes, is **not suitable** for B2B users.
+- A **new, separate leaver/lifecycle flow** will be created specifically for **TPG/B2B users**.
+- This new flow will be based on the **end date stored in SailPoint**, rather than on HR feed removal logic.
 
-**5. Log Analytics**  
-The agreed direction was:
+### 3. End-date handling
 
-- Create a **second Log Analytics workspace in Sweden Central**.
-- Resources in Sweden Central should send logs to the **local regional workspace**, rather than backhauling to North Europe.
-- This avoids unnecessary cross-region traffic and aligns better with resilience and operational clarity.
-- Existing downstream integrations, such as SIEM forwarding, will need separate consideration.
+- The end date is available in the **identity cube / SailPoint identity record**.
+- SailPoint can use that date to trigger:
 
-**6. Azure Monitor / AMBA**  
-AMBA and monitoring policy inheritance were discussed:
+    - pre-expiry notifications
+    - access removal
+    - account deletion workflow actions
 
-- The existing **management group policy model** should continue to work across both regions.
-- However, **diagnostic settings, action groups, alert processing rules, and forwarding logic** will need to be made **region-specific**.
-- That means separate policy targeting so that:
+### 4. Notifications before expiry
 
-    - North Europe resources send telemetry to North Europe services.
-    - Sweden Central resources send telemetry to Sweden Central equivalents.
+- Mike proposed a notification model with alerts before the end date.
+- The discussion referenced:
 
-**7. Defender for Cloud**  
-No major regional issues were identified:
+    - a **first notification**, potentially **30 days before expiry**
+    - a **second notification**, potentially **closer to expiry** such as 10 days before
+- Exact notification timings still need to be finalised in the requirements/design.
 
-- **Defender for Cloud is enabled at subscription level**, not per region.
-- The service is effectively centrally managed by Microsoft.
-- The only requirement is to ensure the necessary Defender plans remain enabled through policy.
+### 5. Time zone concern
 
-**8. Event Hubs**  
-The conclusion was similar to Log Analytics:
+- There was discussion about users working across geographies and time zones.
+- Rather than overcomplicate the design now, the practical suggestion was to **allow an extra day buffer at request time** where needed.
+- Time zone edge cases were acknowledged but **deferred as a secondary concern**, not a blocker for the initial design.
 
-- Sweden Central will need its **own Event Hubs namespace**.
-- Diagnostic settings and policies must be updated so Swedish resources send events to **Sweden-local Event Hubs**.
-- Existing downstream integrations will need to be recreated or mirrored for the second region.
+### 6. What happens on the end date
 
-**9. Storage accounts**  
-Storage was left partly open and split into two concerns:
+The intended simplified approach is:
 
-- General storage replication and failover behaviour.
-- Specific handling for **Terraform state storage**.  
-The key concern is that **read-only replicas may not be enough** if the team needs to make changes during an outage. This needs a more detailed failure-mode discussion.
+- On the end date, SailPoint will:
 
-### Risks and open questions
+    - remove roles / entitlements
+    - remove access
+    - send the delete action for the Entra guest account
+    - clean up the SailPoint identity cube
 
-The main unresolved items coming out of the meeting were:
+Important point:
 
-- Where should **Terraform state** for global resources live?
-- Can the team still **change global services** like Front Door during a primary region outage?
-- What is the future direction for **DNS / Infoblox** in the cloud?
-- How should **Key Vault secret synchronisation** be implemented between regions?
-- What exact failover and write capabilities are available for **storage-backed state**?
-- How should existing **Event Hub and SIEM integrations** be mirrored for Sweden Central?
-- What is the detailed transition plan from **temporary global peering** to full **independent regional connectivity via ExpressRoute**?
+- **Role removal must happen before or as part of deletion**, otherwise SailPoint could try to re-provision the account.
 
-### Overall takeaway
+### 7. Reactivation
 
-The meeting gave the team enough to progress the **high-level ELZ design** for multi-region. The overall direction is now clear:
+- The team discussed whether a dedicated **reactivation workflow** is needed.
+- Agreed direction: **no dedicated reactivation path for now**.
+- If the account has expired and been removed, the user should simply go through a **new request process**.
+- This keeps the design simpler and avoids unnecessary complexity around partially deleted or disabled states.
 
-- **Sweden Central as secondary region**
-- **Warm standby model**
-- **Platform services stretched across regions**
-- **Workloads duplicated regionally**
-- **Regional monitoring, logging, and integration services**
-- **No assumption that native replication exists for every service**
+### 8. Entra deleted users container
 
-What remains is a set of **deeper technical design workshops**, especially around **Terraform state, storage, DNS, and failover operations**.
+- Once SailPoint deletes the guest account in Entra ID, Entra will handle its own deleted-user retention behaviour.
+- That retention behaviour is considered **an Entra-side concern**, not something SailPoint needs to manage further.
+- From SailPoint’s perspective, once the account is deleted and access is removed, the lifecycle action is complete.
+
+### 9. Identity cube cleanup
+
+- The SailPoint identity cube should also be removed.
+- Mike indicated this can be handled either:
+
+    - by an out-of-box task that deletes identities without accounts, or
+    - by custom logic if needed
+- This is an important part of ensuring no residual artefacts remain.
+
+### 10. Updating manager / owner
+
+- The team clarified some confusion around “manager”.
+- It appears the workflow does **not need a separate manager-update process** for this B2B lifecycle design.
+- Changes to actual manager relationships should continue to flow from **SAP / normal upstream processes**, not from a dedicated B2B workflow.
+
+### 11. Approval model for B2B onboarding
+
+The group refined the approval logic for the B2B request form:
+
+- **Any AIB staff member** can potentially raise the B2B request
+- **First approval**: the **requestor’s line manager**
+- **Second approval**: a **partner relationship manager / governance workgroup**
+- That second approval group should be:
+
+    - maintained in **AD**
+    - surfaced in SailPoint via a **workgroup sourced from AD**
+- This keeps governance scalable and avoids hardcoding individuals into workflows
+
+### 12. Form data model
+
+The team moved toward simplifying the form.
+
+The B2B form should primarily capture:
+
+- first name
+- last name
+- email address
+- partner/company
+- start date
+- end date
+
+The **partner/company value** becomes critical because it will drive:
+
+- which approval workgroup is used
+- who receives lifecycle notifications
+- which partner relationship configuration applies
+
+### 13. Configuration approach
+
+A strong idea discussed was to use a **central configuration/custom object** per partner, storing:
+
+- partner name
+- associated approval / relationship manager group
+- related workflow settings
+
+That would allow onboarding a new partner by:
+
+- creating the partner config
+- creating the supporting AD group
+- letting the workflow consume that configuration
+
+### 14. Extension of end date
+
+- The relationship manager / responsible approver should be able to **extend the end date**.
+- Agreed principle:
+
+    - initial onboarding max = **6 months**
+    - extension max = **6 months at a time**
+- There was no appetite to over-engineer restrictions on how often this can happen; governance and approvals should provide the control.
+
+## B2B next steps
+
+- Mike to produce a **requirements summary** and update the **design documentation**
+- Mike to estimate the **implementation effort**
+- Brian and Simon to confirm final sign-off decisions on:
+
+    - who owns the account lifecycle notifications
+    - final approval chain
+    - notification model
+    - any remaining governance choices
+
+* * *
+
+# 2) Weekly / status call summary
+
+## Main outcome
+
+The status portion focused on **scope, hours, ownership, and prioritisation**. The key message was that **remaining hours are tight**, and the move away from iRequest has introduced extra SailPoint development effort that must now be estimated and prioritised.
+
+## Key points
+
+### 1. Remaining hours are limited
+
+- The team has **around 70 remaining hours in total**
+- This is not just for one item; it appears to be across the relevant remaining work
+
+### 2. Scope has increased
+
+- Work that was originally expected to sit with **iRequest** is now being absorbed into:
+
+    - SailPoint forms
+    - SailPoint workflow logic
+    - lifecycle automation
+- As a result, effort is higher than originally anticipated
+
+### 3. Need for updated task list and ownership
+
+- Razmi’s existing task list was called out as very useful
+- It needs to be kept updated with:
+
+    - current owners
+    - any cross-team support activity
+    - clear accountability
+- The goal is to avoid consuming unplanned hours from the wrong resource pool
+
+### 4. Mike to estimate B2B lifecycle work
+
+- Before any prioritisation decision can be made, Mike needs to estimate the effort for:
+
+    - the B2B lifecycle requirements discussed earlier
+    - associated workflow/design changes
+
+### 5. Prioritisation deferred until next week
+
+- The group agreed this cannot really be finalised until **Brian is back**
+- Brian is expected to be the person who decides:
+
+    - priorities
+    - what fits within budget/hours
+    - whether items move ahead now or later
+
+### 6. Communications need to be centralised
+
+- A request was made to ensure key stakeholders are copied into emails and meetings so they do not miss important updates
+- There is a need for more **centralised communication and visibility**
+
+### 7. Entra connector / migration topic
+
+There was also discussion about the Entra connector and migration work:
+
+- A **new Entra ID connector/application** is needed for B2B invitation and provisioning capability
+- In dev, the team has already deployed a **new connector**
+- A future decision is required on whether to:
+
+    - extend the existing connector, or
+    - continue with the new connector and eventually retire the older approach
+- This is not just a SailPoint technical decision; it needs **AIB-side direction** from Brian and Simon
+
+### 8. Access package support
+
+- The connector/workflow direction also needs to support:
+
+    - B2B invite provisioning
+    - extension actions
+    - eventual handling of access package-related functionality
+
+## Weekly/status next steps
+
+- Mike to estimate the effort for the B2B lifecycle work
+- Razmi’s task list to be updated with clearer ownership
+- Brian/Simon to review priorities once back
+- Follow-up likely **next week**, probably no earlier than **Wednesday**, given holiday/availability constraints
+- Decision still needed on:
+
+    - connector direction
+    - migration effort
+    - what can realistically be delivered within remaining hours
