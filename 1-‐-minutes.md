@@ -1,17 +1,98 @@
-# Access Packages Operating Model and Governance Workflow
+# What to Include in the HLD
 
-The Access Packages operating model establishes a structured lifecycle for managing access to enterprise resources within Entra ID. The model separates **entitlement definition, access provisioning, and ongoing governance**, ensuring that access is granted based on clearly defined roles and reviewed periodically for compliance.
+### 1. Short Section: *User Access Request Experience*
 
-The process begins with **Workload Owners**, who are responsible for defining the required roles, resource entitlements, and workflow approvers for their applications or platforms. These entitlements typically represent Azure RBAC groups, Entra ID groups, or Microsoft 365 roles that grant access to specific services or workloads.
+Add a short subsection after your workflow diagram.
 
-Once the entitlement structure is defined, the **Identity Management Team** implements this design within Entra ID Governance by creating **Access Packages and associated policies**. These packages group the required resources together and define the request and approval rules for both internal users and external B2B users. Policies also control factors such as eligibility, approval workflows, and request visibility.
+**Example heading**
 
-Access is requested by **internal or external users** through the **MyAccess portal**, which provides a self-service interface for requesting entitlements. The request process triggers automated email notifications to the relevant approvers and stakeholders.
+**Access Request Experience (MyAccess Portal)**
 
-Following approval, **Entra ID Governance automation** provisions the access by assigning the appropriate entitlements contained within the Access Package. This typically includes assigning the user as a **PIM-eligible member of AZZ RBAC groups or other Entra ID groups**, enabling secure and controlled access to enterprise resources.
+Example content:
 
-To maintain governance and regulatory compliance, access granted through Access Packages is subject to **periodic certification campaigns managed through SailPoint**. The **Identity Access Governance function** creates quarterly certification campaigns that review current access assignments across both internal and external identities.
+> 
+> Users request access to resources through the **Entra ID MyAccess portal**, which provides a self-service interface for requesting Access Packages. Access Packages represent bundles of entitlements such as AZZ RBAC groups, Microsoft 365 roles, or application permissions.
+> 
+> Internal and external (B2B) users can browse available Access Packages and submit access requests. Depending on the policy configuration, the request triggers an approval workflow involving workload owners or designated approvers. Once approved, Entra ID Governance automatically assigns the required entitlements and notifies the user via email.
 
-During the certification process, **Workload Owners review the assigned entitlements and either approve, revoke, or modify access as required**. Any access that is revoked through the attestation process results in the removal of the corresponding Access Package assignment from the user account.
+* * *
 
-This operating model ensures that access management remains **automated, auditable, and aligned with least privilege principles**, while maintaining clear accountability between workload owners, identity teams, and governance functions.
+### 2. Include 1–2 Screenshots
+
+Typical screenshots that work well:
+
+**Screenshot 1 — MyAccess Access Package catalog**
+
+Shows:
+
+- Access Packages list
+- user browsing available packages
+
+Purpose:
+
+> 
+> Demonstrates **self-service discovery of access**
+
+* * *
+
+**Screenshot 2 — Request form / request workflow**
+
+Shows:
+
+- Access Package request page
+- justification field
+- approval details
+
+Purpose:
+
+> 
+> Demonstrates **approval workflow and request submission**
+
+* * *
+
+# Where This Goes in the HLD
+
+Typical structure:
+
+    4. Access Packages Operating Model - Governance Workflow (diagram)4.1 Access Request Experience - MyAccess portal overview - screenshots4.2 Access Package Approval Workflow - description of approval logic4.3 Access Lifecycle and Certification - SailPoint certification campaigns
+
+* * *
+
+# Important: What NOT to include in an HLD
+
+Avoid:
+
+❌ step-by-step instructions  
+❌ operational runbooks  
+❌ screenshots of admin configuration pages  
+❌ detailed UI walkthroughs
+
+Those belong in:
+
+- **LLD**
+- **Runbook**
+- **User Guide**
+
+* * *
+
+# Optional (but strong for governance reviews)
+
+Add one line explaining **why MyAccess is used**:
+
+> 
+> The MyAccess portal provides a controlled and auditable mechanism for requesting entitlements, ensuring all access requests are logged, approved through policy-based workflows, and provisioned automatically.
+
+Architecture boards like seeing this.
+
+* * *
+
+# My Recommendation for Your Document
+
+Add **two screenshots only**:
+
+1️⃣ **Access Package catalog view**  
+2️⃣ **Request Access screen**
+
+With **~5 lines of explanation**.
+
+This is the sweet spot for an HLD.
