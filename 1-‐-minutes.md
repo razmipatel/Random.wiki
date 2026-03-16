@@ -1,106 +1,265 @@
-## Key takeaways
+### Key Takeaways
 
-- The team is **staying with single shared subscriptions** for the main platform areas: **Connectivity, Management, and Identity**.
-- The main risk raised was **accidental impact across regions** within the same shared subscription, especially when making changes intended only for **Sweden** or **North Europe**.
-- The preferred mitigation is **not** to split into separate subscriptions, but to add **stronger controls at pipeline and service principal level**.
-- A follow-up discussion is needed with **Chris/India/Fabio team** to confirm what is technically feasible in CI/CD and Terraform.
-- For now, the team will **proceed with the current direction**, while formally recording this as a concern and defining compensating controls.
+- The call focused on **handover of the B2B onboarding and access governance work** as Razmi transitions off the core delivery role.
+- **Access Packages, SailPoint B2B workflows, and certification processes** are largely in place, but several **ownership and technical issues remain** (connector migration, lifecycle automation, and code branching).
+- Some **tasks assigned to Mike need to be stopped** immediately to avoid unnecessary effort.
+- **Testing and access gaps** exist because few team members currently have the required Azure/SailPoint permissions.
+- **Documentation (HLD/LLD) is in progress**, with Razmi providing the overarching design and SailPoint-specific details expected from Simon.
 
-## Main discussion points
+* * *
 
-### 1. Core concern: shared subscription risk
+# B2B Handover Call Summary
 
-Fabio raised a practical operational concern: when both regions sit inside the same platform subscription, it becomes easier for someone to accidentally change or delete the wrong regional resource. This is especially risky where naming is unclear or where engineers copy and paste deployment changes without fully updating regional parameters.
+## 1. General Context
 
-The concern was **not** mainly about lab versus production, because those already use **different service principals and pipelines**. The bigger issue is **North Europe versus Sweden inside the same shared production subscription**.
+- The meeting was held to **bring the team up to speed on the B2B implementation work and outstanding items** as part of the project handover.
+- Razmi has completed significant groundwork across:
 
-### 2. Workload subscriptions versus platform subscriptions
+    - **Entra ID Governance (Access Packages)**
+    - **SailPoint B2B onboarding workflow**
+    - **Automation scripts**
+    - **Design documentation**
 
-The team clarified that this issue mainly applies to the **platform subscriptions**:
+Team members acknowledged the **quality and completeness of the work completed** and thanked Razmi for driving progress and keeping the team aligned.
 
-- Connectivity
-- Management
-- Identity
+* * *
 
-For **workload/value stream subscriptions**, the regions will already be separated more clearly, with regional subscriptions and naming, so the risk is lower there.
+# 2. Access Packages & Governance
 
-### 3. Why not split into separate subscriptions?
+### Status
 
-Although separate subscriptions would reduce risk, the group felt that would:
+- **Licensing** for Entra ID Governance is being progressed by Simon with Connor.
+- Role assignments for the **Mobile 4 partner (Globant)** are being progressed, with a follow-up meeting scheduled with stakeholders.
 
-- add complexity
-- move away from the expected Microsoft-aligned model
-- create additional operational overhead
+### Operating Model Agreed
 
-So the consensus was to **retain the shared subscription model** and solve the problem with lower-level controls.
+Responsibilities for the access governance process were clarified:
 
-### 4. Proposed mitigation direction
+| Function | Owner |
+| --- | --- |
+| Define Access Packages | Workload owners |
+| Create Access Packages | Morrison / John |
+| Certifications | NC Governance / InfoSec |
+| Access Reviews | Workload owners |
 
-The team discussed several control options. The leading idea is:
+Key point:
 
-- keep the **main subscription** as-is
-- ensure resources are clearly separated into **region-specific resource groups**
-- introduce **region-scoped service principals** for those resource groups
-- keep the higher-privilege subscription-wide service principal as a more restricted or exceptional “god-level” account
-- update pipelines so normal regional deployments use only the **regional SP**, reducing the chance of accidental cross-region impact
+- **SailPoint certification campaigns will be used to manage access lifecycle**, including deprovisioning after reviews.
 
-This would allow, for example, a Sweden pipeline to affect only Sweden resource groups, while North Europe changes stay isolated.
+* * *
 
-### 5. CI/CD and approval controls
+# 3. SailPoint Professional Services – Remaining Work
 
-There was agreement that additional CI/CD protections are needed, such as:
+Ellie raised concerns about:
 
-- stronger approval gates
-- checks to confirm the intended region matches the targeted resource groups
-- potentially requiring extra approval for structural or higher-risk changes
-- limiting use of the broader subscription-level service principal
+- **Remaining project hours**
+- **Task ownership clarity**
 
-There was also discussion about Terraform workspaces or Terraform Cloud as a possible longer-term way to isolate deployments more cleanly by region.
+Actions required:
 
-### 6. Management groups were considered, but not a solution
+- Provide an **updated task list with an owner column**.
+- Ellie will **track Mike’s activities and hours**.
 
-Fabio asked whether splitting management groups by region could solve the problem. The team clarified that **management groups sit above subscriptions**, so they do not solve the issue unless the subscriptions themselves are split. Since the subscription remains shared, management groups do not remove the risk.
+### Tasks to Stop Immediately
 
-### 7. Lab and production separation
+Two tasks assigned to Mike should be removed to avoid wasted effort:
 
-The team confirmed that:
+- **Cyber code review**
+- **Entra ID migration support**
 
-- lab subscriptions have been renamed with a **“-lab” suffix**
-- lab and production use **different service principals and pipelines**
-- therefore the risk of accidentally applying production changes to lab, or vice versa, is already reasonably controlled
+These are not required and should be stopped.
 
-### 8. Connectivity is the priority area
+* * *
 
-Although the same pattern should eventually apply across:
+# 4. B2B Onboarding Form & Testing
 
-- Connectivity
-- Management
-- Identity
+### Current Status
 
-the immediate priority is **Connectivity**, because that is where the operational risk is greatest and where regional infrastructure changes are more likely.
+- B2B onboarding workflow has been tested in the **lab tenant**.
+- Testing used **Avanade partner configuration**.
+- Additional partner configurations have now been created for:
 
-### 9. West Europe usage should be reduced
+    - SailPoint
+    - Accenture
 
-There was also a side discussion about **West Europe**, mainly in relation to **Chaos Studio**. The view was that the team should avoid continued reliance on West Europe and move relevant components to **Sweden** where possible.
+Testing constraints:
 
-## Agreed outcome
+- **Email notifications cannot be tested** in the dev environment due to lack of SMTP.
+- Instead, notifications are **validated via file output logs**.
 
-The group broadly aligned on the following position:
+### Access Issue
 
-- **Proceed with single shared platform subscriptions**
-- **Record the operational risk formally**
-- **Design additional safeguards in CI/CD and service principal scoping**
-- **Follow up with the relevant engineering team to confirm feasibility and implementation approach**
-- **Prioritise Connectivity first**, then apply the same pattern consistently to Management and Identity
+Currently:
 
-## Suggested concise meeting note
+- Few team members have **Azure/SailPoint access to the environment**.
 
-**Decision:** Retain single shared subscriptions for platform services across regions rather than splitting into separate subscriptions.
+Action:
 
-**Concern:** Shared platform subscriptions create risk of accidental cross-region change or deletion, particularly between North Europe and Sweden.
+- Request **development access for testing** so the team is not dependent on Razmi.
 
-**Mitigation direction:** Use region-specific resource groups, region-scoped service principals, and stronger pipeline controls/approvals to reduce accidental cross-region impact.
+* * *
 
-**Priority:** Start with Connectivity, then extend the model to Management and Identity.
+# 5. SailPoint B2B Custom Module
 
-**Next step:** Schedule a follow-up with Chris / India / Fabio / pipeline engineering to validate the CI/CD and service principal design.
+Mike has developed a **custom configuration object** that supports partner onboarding.
+
+Capabilities include:
+
+- Partner-specific configuration
+- Invitation URL management
+- Baseline group assignment
+- Email domain validation based on partner domain
+
+Lifecycle management requirements are now being added because:
+
+- The project **is no longer using iRequest** for lifecycle expiry management.
+
+A new **identity lifecycle process must therefore be implemented directly in SailPoint**.
+
+* * *
+
+# 6. Lifecycle Management Requirement
+
+Originally:
+
+- iRequest handled:
+
+    - Expiry reminders
+    - Deprovisioning
+
+Now:
+
+- Lifecycle management must be implemented **inside SailPoint workflows**.
+
+Next step:
+
+- Mike will **estimate the development effort** required.
+
+* * *
+
+# 7. Connector Architecture
+
+A new **Entra ID connector** is required to support:
+
+- B2B invitations
+- Access Packages
+- Group entitlements
+- M365 role assignments
+
+Strategy:
+
+- **Deploy a new connector alongside the existing one**
+- Gradually migrate workloads to the new connector.
+
+However, there is a **major issue**:
+
+- The code currently **has no branch structure**.
+- Without a branch, the deployment team cannot safely implement the changes.
+
+Action:
+
+- Ian must create the **code branch before work can continue**.
+
+* * *
+
+# 8. PIM Group Aggregation Issue
+
+To support certification campaigns:
+
+- **PIM-enabled groups must be aggregated into SailPoint**
+- This requires:
+
+    - PowerShell script execution
+    - Import of entitlements as SailPoint custom objects
+
+Ownership of this work is currently **unclear**.
+
+Possible owners:
+
+- Ian
+- Sean
+- Mike
+
+Clarification required.
+
+* * *
+
+# 9. Access Package Automation
+
+Razmi has delivered **PowerShell automation scripts** for Access Package provisioning.
+
+Status:
+
+- Scripts demonstrated to Frank
+- Only minor parameter enhancements remain.
+
+Certification testing was completed with:
+
+- SailPoint governance team (Ursula / Usha)
+
+Outstanding test:
+
+- Validate certification campaigns against **PIM eligible groups**.
+
+* * *
+
+# 10. Documentation
+
+### HLD
+
+- Being migrated to the **new architecture template**.
+- Expected completion: **today or Wednesday**.
+
+### LLD
+
+Approach agreed:
+
+- Razmi:
+
+    - Overall architecture
+    - Identity integration design
+- Simon:
+
+    - Detailed SailPoint implementation LLD
+
+* * *
+
+# 11. Additional Governance Call
+
+A **SailPoint Cloud Governance call** is scheduled:
+
+- **Wednesday – 13:30**
+- Updated pricing quote significantly reduced:
+
+    - ~€100k → ~€30k
+
+Razmi will attend.
+
+* * *
+
+# 12. Project Management / Next Steps
+
+Key priorities for the team:
+
+1. Stop unnecessary tasks assigned to Mike.
+2. Clarify ownership of:
+
+    - PIM group aggregation
+    - Connector migration
+3. Create **proper code branching**.
+4. Grant **environment access for testing**.
+5. Finalise **lifecycle automation in SailPoint**.
+6. Complete **HLD/LLD documentation**.
+
+* * *
+
+✅ **Overall Assessment**
+
+The B2B onboarding and access governance solution is **architecturally complete**, with the main work now shifting to:
+
+- **Operationalisation**
+- **Connector deployment**
+- **Lifecycle automation**
+- **Certification campaigns**
+
+The call effectively confirmed that **the design and automation foundation is in place**, but several **delivery ownership gaps must now be resolved by the team.**
