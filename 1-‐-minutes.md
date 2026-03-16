@@ -1,98 +1,169 @@
-# What to Include in the HLD
+**Summary – Azure Multi-Region Daily Stand-Up**
 
-### 1. Short Section: *User Access Request Experience*
+**Key points**
 
-Add a short subsection after your workflow diagram.
-
-**Example heading**
-
-**Access Request Experience (MyAccess Portal)**
-
-Example content:
-
-> 
-> Users request access to resources through the **Entra ID MyAccess portal**, which provides a self-service interface for requesting Access Packages. Access Packages represent bundles of entitlements such as AZZ RBAC groups, Microsoft 365 roles, or application permissions.
-> 
-> Internal and external (B2B) users can browse available Access Packages and submit access requests. Depending on the policy configuration, the request triggers an approval workflow involving workload owners or designated approvers. Once approved, Entra ID Governance automatically assigns the required entitlements and notifies the user via email.
+- Focus remains on **preparing the Sweden region deployment**, starting with **core components in a lab environment**.
+- Work continues on **automation, DevOps integration, AKS HLD design, and architecture diagrams**.
+- **Networking design (IP ranges and naming conventions)** for the secondary region was clarified.
+- **Resilience design concerns** raised around **Front Door, caching, and compression architecture** (Akamai vs Azure Front Door).
+- Some **documentation and integration workstreams** are progressing in parallel.
+- Razmi will begin contributing to the **IAM aspects later in the week**.
 
 * * *
 
-### 2. Include 1–2 Screenshots
+# 1. Multi-Region Deployment Progress
 
-Typical screenshots that work well:
+- The team is preparing a **lab environment for the Sweden region** before redeploying production components.
+- The **deployment sequence** will be:
 
-**Screenshot 1 — MyAccess Access Package catalog**
+    1. Deploy **core components**
+    2. Deploy **other infrastructure components (ITH)**
+- The lab environment will primarily support the **internal infrastructure team**, not wider teams like security.
 
-Shows:
-
-- Access Packages list
-- user browsing available packages
-
-Purpose:
-
-> 
-> Demonstrates **self-service discovery of access**
+This lab deployment is intended to validate **automation and infrastructure setup before full multi-region rollout**.
 
 * * *
 
-**Screenshot 2 — Request form / request workflow**
+# 2. DevOps and Automation
 
-Shows:
+- A **separate DevOps and automation call** is scheduled to discuss:
 
-- Access Package request page
-- justification field
-- approval details
+    - Replication requirements
+    - Infrastructure automation design
+- Microsoft is expected to provide **clarification on replication approaches**.
 
-Purpose:
+Marcelo is also:
 
-> 
-> Demonstrates **approval workflow and request submission**
-
-* * *
-
-# Where This Goes in the HLD
-
-Typical structure:
-
-    4. Access Packages Operating Model - Governance Workflow (diagram)4.1 Access Request Experience - MyAccess portal overview - screenshots4.2 Access Package Approval Workflow - description of approval logic4.3 Access Lifecycle and Certification - SailPoint certification campaigns
+- Working through **failure scenarios for the architecture**
+- Planning to publish documentation summarising **failure modes and resilience considerations**.
 
 * * *
 
-# Important: What NOT to include in an HLD
+# 3. AKS Architecture Work
 
-Avoid:
+- Work on the **AKS High-Level Design (HLD)** will begin soon.
+- Current priorities include:
 
-❌ step-by-step instructions  
-❌ operational runbooks  
-❌ screenshots of admin configuration pages  
-❌ detailed UI walkthroughs
+    - Completing **backlog items**
+    - Finishing **change request testing**
+- Additional discussions may be needed on:
 
-Those belong in:
-
-- **LLD**
-- **Runbook**
-- **User Guide**
+    - **Key vault usage**
+    - Other infrastructure dependencies.
 
 * * *
 
-# Optional (but strong for governance reviews)
+# 4. Networking Design for the Secondary Region
 
-Add one line explaining **why MyAccess is used**:
+Networking details for the Sweden region were clarified.
 
-> 
-> The MyAccess portal provides a controlled and auditable mechanism for requesting entitlements, ensuring all access requests are logged, approved through policy-based workflows, and provisioned automatically.
+**IP addressing scheme**
 
-Architecture boards like seeing this.
+- North Europe: `172.19.x.x`
+- Sweden region: `172.29.x.x`
+
+This keeps regional addressing **clearly separated and easier to manage**.
+
+A shared **networking spreadsheet** exists to track:
+
+- VNet ranges
+- Subnet allocations
+- Other network configuration.
 
 * * *
 
-# My Recommendation for Your Document
+# 5. Naming Conventions
 
-Add **two screenshots only**:
+- No separate naming convention will be introduced for the secondary region.
+- The team will continue following **Microsoft Cloud Adoption Framework (CAF) naming standards**.
 
-1️⃣ **Access Package catalog view**  
-2️⃣ **Request Access screen**
+Example approach:
 
-With **~5 lines of explanation**.
+- Replace the region identifier (e.g. **NEU → SDC** for Sweden).
 
-This is the sweet spot for an HLD.
+* * *
+
+# 6. Integration Architecture Work
+
+Work is underway to document **external integrations**.
+
+Focus areas:
+
+- Integrations through **private endpoints**
+- Integrations through **proxy services**
+- Determining which integrations occur **inside vs outside the region**
+
+Marcelo will help confirm the **list of integrations**.
+
+* * *
+
+# 7. Documentation Work
+
+Documentation tasks underway:
+
+- Reviewing **existing HLD documentation**
+- Preparing **multi-region architecture documentation**
+- Documenting:
+
+    - **Out-of-scope components**
+    - **risk areas**
+    - **resilience architecture**
+
+* * *
+
+# 8. Architecture Risk Identified – Front Door / Akamai
+
+A significant architecture concern was raised.
+
+### Current situation
+
+Capabilities are split between:
+
+- **Azure Front Door**
+- **Akamai**
+
+Functions involved:
+
+- Web Application Firewall
+- Caching
+- Compression
+
+### Risk
+
+If **Azure Front Door experiences a global outage**, both regions could become unavailable.
+
+### Proposed mitigation
+
+Allow **DNS failover to bypass Front Door** and route traffic directly.
+
+Trade-off:
+
+- Loss of **caching and compression features**.
+
+This requires discussion with:
+
+- Application teams
+- Akamai team
+- Architecture team.
+
+* * *
+
+# 9. Actions / Follow-Ups
+
+Key follow-ups from the call:
+
+- Confirm **replication approach with Microsoft**
+- Complete **lab deployment of core components in Sweden region**
+- Document **failure scenarios for multi-region architecture**
+- Validate **Front Door vs Akamai design**
+- Confirm **integration architecture**
+- Finalise **network addressing documentation**
+
+* * *
+
+# 10. Identity / IAM Work
+
+Razmi was mentioned in the call.
+
+- Identity work for the multi-region architecture will begin **later in the week (from Wednesday)**.
+- Razmi will join the **DevOps call later today**.
