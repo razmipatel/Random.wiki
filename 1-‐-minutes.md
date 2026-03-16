@@ -1,169 +1,106 @@
-**Summary – Azure Multi-Region Daily Stand-Up**
+## Key takeaways
 
-**Key points**
+- The team is **staying with single shared subscriptions** for the main platform areas: **Connectivity, Management, and Identity**.
+- The main risk raised was **accidental impact across regions** within the same shared subscription, especially when making changes intended only for **Sweden** or **North Europe**.
+- The preferred mitigation is **not** to split into separate subscriptions, but to add **stronger controls at pipeline and service principal level**.
+- A follow-up discussion is needed with **Chris/India/Fabio team** to confirm what is technically feasible in CI/CD and Terraform.
+- For now, the team will **proceed with the current direction**, while formally recording this as a concern and defining compensating controls.
 
-- Focus remains on **preparing the Sweden region deployment**, starting with **core components in a lab environment**.
-- Work continues on **automation, DevOps integration, AKS HLD design, and architecture diagrams**.
-- **Networking design (IP ranges and naming conventions)** for the secondary region was clarified.
-- **Resilience design concerns** raised around **Front Door, caching, and compression architecture** (Akamai vs Azure Front Door).
-- Some **documentation and integration workstreams** are progressing in parallel.
-- Razmi will begin contributing to the **IAM aspects later in the week**.
+## Main discussion points
 
-* * *
+### 1. Core concern: shared subscription risk
 
-# 1. Multi-Region Deployment Progress
+Fabio raised a practical operational concern: when both regions sit inside the same platform subscription, it becomes easier for someone to accidentally change or delete the wrong regional resource. This is especially risky where naming is unclear or where engineers copy and paste deployment changes without fully updating regional parameters.
 
-- The team is preparing a **lab environment for the Sweden region** before redeploying production components.
-- The **deployment sequence** will be:
+The concern was **not** mainly about lab versus production, because those already use **different service principals and pipelines**. The bigger issue is **North Europe versus Sweden inside the same shared production subscription**.
 
-    1. Deploy **core components**
-    2. Deploy **other infrastructure components (ITH)**
-- The lab environment will primarily support the **internal infrastructure team**, not wider teams like security.
+### 2. Workload subscriptions versus platform subscriptions
 
-This lab deployment is intended to validate **automation and infrastructure setup before full multi-region rollout**.
+The team clarified that this issue mainly applies to the **platform subscriptions**:
 
-* * *
+- Connectivity
+- Management
+- Identity
 
-# 2. DevOps and Automation
+For **workload/value stream subscriptions**, the regions will already be separated more clearly, with regional subscriptions and naming, so the risk is lower there.
 
-- A **separate DevOps and automation call** is scheduled to discuss:
+### 3. Why not split into separate subscriptions?
 
-    - Replication requirements
-    - Infrastructure automation design
-- Microsoft is expected to provide **clarification on replication approaches**.
+Although separate subscriptions would reduce risk, the group felt that would:
 
-Marcelo is also:
+- add complexity
+- move away from the expected Microsoft-aligned model
+- create additional operational overhead
 
-- Working through **failure scenarios for the architecture**
-- Planning to publish documentation summarising **failure modes and resilience considerations**.
+So the consensus was to **retain the shared subscription model** and solve the problem with lower-level controls.
 
-* * *
+### 4. Proposed mitigation direction
 
-# 3. AKS Architecture Work
+The team discussed several control options. The leading idea is:
 
-- Work on the **AKS High-Level Design (HLD)** will begin soon.
-- Current priorities include:
+- keep the **main subscription** as-is
+- ensure resources are clearly separated into **region-specific resource groups**
+- introduce **region-scoped service principals** for those resource groups
+- keep the higher-privilege subscription-wide service principal as a more restricted or exceptional “god-level” account
+- update pipelines so normal regional deployments use only the **regional SP**, reducing the chance of accidental cross-region impact
 
-    - Completing **backlog items**
-    - Finishing **change request testing**
-- Additional discussions may be needed on:
+This would allow, for example, a Sweden pipeline to affect only Sweden resource groups, while North Europe changes stay isolated.
 
-    - **Key vault usage**
-    - Other infrastructure dependencies.
+### 5. CI/CD and approval controls
 
-* * *
+There was agreement that additional CI/CD protections are needed, such as:
 
-# 4. Networking Design for the Secondary Region
+- stronger approval gates
+- checks to confirm the intended region matches the targeted resource groups
+- potentially requiring extra approval for structural or higher-risk changes
+- limiting use of the broader subscription-level service principal
 
-Networking details for the Sweden region were clarified.
+There was also discussion about Terraform workspaces or Terraform Cloud as a possible longer-term way to isolate deployments more cleanly by region.
 
-**IP addressing scheme**
+### 6. Management groups were considered, but not a solution
 
-- North Europe: `172.19.x.x`
-- Sweden region: `172.29.x.x`
+Fabio asked whether splitting management groups by region could solve the problem. The team clarified that **management groups sit above subscriptions**, so they do not solve the issue unless the subscriptions themselves are split. Since the subscription remains shared, management groups do not remove the risk.
 
-This keeps regional addressing **clearly separated and easier to manage**.
+### 7. Lab and production separation
 
-A shared **networking spreadsheet** exists to track:
+The team confirmed that:
 
-- VNet ranges
-- Subnet allocations
-- Other network configuration.
+- lab subscriptions have been renamed with a **“-lab” suffix**
+- lab and production use **different service principals and pipelines**
+- therefore the risk of accidentally applying production changes to lab, or vice versa, is already reasonably controlled
 
-* * *
+### 8. Connectivity is the priority area
 
-# 5. Naming Conventions
+Although the same pattern should eventually apply across:
 
-- No separate naming convention will be introduced for the secondary region.
-- The team will continue following **Microsoft Cloud Adoption Framework (CAF) naming standards**.
+- Connectivity
+- Management
+- Identity
 
-Example approach:
+the immediate priority is **Connectivity**, because that is where the operational risk is greatest and where regional infrastructure changes are more likely.
 
-- Replace the region identifier (e.g. **NEU → SDC** for Sweden).
+### 9. West Europe usage should be reduced
 
-* * *
+There was also a side discussion about **West Europe**, mainly in relation to **Chaos Studio**. The view was that the team should avoid continued reliance on West Europe and move relevant components to **Sweden** where possible.
 
-# 6. Integration Architecture Work
+## Agreed outcome
 
-Work is underway to document **external integrations**.
+The group broadly aligned on the following position:
 
-Focus areas:
+- **Proceed with single shared platform subscriptions**
+- **Record the operational risk formally**
+- **Design additional safeguards in CI/CD and service principal scoping**
+- **Follow up with the relevant engineering team to confirm feasibility and implementation approach**
+- **Prioritise Connectivity first**, then apply the same pattern consistently to Management and Identity
 
-- Integrations through **private endpoints**
-- Integrations through **proxy services**
-- Determining which integrations occur **inside vs outside the region**
+## Suggested concise meeting note
 
-Marcelo will help confirm the **list of integrations**.
+**Decision:** Retain single shared subscriptions for platform services across regions rather than splitting into separate subscriptions.
 
-* * *
+**Concern:** Shared platform subscriptions create risk of accidental cross-region change or deletion, particularly between North Europe and Sweden.
 
-# 7. Documentation Work
+**Mitigation direction:** Use region-specific resource groups, region-scoped service principals, and stronger pipeline controls/approvals to reduce accidental cross-region impact.
 
-Documentation tasks underway:
+**Priority:** Start with Connectivity, then extend the model to Management and Identity.
 
-- Reviewing **existing HLD documentation**
-- Preparing **multi-region architecture documentation**
-- Documenting:
-
-    - **Out-of-scope components**
-    - **risk areas**
-    - **resilience architecture**
-
-* * *
-
-# 8. Architecture Risk Identified – Front Door / Akamai
-
-A significant architecture concern was raised.
-
-### Current situation
-
-Capabilities are split between:
-
-- **Azure Front Door**
-- **Akamai**
-
-Functions involved:
-
-- Web Application Firewall
-- Caching
-- Compression
-
-### Risk
-
-If **Azure Front Door experiences a global outage**, both regions could become unavailable.
-
-### Proposed mitigation
-
-Allow **DNS failover to bypass Front Door** and route traffic directly.
-
-Trade-off:
-
-- Loss of **caching and compression features**.
-
-This requires discussion with:
-
-- Application teams
-- Akamai team
-- Architecture team.
-
-* * *
-
-# 9. Actions / Follow-Ups
-
-Key follow-ups from the call:
-
-- Confirm **replication approach with Microsoft**
-- Complete **lab deployment of core components in Sweden region**
-- Document **failure scenarios for multi-region architecture**
-- Validate **Front Door vs Akamai design**
-- Confirm **integration architecture**
-- Finalise **network addressing documentation**
-
-* * *
-
-# 10. Identity / IAM Work
-
-Razmi was mentioned in the call.
-
-- Identity work for the multi-region architecture will begin **later in the week (from Wednesday)**.
-- Razmi will join the **DevOps call later today**.
+**Next step:** Schedule a follow-up with Chris / India / Fabio / pipeline engineering to validate the CI/CD and service principal design.
