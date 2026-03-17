@@ -1,7 +1,17 @@
-Solution Overview
-This High-Level Design outlines the integration of SailPoint and Microsoft Entra ID Governance to establish a secure, automated, and auditable pattern for onboarding external (B2B) partners and governing access to Azure resources within the AIB Azure Enterprise Landing Zone (ELZ) for both internal and external (B2B) users. 
-The goal is to automate the provisioning and lifecycle management of B2B identities through the use of a QuickLink launched workflow form through SailPoint IIQ, and separately, enable the Entra ID Governance feature Entitlement Management to provide a self-service request mechanism of cloud-only Azure RBAC groups for both internal and B2B internal users—through the use of Access Packages.
-As part of the overall solution:
-•	B2B user compliance management will be delivered, including the centralised lifecycle management of these third-party identities.
-•	Self-service requestable Access Packages to grant PIM eligible group membership to Azure RBAC Entra ID Security Groups.
-•	A quarterly attestation process will be implemented to periodically review, validate and remove outdated access for B2B accounts and Azure RBAC cloud-only groups, ensuring alignment with AIB governance and regulatory expectations.
+## Solution Overview
+
+This High-Level Design describes the integration of **SailPoint IdentityIQ** with **Microsoft Entra ID Governance** to establish a secure, automated, and auditable approach for onboarding external **B2B partner users** and governing access to Azure resources within the **AIB Azure Enterprise Landing Zone (ELZ)** for both internal and external users.
+
+The solution has two complementary objectives. First, it will automate the provisioning and lifecycle management of B2B identities through a **SailPoint QuickLink-launched workflow form**, providing a controlled process for the creation, update, and removal of third-party identities. Second, it will use **Microsoft Entra ID Governance Entitlement Management** to provide a self-service, request-based access model for **cloud-only Azure RBAC security groups** through **Access Packages**, supporting both internal users and B2B users.
+
+As part of the overall solution, the following capabilities will be delivered:
+
+- **Centralised B2B identity lifecycle management and compliance oversight** for third-party identities
+- **Self-service Access Packages** to grant **PIM-eligible membership** to Azure RBAC Entra ID security groups
+- A **quarterly attestation process** to review, validate, and remove outdated access for:
+
+    - B2B accounts
+    - Entra ID Access Packages
+    - Azure RBAC cloud-only groups
+
+Together, these capabilities will strengthen access governance across the ELZ by improving control over external identity onboarding, standardising request-based access to Azure resources, and supporting AIB’s security, audit, and regulatory requirements.
