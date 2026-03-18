@@ -1,104 +1,99 @@
-## 🔑 Key Takeaways
+### **Call Summary (Joined Late – Key Points Only)**
 
-- Focus remains on **HLD documentation for multi-region**, with a milestone of **26th (next Thursday)**.
-- Teams are **cloning existing HLDs** and adapting them for multi-region (not modifying originals).
-- **No major blockers** reported; progress is steady across workstreams.
-- Some **gaps in architecture documentation** (notably mobile/network integration) are being addressed.
+**1. Identity Correlation Gap Identified**
 
-* * *
+- Current challenge: weak correlation between **Global ID and AID (staff ID)** for users, particularly B2B.
+- Existing approach is **manual and not tightly governed**, creating risk of mismatch (up to ~3 months).
 
-## 📊 Workstream Updates
+**2. SailPoint as the Core Solution**
 
-### 1. DR & Architecture (Lead)
+- Proposal to use **SailPoint Identity Cubes** to:
 
-- DR documentation updated on Confluence/Wiki:
+    - Store and maintain correlation (Global ID ↔ Staff ID).
+    - Stamp **staff ID onto B2B identities** where available.
+- Introduce **automated processes** to manage and clean up identity relationships.
 
-    - ~10 DR scenarios documented (very granular).
-    - Awaiting **stakeholder decision on scope** (what scenarios to include).
-- Next focus:
+**3. B2B Lifecycle Integration Opportunity**
 
-    - Transition to **ELZ HLD work**.
-- Action:
+- Strong onboarding process already exists (roles, approvals, start/end dates, IDs).
+- Gap identified specifically in **Azure B2B access management integration**.
+- Opportunity to:
 
-    - Share DR content later for review.
+    - Embed B2B access into the **existing SailPoint lifecycle workflows**.
+    - Align onboarding/offboarding with access provisioning and removal.
 
-* * *
+**4. Access Provisioning Model**
 
-### 2. Identity (Your Area)
+- Plan to:
 
-- Transition complete from SailPoint work.
-- Next steps:
+    - Define **personas → map to access groups**.
+    - Pre-assign users into baseline groups (e.g. initial 100–130 users).
+    - Backend automation (your side) will enforce access via Entra ID / groups.
 
-    - **Clone Identity HLD** and begin multi-region design.
-    - Align with stakeholders (e.g. Frank).
+**5. Offboarding & Access Removal**
 
-* * *
+- Proposed improvement:
 
-### 3. Networking
+    - Trigger **SailPoint-driven deprovisioning** during termination.
+    - Ensure:
 
-- Progressing well:
+        - Removal from all groups
+        - IT-level access revocation
+        - Periodic **attestation reviews** for validation
 
-    - Reviewing **DNS design approach**.
-    - Creating diagrams for networking HLD.
-- No blockers, but:
+**6. Automation Direction**
 
-    - **Gap identified** in mobile/network architecture documentation.
-    - Action: Reference design space to be shared for clarity.
+- General agreement that:
 
-* * *
+    - Current process is **manual but simple → good candidate for automation**.
+    - Aim is to create a **holistic, automated identity + access workflow** across SailPoint and Entra ID.
 
-### 4. General Engineering / Platform
+**7. Next Steps Agreed**
 
-- Teams cloning existing solutions (e.g. SLS) and adapting for multi-region.
-- Reinforced approach:
+- Razmi to:
 
-    - **Create new HLD documents** (don’t reuse existing ones due to approval workflows).
+    - Schedule **checkpoint meeting (early next week, likely Tuesday)**.
+- Stakeholders to:
 
-* * *
+    - Update and return **Excel (XLS)** with:
 
-## ⚠️ Risks / Gaps
+        - Personas
+        - Access requirements
+        - Owners / deputy owners
+- Joint review session to validate approach before full implementation.
 
-- **Scope ambiguity in DR scenarios** → needs stakeholder alignment.
-- **Missing or hard-to-find architecture documentation** (mobile/network integration).
-- Potential **early-stage uncertainty** in some areas (e.g. SQL discussions still immature).
+**8. Testing & Collaboration**
 
-* * *
+- There will be a **testing phase**:
 
-## 📅 Key Milestone
-
-- **26th (next Thursday): HLD documentation must be ready**
-
-    - Required for alignment with governance forums.
-    - Teams should raise risks early if timelines slip.
+    - Stakeholder team to provide users for **use case validation**.
+    - Goal: ensure lifecycle + access behaves as expected end-to-end.
 
 * * *
 
-## 🧭 Decisions / Guidance
+### **Key Takeaway**
 
-- Use **cloned HLDs** for multi-region (ensures clean approval process).
-- Produce:
-
-    - **High-level (cut-down) HLDs** for governance
-    - Detailed design deferred to LLD phase
+The discussion is converging on **SailPoint-driven identity correlation + lifecycle automation**, with Entra ID B2B access tightly integrated—moving from fragmented/manual processes to a **standardised, automated identity governance model**.
 
 * * *
 
-## 💡 Strategic Observations (Architect Lens)
+### **Strategic Observations (for your role)**
 
-- Good pattern emerging: **reuse + adapt (not redesign)** → supports consistency and speed.
-- Risk to watch: **identity dependencies across regions** (e.g. Entra ID, PIM, Access Packages) — not explicitly discussed but critical for DR and failover scenarios.
-- The DR scenario depth suggests an opportunity to:
+- This is effectively evolving into a **source-of-truth decision**: SailPoint → Identity, Entra → Enforcement.
+- The biggest design risk will be:
 
-    - Define **“minimum viable DR scope” vs “comprehensive DR model”** to avoid over-engineering.
+    - **Attribute authority (who owns staff ID?)**
+    - **Timing of correlation vs access provisioning**
+- You may want to formalise:
+
+    - A **correlation policy** (mandatory vs optional attributes)
+    - A **failure handling model** (what if no staff ID exists?)
 
 * * *
 
-## ❓ Questions to Consider
+### **Questions to Drive the Next Session**
 
-- For your Identity HLD:
-
-    - How will **B2B users and Access Packages behave in a regional failover**?
-    - Is there any **region-specific identity dependency** (e.g. Conditional Access, PIM activation latency)?
-- For DR scope:
-
-    - Which scenarios are **regulatory/compliance-critical vs operational nice-to-have**?
+- Should **access be blocked if identity correlation is missing/incomplete?**
+- Do we need a **“pre-access quarantine” model** for uncorrelated B2B users?
+- Who is the **system of record for identity attributes** long-term (SailPoint vs HR vs Entra)?
+- How do we handle **re-hires or returning contractors** with previous identities?
