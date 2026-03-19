@@ -1,134 +1,108 @@
-## 🔑 Key Highlights
+### **Summary of Key Points (Meeting Segment Only)**
 
-- HLD work is progressing across regions, with updates starting in Australia.
-- Strong emphasis on **preserving design traceability** (no edits to ratified designs).
-- Failure scenario planning is underway, but requires **leadership alignment before expansion**.
-- Preparation for **build phase alignment** will begin next week.
-- Some design decisions (e.g., policy ownership) are **deferred to LLD stage**.
+- **Branching & Dev → Pre-Prod Deployment**
 
-* * *
+    - Unclear expectations around **branching strategy in SailPoint**.
+    - Current blocker: cannot progress to **pre-prod without proper branching model**.
+    - Decision: **defer detailed discussion to follow-up session**.
+- **Approval Workflow Design (B2B Form)**
 
-## 📊 Workstream Updates
+    - Confirmed **no manager dropdown required**.
+    - Approval flow:
 
-### 1. HLD Progress
+        1. **Line Manager (from SAP)**
+        2. **B2B Partner Sponsor Group (via AD → SailPoint workgroup)**
+        3. **Governance control via AD group ownership (Simon + Brian)**
+    - Governance enforced through **AD group ownership for final approval layer**.
+- **AD Group Strategy**
 
-- **Australia region**: HLD work initiated with key design inputs being added.
-- Team members (including you) are planning to:
+    - **One AD group per partner/application**.
+    - Groups linked to SailPoint workgroups.
+    - Naming approach discussed (example pattern):
 
-    - Review existing HLDs
-    - Create **new versions (copies)** rather than modifying approved designs
+        - `LG-Icertify-B2B-APP-<Partner>`
+    - Managed **on-prem AD**, not cloud-native.
+- **Access Packages & Ownership**
 
-👉 **Important governance point:**
+    - Ownership shifting toward **Mobile 4 stakeholders (John Lynch / team)**.
+    - Razmi transitioning out but still supporting informally.
+    - Need clarity on **long-term ownership of access package definitions**.
+- **PIM-Enabled Groups Integration**
 
-- Do **not modify ratified HLDs**
-- Always duplicate pages to maintain:
+    - Unclear ownership of **PowerShell script for entitlement mapping into SailPoint**.
+    - Previously assigned to Sean, but **capacity issues → needs reassignment**.
+    - Action: confirm ownership (likely Mike or AIB internal team).
+- **B2B Lifecycle & End-Date Handling**
 
-    - Auditability
-    - Traceability
-    - Compliance integrity
+    - Key requirement: **end-date driven lifecycle management** in SailPoint.
+    - Approach:
 
-* * *
+        - B2B form includes **start + end date**.
+        - SailPoint triggers:
 
-### 2. General Team Progress
+            - Notification before expiry
+            - Extension or deprovision workflow
+    - Future consideration:
 
-- Ongoing work on:
+        - If user has **Staff ID (SAP)** → lifecycle tied to SAP termination.
+        - Otherwise → managed purely via SailPoint.
+- **Identity Correlation Challenge**
 
-    - Design documentation
-    - Architecture diagrams
-- No major blockers reported across the team
+    - Need to correlate:
 
-* * *
+        - **B2B identity ↔ Staff ID ↔ other accounts**
+    - Proposed solution:
 
-### 3. Failure Scenarios & DR Design
+        - Add **Staff ID field to B2B form**
+        - Validate + store in identity cube
+        - Enables automated lifecycle linkage
+    - Alternative (less preferred): name-based matching.
+- **Progress & Status Updates**
 
-- A discussion paper on **failure scenarios** has been produced
-- Key areas highlighted:
+    - B2B form and notifications:
 
-    - Global dependencies (e.g., DNS, Front Door)
-    - AKS failover limitations
-    - Reduced functionality in DR scenarios (not full active-active)
+        - ~**75% complete (Dev)**
+        - Remaining: approval flow tweaks + notification validation
+    - Some tasks blocked until:
 
-👉 Key message:
+        - **Branching model agreed**
+        - **Move to pre-prod**
+- **Open Actions / Gaps**
 
-- Solution is **not full parity failover**
-- Stakeholders must understand **trade-offs and limitations**
+    - Await:
 
-#### Next Steps:
+        - Effort estimates (Mike) for lifecycle + end-date logic
+        - Clarification on PIM entitlement script ownership
+    - Need to:
 
-- Share document with team
-- Align with leadership for:
-
-    - Scope clarity
-    - Explicit agreement on limitations
-- Avoid deep expansion until leadership sign-off
-
-* * *
-
-### 4. Transition Towards Build Phase
-
-- Plan to:
-
-    - Start aligning HLD → LLD → Build activities
-    - Bring additional stakeholders (e.g., Mustafa) into discussions
-- Objective:
-
-    - Ensure **parallel readiness** across design and implementation
-
-* * *
-
-### 5. Policy & Ownership (Open Item)
-
-- Question raised on:
-
-    - Ownership of policies (e.g., diagnostics, monitoring, connectivity)
-
-👉 Outcome:
-
-- Deferred to **LLD phase**
-- Expect:
-
-    - Policy refinement driven by detailed design
-    - More clarity once architecture matures
+        - Add **email templates**
+        - Assign owners to newly identified tasks
+        - Define correlation approach (staff ID vs other methods)
 
 * * *
 
-### 6. Documentation & Structure Challenges
+### **Key Takeaways (Architectural Perspective)**
 
-- Some confusion around:
+- You are converging on a **clean governance model**:
 
-    - Confluence page structure
-    - Placement of connectivity documentation
+    - Deterministic approvals (no user choice)
+    - Strong separation of:
 
-#### Action:
+        - **Request flow (SailPoint)**
+        - **Governance control (AD groups)**
+- The biggest architectural risks emerging:
 
-- Marcel to support:
-
-    - Creating / organising new pages
-    - Ensuring consistent documentation structure
-
-* * *
-
-## ⚠️ Risks & Considerations
-
-- **Traceability risk** if HLDs are edited instead of versioned
-- **Expectation mismatch** on DR capabilities (especially AKS/global services)
-- **Unclear ownership** of policies (temporary gap)
-- **Documentation fragmentation** across teams
+    1. **Branching / deployment model immaturity** (Dev → Pre-Prod gap)
+    2. **Identity correlation strategy not fully defined**
+    3. **Ownership ambiguity (scripts, lifecycle logic)**
 
 * * *
 
-## ▶️ Immediate Next Steps
+### **Strategic Questions to Consider**
 
-- Review and duplicate HLDs before making updates
-- Share and review failure scenario paper
-- Align scope with leadership before expanding design
-- Begin preparing for LLD-driven decisions
-- Improve Confluence structure for shared contributions
+- Should identity correlation be **mandatory (Staff ID required)** for all B2B users to avoid future reconciliation issues?
+- Do you want to **standardise lifecycle authority**:
 
-* * *
-
-## 💡 Strategic Thought Starters
-
-- How will you **enforce HLD version control** across distributed teams (process vs tooling)?
-- Should failure scenarios be tied to a **formal risk acceptance framework** (e.g., sign-off per service like AKS)?
-- Do you want to introduce **design guardrails** now (e.g., “DR capability tiers”) to avoid rework in LLD?
+    - SAP as source of truth for all identities (including B2B-linked)
+    - vs dual model (SailPoint for external-only)?
+- Is there a need to formalise a **DevSecOps model for SailPoint** (branching, versioning, promotion pipelines)?
