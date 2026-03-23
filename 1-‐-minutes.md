@@ -1,108 +1,102 @@
-### **Summary of Key Points (Meeting Segment Only)**
+### **Summary – B2B Identity Correlation Call**
 
-- **Branching & Dev → Pre-Prod Deployment**
+**Key Takeaways (Executive Summary)**
 
-    - Unclear expectations around **branching strategy in SailPoint**.
-    - Current blocker: cannot progress to **pre-prod without proper branching model**.
-    - Decision: **defer detailed discussion to follow-up session**.
-- **Approval Workflow Design (B2B Form)**
-
-    - Confirmed **no manager dropdown required**.
-    - Approval flow:
-
-        1. **Line Manager (from SAP)**
-        2. **B2B Partner Sponsor Group (via AD → SailPoint workgroup)**
-        3. **Governance control via AD group ownership (Simon + Brian)**
-    - Governance enforced through **AD group ownership for final approval layer**.
-- **AD Group Strategy**
-
-    - **One AD group per partner/application**.
-    - Groups linked to SailPoint workgroups.
-    - Naming approach discussed (example pattern):
-
-        - `LG-Icertify-B2B-APP-<Partner>`
-    - Managed **on-prem AD**, not cloud-native.
-- **Access Packages & Ownership**
-
-    - Ownership shifting toward **Mobile 4 stakeholders (John Lynch / team)**.
-    - Razmi transitioning out but still supporting informally.
-    - Need clarity on **long-term ownership of access package definitions**.
-- **PIM-Enabled Groups Integration**
-
-    - Unclear ownership of **PowerShell script for entitlement mapping into SailPoint**.
-    - Previously assigned to Sean, but **capacity issues → needs reassignment**.
-    - Action: confirm ownership (likely Mike or AIB internal team).
-- **B2B Lifecycle & End-Date Handling**
-
-    - Key requirement: **end-date driven lifecycle management** in SailPoint.
-    - Approach:
-
-        - B2B form includes **start + end date**.
-        - SailPoint triggers:
-
-            - Notification before expiry
-            - Extension or deprovision workflow
-    - Future consideration:
-
-        - If user has **Staff ID (SAP)** → lifecycle tied to SAP termination.
-        - Otherwise → managed purely via SailPoint.
-- **Identity Correlation Challenge**
-
-    - Need to correlate:
-
-        - **B2B identity ↔ Staff ID ↔ other accounts**
-    - Proposed solution:
-
-        - Add **Staff ID field to B2B form**
-        - Validate + store in identity cube
-        - Enables automated lifecycle linkage
-    - Alternative (less preferred): name-based matching.
-- **Progress & Status Updates**
-
-    - B2B form and notifications:
-
-        - ~**75% complete (Dev)**
-        - Remaining: approval flow tweaks + notification validation
-    - Some tasks blocked until:
-
-        - **Branching model agreed**
-        - **Move to pre-prod**
-- **Open Actions / Gaps**
-
-    - Await:
-
-        - Effort estimates (Mike) for lifecycle + end-date logic
-        - Clarification on PIM entitlement script ownership
-    - Need to:
-
-        - Add **email templates**
-        - Assign owners to newly identified tasks
-        - Define correlation approach (staff ID vs other methods)
+- Current process **cannot support identity correlation natively** → requires enhancement.
+- **Separate SailPoint identity cubes are mandatory** for B2B/privileged access vs staff identities.
+- Correlation is **only required for offboarding**, not for access assignment.
+- Proposed solution introduces:
+    - **Staff ID capture + validation at onboarding**
+    - **Post-processing correlation (rule/task-based, ideally automated)**
+- Work is **in progress with Mike**, with follow-up design session planned.
 
 * * *
 
-### **Key Takeaways (Architectural Perspective)**
+### **1. Core Design Decision**
 
-- You are converging on a **clean governance model**:
-
-    - Deterministic approvals (no user choice)
-    - Strong separation of:
-
-        - **Request flow (SailPoint)**
-        - **Governance control (AD groups)**
-- The biggest architectural risks emerging:
-
-    1. **Branching / deployment model immaturity** (Dev → Pre-Prod gap)
-    2. **Identity correlation strategy not fully defined**
-    3. **Ownership ambiguity (scripts, lifecycle logic)**
+- B2B / external identities (or privileged identities) will:
+    - Be created as **separate SailPoint identity cubes**
+    - Have **independent entitlements** (e.g. Access Packages, PIM-enabled AZZ-RBAC groups)
+- These **must remain separate from internal staff identities**due to:
+    - Different entitlement models
+    - Governance and lifecycle separation
 
 * * *
 
-### **Strategic Questions to Consider**
+### **2. Correlation Requirement**
 
-- Should identity correlation be **mandatory (Staff ID required)** for all B2B users to avoid future reconciliation issues?
-- Do you want to **standardise lifecycle authority**:
+- Correlation between identities is needed **only for offboarding scenarios**:
+    - Ensures linked accounts are disabled/removed together
+- Current state:
+    - Manual process exists (mapping staff IDs to privileged accounts)
+    - Driven by periodic feeds and manual reconciliation
 
-    - SAP as source of truth for all identities (including B2B-linked)
-    - vs dual model (SailPoint for external-only)?
-- Is there a need to formalise a **DevSecOps model for SailPoint** (branching, versioning, promotion pipelines)?
+* * *
+
+### **3. Proposed Approach**
+
+#### **A. Capture Staff ID During Onboarding**
+
+- Add new field in SailPoint form:
+    - “Existing AIB Staff ID?” (Yes/No)
+    - If Yes → require **staff ID input**
+- Implement **validation**:
+    - Lookup to confirm user (first name / last name match)
+
+#### **B. Store Attribute in Identity Cube**
+
+- Staff ID stored as an attribute in the B2B/privileged identity cube
+
+#### **C. Correlation Logic**
+
+- Introduce **rule-based correlation**:
+    - Match identity cubes using staff ID attribute
+- Likely implemented as:
+    - **Post-processing task**
+    - Potentially automated (future state)
+
+* * *
+
+### **4. Constraints / Gaps**
+
+- Cannot integrate correlation into **current onboarding flow**
+- Requires:
+    - Additional processing step after identity creation
+- Existing SailPoint capabilities need:
+    - Further validation (being investigated by Mike)
+
+* * *
+
+### **5. Actions & Ownership**
+
+- **Mike**:
+    - Investigating technical feasibility (rules, automation, validation)
+- **Simon + Team**:
+    - Progress design and alignment
+    - Engage with Ian on related dependencies (e.g. branching)
+- **Follow-up session planned (Wednesday)**:
+    - Validate approach
+    - Review implementation details
+- **Razmi**:
+    - To review/validate design once matured
+
+* * *
+
+### **Strategic Observations (for your architecture lens)**
+
+- This aligns well with **separation-of-identity principle** (good practice for privileged/B2B access).
+- Key risk area:
+    - **Correlation integrity** → if staff ID is wrong or missing, offboarding gaps emerge.
+- Consider strengthening with:
+    - **Authoritative source validation** (e.g. HR/SAP lookup via API rather than manual entry)
+    - **Immutable linking mechanism** (not just attribute-based matching)
+    - **Audit visibility** → ensure correlation events are logged for compliance
+
+* * *
+
+### **Questions to Challenge the Design**
+
+- Should correlation be **event-driven (real-time)** instead of batch/task-based?
+- Can SailPoint leverage **identity stitching via authoritative source** rather than user input?
+- What is the **failure mode** if correlation fails (e.g. orphaned privileged accounts)?
+- Should this be extended to support **non-human identities / service principals** in future?
