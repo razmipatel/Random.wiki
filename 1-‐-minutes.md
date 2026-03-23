@@ -1,102 +1,95 @@
-### **Summary – B2B Identity Correlation Call**
+### **Summary – Daily Multi-Region Call**
 
-**Key Takeaways (Executive Summary)**
+**Key Points (Executive Summary)**
 
-- Current process **cannot support identity correlation natively** → requires enhancement.
-- **Separate SailPoint identity cubes are mandatory** for B2B/privileged access vs staff identities.
-- Correlation is **only required for offboarding**, not for access assignment.
-- Proposed solution introduces:
-    - **Staff ID capture + validation at onboarding**
-    - **Post-processing correlation (rule/task-based, ideally automated)**
-- Work is **in progress with Mike**, with follow-up design session planned.
-
-* * *
-
-### **1. Core Design Decision**
-
-- B2B / external identities (or privileged identities) will:
-    - Be created as **separate SailPoint identity cubes**
-    - Have **independent entitlements** (e.g. Access Packages, PIM-enabled AZZ-RBAC groups)
-- These **must remain separate from internal staff identities**due to:
-    - Different entitlement models
-    - Governance and lifecycle separation
+- HLD (High-Level Design) is progressing well; first drafts are in place across teams.
+- Missing diagrams from legacy HLD are causing delays—some need to be recreated.
+- Decision leaning toward **enhancing the existing HLD rather than producing a separate LLD**.
+- Integration scope (especially for “F4” in primary vs secondary region) remains unclear and needs definition.
+- Security and logging considerations (notably Entra logs and regional resilience) are being actively reviewed.
+- Tight timelines: **HLD review and stakeholder approval required by end of week**.
 
 * * *
 
-### **2. Correlation Requirement**
+### **1. HLD Progress & Challenges**
 
-- Correlation between identities is needed **only for offboarding scenarios**:
-    - Ensures linked accounts are disabled/removed together
-- Current state:
-    - Manual process exists (mapping staff IDs to privileged accounts)
-    - Driven by periodic feeds and manual reconciliation
-
-* * *
-
-### **3. Proposed Approach**
-
-#### **A. Capture Staff ID During Onboarding**
-
-- Add new field in SailPoint form:
-    - “Existing AIB Staff ID?” (Yes/No)
-    - If Yes → require **staff ID input**
-- Implement **validation**:
-    - Lookup to confirm user (first name / last name match)
-
-#### **B. Store Attribute in Identity Cube**
-
-- Staff ID stored as an attribute in the B2B/privileged identity cube
-
-#### **C. Correlation Logic**
-
-- Introduce **rule-based correlation**:
-    - Match identity cubes using staff ID attribute
-- Likely implemented as:
-    - **Post-processing task**
-    - Potentially automated (future state)
+- Initial HLD drafts are generally in good shape.
+- Key issue:
+    - **Legacy diagrams missing/unavailable** in Confluence and backups.
+    - Result: Teams must **recreate diagrams from scratch**, impacting timelines.
+- Updated diagram resources have been shared and should now be reusable.
 
 * * *
 
-### **4. Constraints / Gaps**
+### **2. LLD Approach Decision**
 
-- Cannot integrate correlation into **current onboarding flow**
-- Requires:
-    - Additional processing step after identity creation
-- Existing SailPoint capabilities need:
-    - Further validation (being investigated by Mike)
-
-* * *
-
-### **5. Actions & Ownership**
-
-- **Mike**:
-    - Investigating technical feasibility (rules, automation, validation)
-- **Simon + Team**:
-    - Progress design and alignment
-    - Engage with Ian on related dependencies (e.g. branching)
-- **Follow-up session planned (Wednesday)**:
-    - Validate approach
-    - Review implementation details
-- **Razmi**:
-    - To review/validate design once matured
+- Current direction:
+    - **Extend the existing HLD** instead of producing a separate detailed LLD.
+- Rationale:
+    - Limited net-new complexity (e.g., minimal changes to RBAC/group structures).
+    - Avoid duplication and streamline governance/approvals.
+- Governance note:
+    - Changes will be handled via **version updates to ratified documents**.
 
 * * *
 
-### **Strategic Observations (for your architecture lens)**
+### **3. Integration Dependencies (Key Risk Area)**
 
-- This aligns well with **separation-of-identity principle** (good practice for privileged/B2B access).
-- Key risk area:
-    - **Correlation integrity** → if staff ID is wrong or missing, offboarding gaps emerge.
-- Consider strengthening with:
-    - **Authoritative source validation** (e.g. HR/SAP lookup via API rather than manual entry)
-    - **Immutable linking mechanism** (not just attribute-based matching)
-    - **Audit visibility** → ensure correlation events are logged for compliance
+- עדיין unclear:
+    - What integrations exist in **primary region (F4)**.
+    - What must be replicated in **secondary region (Sweden)**.
+- Actions underway:
+    - Ongoing analysis based on email responses (not yet definitive).
+- Risk:
+    - Potential design gaps if integrations are not fully identified early.
 
 * * *
 
-### **Questions to Challenge the Design**
+### **4. Security & Logging Considerations**
 
-- Should correlation be **event-driven (real-time)** instead of batch/task-based?
-- Can SailPoint leverage **identity stitching via authoritative source** rather than user input?
-- What is the **failure mode** if correlation fails (e.g. orphaned privileged accounts)?
-- Should this be extended to support **non-human identities / service principals** in future?
+- Discussion on:
+    - **Entra ID logs and regional resilience**.
+    - Proposal:
+        - Stream logs to **secondary region (Sweden)** for redundancy.
+- Security team input required to finalise approach.
+
+* * *
+
+### **5. Timeline & Delivery Expectations**
+
+- **End-of-week deadline** for HLD completion.
+- Required steps before submission:
+    - Internal team reviews (today/tomorrow).
+    - Stakeholder review and approval.
+- Emphasis on:
+    - Early escalation if timelines are at risk.
+
+* * *
+
+### **6. Next Steps / Actions**
+
+- Recreate missing diagrams and update HLD.
+- Finalise integration mapping (primary → secondary region).
+- Confirm logging and security architecture (with security team).
+- Complete internal reviews and prepare for stakeholder sign-off.
+- Schedule follow-up reviews (e.g., with Gordon, Marcello).
+
+* * *
+
+### **Strategic Observations (For You)**
+
+- The **HLD vs LLD consolidation**is efficient but introduces risk:
+    - Ensure **operational detail (normally LLD-level)**is not lost—especially for:
+        - RBAC scoping
+        - Identity flows (B2B / Access Packages)
+        - Logging pipelines
+- Integration ambiguity is your **biggest architectural risk right now**:
+    - Consider driving a **formal integration inventory** (even lightweight) to de-risk Sweden rollout.
+
+* * *
+
+### **Questions to Consider**
+
+- Do you need a **“minimum viable LLD appendix”** to avoid gaps later (e.g., for operations/SOC)?
+- Should integration dependencies be **tracked as a formal deliverable** (e.g., matrix per region/workload)?
+- Is the **logging design aligned with your earlier resilience concerns** (Log Analytics + Event Hub regional dependency)?
