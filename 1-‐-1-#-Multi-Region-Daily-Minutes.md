@@ -1,154 +1,92 @@
-## 🔑 Key Takeaways
+## 🔹 Overall Progress
 
-- **HLD progress broadly on track** across teams; most areas nearing completion or in review.
-- **Key risks / decisions emerging**around:
-    - Key Vault secret replication strategy (Sweden consistency)
-    - Service Principal (SP) automation approach (manual vs automated)
-    - DNS architecture changes (resolver path + firewall dependency)
-    - Logging architecture (active-active ingestion + duplication handling)
-    - Licensing gaps (Checkpoint gateway management limits)
-- **Several design decisions still not finalised** (Terraform state strategy, SP automation, DNS flow).
+- Continued steady progress across **LLD development and build activities**.
+- No major blockers reported across teams.
+- Focus remains on **finalising designs and progressing implementation in parallel**.
 
 * * *
 
-## 🧩 Workstream Updates
+## 🔹 Key Workstreams
 
-### 1. Secrets / Key Vault / DevOps
+### Monitoring & Logging
 
-- Ongoing work on **secret replication strategy to Sweden**.
-- Workshop scheduled with stakeholders (Trevor / Stewart) to align approach.
-- Need to define:
-    - How secrets remain consistent cross-region
-    - Pipeline-based vs native replication approach
+- Initial **use cases defined**; pending internal review before finalisation.
+- Ongoing refinement and alignment across stakeholders.
 
-👉 **Risk:** Inconsistent secrets during failover if not standardised.
+### DNS Design
 
-* * *
+- DNS use cases and challenges discussed.
+- **Validation session with Microsoft scheduled** to confirm approach.
+- Target to finalise DNS design imminently.
 
-### 2. Service Principals (IAM)
+### Identity / Service Principals
 
-- **Open design question:**
-    - Automated SP creation via an **Identity SP + Key Vault**
-    - OR continue **manual SP provisioning** for regional deployments
-- Current status:
-    - Automation model tested in lab
-    - Production approach **not yet confirmed**
-- Awaiting confirmation before updating IAM HLD
+- **Service principals created for Sweden subscriptions**.
+- Work underway to **retrofit North Europe with region-specific service principals**.
+- Increasing demand for service principals (including security use cases).
 
-👉 **Key dependency:** Alignment with security + DevOps teams  
-👉 **Design implication:** Impacts least privilege, auditability, and scale
+### Networking & Connectivity
 
-* * *
+- Progress on **ExpressRoute, firewall changes, and pipeline setup**.
+- Pending decisions around **DNS architecture (Corp vs Custom DNS)**.
+- Additional internal session required before engaging Microsoft further.
 
-### 3. Networking / DNS
+### Logging / SIEM (Splunk)
 
-- Confirmed approach:
-    - **Regional Private DNS resolvers** (North Europe + Sweden)
-    - **Independent per region with failover capability**
-- Required change:
-    - DNS flow must shift:
-        - ❌ Direct VNet → Private DNS
-        - ✅ VNet → Firewall → DNS Resolver
-- **Azure Firewall becomes mandatory in DNS path**
-- Infoblox:
-    - Considered but **ruled out (too complex / time-consuming)**
-    - Remains **strategic future state**, not impacted by Sweden expansion
-
-👉 **Action:** Align final DNS design internally before Microsoft discussion
+- Splunk workstream is **behind schedule**.
+- Ownership reassigned to accelerate **design and vendor engagement**.
+- Some **unclear overlapping activities** (Splunk cloud vs enterprise connectivity) need clarification.
 
 * * *
 
-### 4. Terraform / Deployment Design
+## 🔹 Licensing & Commercial Considerations
 
-- **Unresolved decision:**
-    - Single TF state file vs **per-region state files**
-- Still under discussion from a code perspective
-
-👉 **Trade-off:**
-
-- Single state → simpler but riskier in DR
-- Split state → better isolation but more complexity
+- **Workload identity licenses exceeded** → additional licenses required.
+- **Checkpoint management license limit reached** (lab environment).
+- Temporary use of **evaluation licenses** to avoid blocking progress.
+- Commercial discussions required but **no immediate delivery impact**.
 
 * * *
 
-### 5. Checkpoint / Security Licensing
+## 🔹 Testing Strategy
 
-- Issue identified:
-    - Current **gateway management license supports 10 gateways**
-    - Sweden expansion exceeds this
-- Proposal:
-    - Upgrade to **~25 gateway capacity**
-    - Include in existing licensing discussions
-
-👉 **Risk:** Operational bottleneck if not resolved before scale-out
+- Dedicated support introduced:
+    - **Mustafa leading multi-region test strategy** (leveraging Chaos Studio experience).
+- Alignment between **test strategy and build activities** planned over next 2 weeks.
 
 * * *
 
-### 6. Monitoring & Logging
+## 🔹 Governance & Design Approach
 
-- HLD for monitoring:
-    - **Lightweight scope** (compute + integrations)
-    - No major blockers
-- Logging architecture:
-    - Push towards **active-active log ingestion (both regions)**
-    - Focus on:
-        - Entra ID sign-in logs
-        - Security logs
-- Requirements:
-    - **&lt;15 min latency for SOC use cases**
-    - Dual-region ingestion → **duplication challenge in SIEM (QRadar/Curator)**
-
-👉 **Key challenge:** Handling duplicate events downstream  
-👉 **Capacity concern:** Increased ingestion → potential licensing impact
+- Shift in presentation strategy:
+    - Creation of a **“binder page” summarising key multi-region decisions**.
+    - Deep links to detailed HLDs instead of presenting all individually.
+- Potential selective deep dives (e.g., AKS) depending on audience.
 
 * * *
 
-### 7. Event Hub / SIEM Integration
+## 🔹 Risks / Actions
 
-- Plan:
-    - **Separate Event Hubs per region**
-    - Logs forwarded to central SIEM (Curator / QRadar)
-- Open question:
-    - How to handle **duplicate log streams**
-
-* * *
-
-## 📊 Overall Status
-
-- **Green / On track:** Most HLDs nearing completion
-- **Amber items (design decisions pending):**
-    - SP automation model
-    - DNS flow finalisation
-    - Terraform state strategy
-    - Logging duplication handling
-- **Red risk (if delayed):**
-    - Licensing (Checkpoint)
-    - Secret replication consistency
+- Need to:
+    - Accelerate **DNS and networking decisions**
+    - Clarify **Splunk architecture ownership and scope**
+    - Monitor **license consumption (identity + network tooling)**
+    - Coordinate **cross-team dependencies (networking, security, Microsoft engagement)**
 
 * * *
 
-## 🎯 Suggested Focus Areas (Strategic)
+## 🔹 Key Takeaway
 
-Given your IAM/security ownership, the critical areas to drive:
-
-1. **Formalise SP Strategy**
-    - Push for automation with guardrails (Key Vault + scoped permissions)
-    - Ensure audit + rotation model is defined
-2. **Define Secret Replication Pattern**
-    - Pipeline-driven replication with validation
-    - Avoid manual sync or region drift
-3. **Influence Logging Design**
-    - Ensure:
-        - No SOC visibility gaps during failover
-        - Clear duplication handling (hashing, correlation IDs, or SIEM rules)
-4. **Challenge TF State Design**
-    - Strong case for **region-isolated state** in DR scenarios
+- Programme is **on track with no critical blockers**, but:
+    - **Design finalisation and cross-team alignment** (DNS, Splunk, networking) are the main focus areas.
+    - **Licensing and governance coordination** are emerging operational considerations rather than blockers.
 
 * * *
 
-## 💡 Questions to Drive Next Discussion
+## 🔍 Strategic Reflection (for you)
 
-- Should **SP creation be fully automated but gated via PIM/JIT approval** to balance control and scale?
-- Do we need a **standardised secret replication framework** (e.g., pipeline + versioning + validation)?
-- How will SOC differentiate **duplicate vs legitimate cross-region events**?
-- Are we comfortable with **firewall dependency in DNS path** from a resilience perspective?
+Given your identity lead role:
+
+- Are you comfortable with **service principal sprawl** vs moving toward **managed identities + workload identity federation**?
+- Do you want to introduce **governance controls (naming, lifecycle, ownership, PIM for SPs)** now before scale increases further?
+- Should identity be more tightly coupled with **test strategy (e.g., failover identity scenarios, token continuity, MI behaviour across regions)?**
