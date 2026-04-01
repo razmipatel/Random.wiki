@@ -1,92 +1,112 @@
-## 🔹 Overall Progress
+### **High-Level Summary – Logging & Monitoring (Multi-Region)**
 
-- Continued steady progress across **LLD development and build activities**.
-- No major blockers reported across teams.
-- Focus remains on **finalising designs and progressing implementation in parallel**.
+**1. Core Architecture Approach**
 
-* * *
-
-## 🔹 Key Workstreams
-
-### Monitoring & Logging
-
-- Initial **use cases defined**; pending internal review before finalisation.
-- Ongoing refinement and alignment across stakeholders.
-
-### DNS Design
-
-- DNS use cases and challenges discussed.
-- **Validation session with Microsoft scheduled** to confirm approach.
-- Target to finalise DNS design imminently.
-
-### Identity / Service Principals
-
-- **Service principals created for Sweden subscriptions**.
-- Work underway to **retrofit North Europe with region-specific service principals**.
-- Increasing demand for service principals (including security use cases).
-
-### Networking & Connectivity
-
-- Progress on **ExpressRoute, firewall changes, and pipeline setup**.
-- Pending decisions around **DNS architecture (Corp vs Custom DNS)**.
-- Additional internal session required before engaging Microsoft further.
-
-### Logging / SIEM (Splunk)
-
-- Splunk workstream is **behind schedule**.
-- Ownership reassigned to accelerate **design and vendor engagement**.
-- Some **unclear overlapping activities** (Splunk cloud vs enterprise connectivity) need clarification.
+- Multi-region setup will **mirror existing North Europe design into Sweden Central**
+- Key components duplicated:
+    - **Log Analytics Workspaces (regional)**
+    - **Event Hubs (regional)**
+- Design is largely **“replicate + minimal change”**, with Entra ID logs as the main exception
 
 * * *
 
-## 🔹 Licensing & Commercial Considerations
+**2. Log Segmentation Strategy**
 
-- **Workload identity licenses exceeded** → additional licenses required.
-- **Checkpoint management license limit reached** (lab environment).
-- Temporary use of **evaluation licenses** to avoid blocking progress.
-- Commercial discussions required but **no immediate delivery impact**.
-
-* * *
-
-## 🔹 Testing Strategy
-
-- Dedicated support introduced:
-    - **Mustafa leading multi-region test strategy** (leveraging Chaos Studio experience).
-- Alignment between **test strategy and build activities** planned over next 2 weeks.
+- Two distinct log pipelines:
+    - **Security logs → Event Hub → QRadar (SIEM)**
+    - **Operational logs → Log Analytics (local, regional)**
+- Diagnostic settings configured to **send logs to both destinations in parallel**
 
 * * *
 
-## 🔹 Governance & Design Approach
+**3. QRadar Integration Model**
 
-- Shift in presentation strategy:
-    - Creation of a **“binder page” summarising key multi-region decisions**.
-    - Deep links to detailed HLDs instead of presenting all individually.
-- Potential selective deep dives (e.g., AKS) depending on audience.
-
-* * *
-
-## 🔹 Risks / Actions
-
-- Need to:
-    - Accelerate **DNS and networking decisions**
-    - Clarify **Splunk architecture ownership and scope**
-    - Monitor **license consumption (identity + network tooling)**
-    - Coordinate **cross-team dependencies (networking, security, Microsoft engagement)**
+- **QRadar pulls logs exclusively from Event Hubs** (not Log Analytics)
+- Integration will be:
+    - **North Europe (primary) active**
+    - **Sweden Central (secondary) passive until failover**
+- Requires:
+    - Replication of Event Hub config
+    - Token/connection setup for Sweden
+    - SOC team configuration on QRadar side
 
 * * *
 
-## 🔹 Key Takeaway
+**4. Failover Strategy (Key Design Decision)**
 
-- Programme is **on track with no critical blockers**, but:
-    - **Design finalisation and cross-team alignment** (DNS, Splunk, networking) are the main focus areas.
-    - **Licensing and governance coordination** are emerging operational considerations rather than blockers.
+- **Manual failover model**
+    - SOC team disables primary Event Hub
+    - Enables secondary (Sweden) Event Hub
+- **QRadar acts as control plane** for switching ingestion
+- Trade-offs:
+    - ✅ No data loss
+    - ⚠️ Acceptable **log duplication during failover**
+    - ⚠️ Possible **duplicate alerts/incidents**
 
 * * *
 
-## 🔍 Strategic Reflection (for you)
+**5. Entra ID Logs (Special Case)**
 
-Given your identity lead role:
+- Global service → requires **dual-region streaming**
+- Logs sent to:
+    - Both **Event Hubs**
+    - Both **Log Analytics Workspaces**
+- However:
+    - **Only one Event Hub actively consumed at a time** (to limit duplication)
 
-- Are you comfortable with **service principal sprawl** vs moving toward **managed identities + workload identity federation**?
-- Do you want to introduce **governance controls (naming, lifecycle, ownership, PIM for SPs)** now before scale increases further?
-- Should identity be more tightly coupled with **test strategy (e.g., failover identity scenarios, token continuity, MI behaviour across regions)?**
+* * *
+
+**6. Resource & Diagnostic Logs**
+
+- **Region-specific behavior (clean separation):**
+    - Each region sends logs to its **own Event Hub + Log Analytics**
+    - QRadar pulls from both regions in parallel
+- No duplication issues due to **resource locality**
+
+* * *
+
+**7. Retention & Duplication Considerations**
+
+- Default Event Hub retention = **7 days**
+- Plan to reduce (e.g. **~36–48 hours**) to:
+    - Limit duplication window
+    - Align with **RPO (~24 hours)**
+- Short-term approach: **keep defaults, optimise later**
+
+* * *
+
+**8. Additional Integrations**
+
+- **Interlink / OpsBridge (on-prem):**
+    - Region-specific routing (no duplication concerns)
+- **Splunk / other integrations:**
+    - Expected to be replicated in Sweden if in scope
+- **ExpressRoute used for connectivity** (no proxy dependency)
+
+* * *
+
+**9. Out-of-Scope / Legacy Items**
+
+- Legacy Log Analytics / Arc integrations:
+    - Remain unchanged
+    - **Not included in multi-region design**
+- SQL/Guardium-related logging:
+    - Explicitly **out of scope for this phase**
+
+* * *
+
+**10. Delivery Strategy**
+
+- Focus on **rapid deployment using existing patterns**
+- Accept short-term compromises (manual failover, duplication)
+- Plan for **post-deployment optimisation phase**
+
+* * *
+
+### **Key Takeaways**
+
+- Simple **duplication-based multi-region logging design**
+- **Event Hub = central integration point for SIEM (QRadar)**
+- **Manual failover with accepted duplication** is a deliberate trade-off
+- **Clear separation of security vs operational logging pipelines**
+- Minimal redesign required → **accelerates delivery**
