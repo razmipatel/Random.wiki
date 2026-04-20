@@ -1,80 +1,90 @@
-### **High-Level Summary – Multi-Region Standup**
+### **Summary – Multi-Region / Lab & Change Status Call**
 
-**1. HLD Progress & Governance**
+**Key takeaways (quick view):**
 
-- Initial **High-Level Design (HLD) review with Satish** scheduled.
-- Plan to introduce a **central “index page” (one-page overview)** linking all HLDs for better structure and navigation.
-- Most teams progressing well; **some designs moving into LLD phase**.
-
-**2. Delays & Non-Critical Dependencies**
-
-- **MDET-related HLD is behind**, with vendor engagement required.
-- Not on the **critical path**, so overall programme risk remains low.
-
-**3. Logging & Monitoring Scope Control**
-
-- Logging/monitoring HLD expanding beyond scope (towards enterprise integration).
-- Direction given to **focus only on Sweden-specific use cases** for now.
-- Additional use cases deferred to later phases.
-
-**4. DNS Architecture – Key Design Decision Pending**
-
-- Two approaches under review with Microsoft:
-    - **Global DNS zones (single metadata location – North Europe)**
-    - **Regional DNS zones (separate per region – improved resilience)**
-- Key concern: **loss of DNS change capability if North Europe fails**.
-- Decision expected imminently following Microsoft input.
-
-**5. Key Vault & Secrets Management**
-
-- **Key Vault replication/update mechanism still unresolved**.
-- Dependency on discussion with Microsoft.
-- Likely requirement for **Service Principal-based automation**.
-
-**6. Deployment & Engineering Progress**
-
-- **ExpressRoute build code for Sweden completed** and ready for deployment.
-- Ongoing work:
-    - LLD development
-    - Test strategy documentation
-    - Diagram finalisation
-
-**7. Integration & Security Discussions**
-
-- Logging integration discussions ongoing (e.g., QRadar alignment).
-- Continued coordination with Microsoft on:
-    - DNS
-    - Testing strategy
-    - Front Door / traffic management considerations
-
-**8. Operating Model & Coordination**
-
-- Strong emphasis on:
-    - **Pre-briefing Microsoft with topics** to maximise productivity
-    - Cross-team collaboration (e.g., DNS, logging, identity)
-
-**9. Schedule Update**
-
-- Daily standup **moving 30 minutes later (10:00 Ireland time)** starting next week.
-
-**10. Team Update**
-
-- New team member **Orla joining as Delivery Lead**.
+- 🚫 **Change freeze is still active** – blocking all deployments across environments (including lab).
+- 🧪 **Lab testing and validation are the critical path** before any production or landing zone progress.
+- 🔐 **Checkpoint, DMZ, and certificate dependencies** are key blockers.
+- 🏗️ **AKS design adjustments** (private DNS, topology alignment) are in progress.
+- 📊 Most teams are **preparing code, diagrams, and testing plans** while waiting for the freeze to lift.
 
 * * *
 
-### **Strategic Observations (for your role)**
+### **1. Change Freeze Impact**
 
-- DNS decision is **architecturally critical** → impacts resilience, failover operations, and potentially identity/service endpoints.
-- Key Vault + secrets replication remains a **design gap** → ties directly to your identity/SP automation model.
-- Logging scope creep is a classic issue → good to see **use-case-driven containment** being enforced.
+- A **cross-environment change freeze** is currently in place.
+- This is **blocking all deployments**, including lab work.
+- Teams are limited to:
+    - Code preparation
+    - Design updates
+    - Planning/testing readiness
+- No clear timeline yet for when the freeze will be lifted.
 
 * * *
 
-### **Questions to Consider**
+### **2. Lab Environment Status (Critical Path)**
 
-- Should DNS be aligned with your **identity failover model (Entra endpoints, private endpoints, AKS ingress)** rather than treated purely as networking?
-- For Key Vault replication, do you want:
-    - **Pipeline-driven sync (CI/CD + SP)**
-    - Or **event-driven replication (e.g., Event Grid + Functions)** for near real-time consistency?
-- Does the logging design align with your **cross-region SOC visibility requirements**, especially if North Europe is unavailable?
+- Strong agreement across the team:
+    - **All connectivity and identity changes must be fully tested in lab first**
+    - Only then can work progress to **landing zones / production**
+- Lab readiness is currently **blocked by dependencies**, not effort.
+
+* * *
+
+### **3. Key Technical Blockers**
+
+- 🔐 **Checkpoint deployments**
+    - Code prepared for both lab and production
+    - Waiting for approval due to change freeze
+- 🧩 **DMZ lab setup**
+    - Code ready but dependent on other changes
+- 🔑 **Key Vault & certificate dependencies**
+    - Identified as **critical blockers**
+    - Work ongoing (including collaboration with you previously)
+- ⚠️ Overall: **Sequencing issue** – one blocked change is holding up multiple downstream activities
+
+* * *
+
+### **4. AKS / Architecture Updates**
+
+- Adjustments being made to:
+    - **Topology diagrams**
+    - **Private DNS configuration (required for AKS builds)**
+- Plan:
+    - Retest in lab once possible
+    - Proceed with implementation after dependencies are resolved
+
+* * *
+
+### **5. Team Updates (Condensed)**
+
+- **Kate**: Finalising lab testing + updating topologies
+- **Neil**: Checkpoint work ready, awaiting green light
+- **Infrastructure team**: Reviewing pending changes and dependencies
+- **AKS workstream**: Retesting lab, refining design (DNS focus)
+- **Sashin**: Back from leave, catching up, aiming to contribute shortly
+- **Others**: No major updates
+
+* * *
+
+### **6. Overall Situation**
+
+- The programme is currently in a **holding pattern**:
+    - Good progress on **preparation and design**
+    - **Execution blocked** by governance (change freeze)
+- Once lifted:
+    - Expect **rapid movement**, but risk of:
+        - Bottlenecks in lab validation
+        - Dependency clashes
+
+* * *
+
+### **Strategic Observations (worth considering)**
+
+- **Risk**: Lab becomes a bottleneck when freeze lifts  
+→ Consider pre-aligning **test plans, ownership, and sequencing now**
+- **Dependency management**:  
+→ The Key Vault / certificate chain appears critical  
+→ Worth isolating and prioritising as a **“release enabler” workstream**
+- **Parallelisation opportunity**:  
+→ Can any **non-dependent AKS or identity components** be pre-validated offline?
