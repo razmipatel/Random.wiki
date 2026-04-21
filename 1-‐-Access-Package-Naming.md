@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Define a simple and practical naming standard for **Entra ID Governance Access Packages** and related components, with the main focus on:
+Define a simple and practical naming standard for **Entra ID Governance** components, with the main focus on:
 
-- a clear **end-user experience in My Access**
+- clear **end-user experience in My Access**
 - simple **policy selection** where multiple policies exist
-- consistent **administration and governance**
+- consistent **administration, auditability, and traceability**
 - easier **SailPoint aggregation and entitlement search**
 
 This is intended to be a short working document for discussion and agreement.
@@ -33,51 +33,43 @@ This standard covers:
 
 ## Design Principles
 
-1. **User-friendly first**  
-Access Package names must be understandable to requestors in **My Access**.
-2. **Operationally usable**  
-Names must also support administration, governance, and integration with **SailPoint**.
-3. **Clear trust boundary**  
-Internal, external, and shared scenarios should be distinguishable through catalog and policy design.
-4. **Avoid unnecessary technical detail**  
+1. **User-friendly where user-facing**  
+Access Package names and any visible policy names must make sense to requestors in **My Access**.
+2. **Structured where admin-facing**  
+Names should support administration, governance, **audit logs**, exports, and troubleshooting.
+3. **Operationally usable**  
+Names should support governance workflows and **SailPoint** integration.
+4. **Clear trust boundary**  
+Internal, external, and shared scenarios should be distinguishable.
+5. **Avoid unnecessary technical detail**  
 Users should not need to understand backend Entra group names.
-5. **Support growth**  
+6. **Support growth**  
 The naming model should scale across workloads, environments, partners, and future access scenarios.
 
 * * *
 
-## What End Users See
+## Prefix Strategy
 
-In the **My Access** portal, end users mainly see:
+To support traceability and easier identification in **Entra audit logs**, the following prefixes are recommended:
 
-- **Access Package Name**
-- **Description**
-- sometimes underlying **resource names**
-- when relevant, **policy choices**
+- **CAT-** for Catalogs
+- **AP-** for Access Packages
+- **POL-** for Policies
 
-Users can search by package name, description, and resources.  
-Because of this, the most important end-user-facing naming decision is the **Access Package name**.
+### Why this is recommended
 
-### Good examples
-
-- AP-Azure Reader - Non-Prod
-- AP-Defender for Endpoint Administrator
-- AP-DevOps Pipeline Engineer
-- AP-Backend Developer - Generic
-
-### Avoid
-
-- AP-AZZ-RBAC-AATest
-- AP-INT-WLD-PLT-NWA
-- names that only mirror backend group names
+- easier to identify object type in audit logs
+- clearer filtering in exports and admin views
+- better operational traceability
+- improves consistency across governance components
 
 * * *
 
-## Recommended Naming by Component
+# Recommended Naming by Component
 
 ## 1) Catalogs
 
-Catalogs are primarily **admin-facing**, so a more structured convention is appropriate.
+Catalogs are primarily **admin-facing**, so structured naming is recommended.
 
 ### Recommended pattern
 
@@ -94,140 +86,60 @@ Catalogs are primarily **admin-facing**, so a more structured convention is appr
 ### Notes
 
 - **INT** = internal users only
-- **EXT** = partner / external users only
-- **SHR** = shared access model for both internal and external users
-- Catalog naming can carry more structure because it is less user-facing than Access Packages
+- **EXT** = external / partner users only
+- **SHR** = shared internal + external use
 
 * * *
 
 ## 2) Access Packages
 
-This is the most important naming area.
+Access Packages are the most important **user-facing** objects, but they also need to work operationally in **SailPoint** and audit logs.
 
-### Core recommendation
+### Recommendation
 
 All Access Packages should use the prefix:
 
 `AP-`
 
-This is recommended because Access Packages will be aggregated into **SailPoint** as entitlements, and the `AP-` prefix will make them easier to identify and search for in SailPoint.
-
 ### Why `AP-` is recommended
 
-- distinguishes Access Packages from other entitlement types in SailPoint
-- improves searchability and reporting
-- creates a simple and consistent convention
-- still allows the rest of the name to remain user-friendly in My Access
+- makes Access Packages easy to identify in **SailPoint**
+- distinguishes them from other entitlement types
+- supports consistent search and reporting
+- improves traceability in **Entra logs**
+- still allows the rest of the name to remain business-readable
+
+### Naming approach
+
+Access Packages should be **role-based** where appropriate, especially where access maps naturally to a job function or delivery role.
+
+This fits well with your examples such as:
+
+- Tech Lead
+- Backend Developer
+- EDB Lead
 
 ### Recommended pattern
 
-`AP-<Friendly Package Name>`
+`AP-<Role / Persona> - <Scope or Environment>`
 
-### Recommended style
+### Examples
 
-After `AP-`, use a **business-readable name** that makes sense to end users.
-
-### Good examples
-
-- AP-Azure Reader - Non-Prod
-- AP-Azure Network Admin - Prod
-- AP-Defender for Endpoint Administrator
 - AP-Backend Developer - Generic
 - AP-Tech Lead Cards - SQL
+- AP-Tech Lead Payments - SQL
+- AP-Tech Lead Everyday Banking - SQL
 - AP-EDB Lead
-- AP-Pre-Prod Generic
+- AP-Azure Reader - Non-Prod
+- AP-Defender for Endpoint Administrator
 
 ### Guidance
 
-- Keep `AP-` as the only mandatory prefix
-- Keep the rest of the name readable and searchable
-- Do not expose backend group names in the title
-- Include partner names only where the package is genuinely partner-specific
-- Include environment in the package name where it materially helps the user distinguish the access being requested
-
-* * *
-
-## Access Package Naming Options
-
-### Option A - Friendly names with `AP-` prefix
-
-**Pattern**
-
-- `AP-<Role / Access Purpose> - <Environment>`
-- `AP-<Workload> - <Role> - <Environment>`
-
-**Examples**
-
-- AP-Azure Reader - Non-Prod
-- AP-Azure Network Admin - Prod
-- AP-Defender for Endpoint Administrator
-- AP-DevOps - Pipeline Engineer
-
-**Pros**
-
-- best end-user experience
-- still searchable in SailPoint because of `AP-`
-- easy to read in My Access
-
-**Cons**
-
-- less structurally rich for admins unless supported by documentation
-
-* * *
-
-### Option B - Friendly names with audience or partner included only where needed
-
-**Pattern**
-
-- `AP-<Persona> - <Scope>`
-- `AP-Partner Access - <Partner> - <Role>`
-
-**Examples**
-
-- AP-Backend Developer - Generic
-- AP-Tech Lead Payments - SQL
-- AP-Partner Access - Globant - Azure Reader
-
-**Pros**
-
-- simple for users
-- flexible for mixed internal and external scenarios
-- partner name only used when it adds meaning
-
-**Cons**
-
-- requires discipline to avoid inconsistent wording
-
-* * *
-
-### Option C - Heavier admin-coded names
-
-**Pattern**
-
-- `AP-INT-<Friendly Name>`
-- `AP-EXT-<Partner>-<Friendly Name>`
-- `AP-SHR-<Friendly Name>`
-
-**Examples**
-
-- AP-INT-AzureReader-NonProd
-- AP-EXT-Globant-AzureReader
-- AP-SHR-DevOps-PipelineEngineer
-
-**Pros**
-
-- more structured for administration and exports
-
-**Cons**
-
-- worse user experience in My Access
-- more technical than needed
-- less natural in SailPoint and My Access search results
-
-### Recommendation
-
-Use **Option A or B**.  
-Avoid Option C unless there is a strong operational reason.
+- keep `AP-` as the only mandatory prefix
+- use role-based names where possible
+- include workload, environment, or scope where it helps users distinguish the access
+- avoid exposing backend group names in the title
+- only include partner names when the package is genuinely partner-specific
 
 * * *
 
@@ -250,13 +162,7 @@ Because of this, the package name should usually be **audience-neutral** unless 
 - AP-EDB Lead
 - AP-Pre-Prod Generic
 
-### Why this is preferred
-
-- keeps package names clean for My Access
-- works whether the package is used by internal users, external users, or both
-- avoids forcing “Globant” into the title where the package may be reused
-
-### Only use partner naming where truly required
+### Only use partner naming where required
 
 Examples:
 
@@ -354,25 +260,69 @@ Pre-production AKS reader access on an exception basis across selected value str
 
 ## 3) Access Package Policy Naming
 
-Policy names should be kept **simple and meaningful** because they may be visible to end users when multiple policies are assigned to the same Access Package and the user is asked to choose one.
+Policies may be **admin-facing** but can also become **end-user visible** when multiple policies are assigned to one Access Package and the user is asked to choose one.
 
-The name should help the user understand:
+Because of this, there are **two valid naming options**.
 
-- who the policy is for
-- what approval path applies
+* * *
 
-### Naming principle
+### Option A - Structured policy names with codes
 
-Use plain business-readable names rather than coded names where possible.
+This option is better for:
 
-### Recommended pattern
+- Entra audit logs
+- admin clarity
+- exports and reporting
+- operational traceability
+
+#### Recommended pattern
+
+`POL-<Audience>-<Package or Scope>-<Approval>`
+
+#### Approval code reference
+
+- **A0** = Auto-approved
+- **A1** = Single-stage approval
+- **A2** = Two-stage approval
+
+#### Examples
+
+- POL-INT-AzureReaderNonProd-A1
+- POL-EXT-PartnerAccess-A2
+- POL-SHR-BackendDeveloperGeneric-A1
+- POL-INT-TechLeadCardsSQL-A1
+
+#### Pros
+
+- strong admin consistency
+- easier to interpret in audit logs
+- better for reporting and exports
+- clear structure for governance teams
+
+#### Cons
+
+- less friendly if visible to end users
+- requires users/admins to understand the code format
+- can feel too technical in My Access choice screens
+
+* * *
+
+### Option B - Simple real-world policy names
+
+This option is better for:
+
+- end-user clarity
+- policy selection in My Access
+- mixed audience / department-specific packages
+
+#### Recommended pattern
 
 `<Audience> - <Approval Path>`
 
 Optional:  
 `<Audience> - <Approval Path> - <Qualifier>`
 
-### Examples
+#### Examples
 
 - Internal Users - Auto
 - Internal Users - Approval + Question
@@ -381,9 +331,8 @@ Optional:
 - External Users - Two Stage + Reviews
 - Finance Users - Approval + Question
 - Engineering Users - Two Stage
-- Partner Users - Two Stage + Reviews
 
-### Real-world examples from the test tenant
+#### Real-world examples from the test tenant
 
 - External Users - Two Stage + Reviews
 - External Users - Two Stage
@@ -391,223 +340,36 @@ Optional:
 - Internal Users - Auto
 - Internal Users - Approval + Question
 
-### Guidance
+#### Pros
 
-- keep names short and easy to understand
-- start with the audience
-- describe the approval route in plain English
-- only add a qualifier where it helps users distinguish between policies
-- avoid technical or coded naming if the policy may be user-facing
+- clearer for end users
+- easier to understand in policy selection screens
+- works well where one Access Package has multiple audience-specific policies
 
-### Avoid
+#### Cons
 
-- POL-INT-AzureReaderNonProd-A1
-- POL-EXT-GlobantAzureReader-A2
-- names that require users to understand internal governance codes
-
-### Recommendation
-
-Use **real-world policy names without codes** as the default standard.
-
-If approval codes are needed for internal governance or reporting, keep them in documentation rather than in the visible policy name.
+- less structured for logs and exports
+- similar names may drift over time without governance
+- object type is not obvious from the visible name alone
 
 * * *
 
-## Approval Code Reference
+## Policy Naming Recommendation
 
-Where internal shorthand is needed in design discussions or documentation, use:
+Both options are valid, and the choice depends on whether the policy is primarily:
 
-- **A0** = Auto-approved
-- **A1** = Single-stage approval
-- **A2** = Two-stage approval
+- **admin/audit-facing**, or
+- **end-user-facing**
 
-This avoids confusion with tiered privileged access terminology.
+### Recommended approach
 
-These codes should normally stay in:
+- Use **Option A (coded POL- names)** where auditability, reporting, and traceability are the priority.
+- Use **Option B (simple names)** where policies are likely to be presented to end users in **My Access**.
 
-- design documents
-- governance notes
-- admin documentation
+### Practical compromise
 
-They should not normally be part of the visible end-user policy name.
+A good working position is:
 
-* * *
-
-## 4) Connected Organisations
-
-### Recommended pattern
-
-Use the partner name directly where possible.
-
-### Examples
-
-- Globant
-- Avanade
-- Microsoft
-
-### Associated baseline group pattern
-
-- `AZZ-B2B-<PartnerName>`
-
-### Examples
-
-- AZZ-B2B-Globant
-- AZZ-B2B-Avanade
-
-* * *
-
-## Environment Handling
-
-### Option 1 - Environment in the Access Package name
-
-Examples:
-
-- AP-Azure Reader - Prod
-- AP-Azure Reader - Non-Prod
-
-**Pros**
-
-- clear to end users
-- useful where Prod and Non-Prod approval paths differ
-
-**Cons**
-
-- more packages to manage
-
-### Option 2 - Environment only in catalog/admin structure
-
-Examples:
-
-- Catalog: CAT-INT-AZZ-RBAC-PRD
-- Package: AP-Azure Reader
-
-**Pros**
-
-- cleaner package names
-
-**Cons**
-
-- users may not know what environment they are requesting
-- greater risk of confusion in My Access
-
-### Recommendation
-
-Include **Prod / Non-Prod / Pre-Prod / Test** in the Access Package name where it materially helps the user understand what access is being requested.
-
-* * *
-
-## Privileged vs Standard Access
-
-### Option 1 - Keep privileged packages within normal internal/shared catalog model
-
-Examples:
-
-- CAT-INT-AzurePlatform
-- AP-Azure User Access Administrator - Prod
-
-### Option 2 - Separate privileged catalog model
-
-Examples:
-
-- CAT-PRV-AzurePlatform
-- AP-Privileged Access - Azure User Access Administrator - Prod
-
-### Recommendation
-
-If privileged access has materially different governance, approvals, or reviews, a separate privileged catalog may help.
-
-If the distinction is already clear through package naming, policy design, and descriptions, keeping privileged access within the standard internal/shared catalog model may be sufficient.
-
-This should be agreed during workshop discussion.
-
-* * *
-
-## Proposed Minimum Standard
-
-### Catalogs
-
-- `CAT-INT-<Workload>`
-- `CAT-EXT-<Partner>`
-- `CAT-SHR-<Workload>`
-
-### Access Packages
-
-- mandatory prefix: `AP-`
-- use friendly business-readable names after the prefix
-- examples:
-    - AP-Azure Reader - Non-Prod
-    - AP-Backend Developer - Generic
-    - AP-Tech Lead Cards - SQL
-    - AP-EDB Lead
-
-### Policies
-
-- use simple real-world names without codes
-- examples:
-    - Internal Users - Auto
-    - Internal Users - Approval + Question
-    - External Users - Two Stage + Reviews
-
-### Connected Organisations
-
-- use partner name directly
-- example:
-    - Globant
-
-* * *
-
-## Discussion Points for Workshop
-
-1. Should privileged access have its own catalog type, or stay under internal/shared catalogs?
-2. Should Prod / Non-Prod always appear in Access Package names?
-3. Should any audience code beyond `AP-` be visible in package names?
-4. Should package names reflect business role, Azure role, or both?
-5. When is a partner name genuinely needed in the package title?
-6. Do we want one shared package with separate internal/external policies, or duplicate packages by audience?
-
-* * *
-
-## Final Recommendation
-
-Adopt a **simple two-part model**:
-
-### For Access Packages
-
-Use:
-
-- **`AP-` prefix**
-- followed by a **friendly business-readable name**
-
-This supports:
-
-- better **SailPoint searchability**
-- better **My Access usability**
-- easier mapping between governance and entitlement management
-
-### For Policies
-
-Use:
-
-- **plain English policy names**
-- focused on **audience + approval path**
-
-This supports:
-
-- better user understanding where multiple policies are shown
-- simpler administration
-- less confusion than coded names
-
-### Overall
-
-The best balance is:
-
-- **structured names for catalogs**
-- **`AP-` + friendly names for Access Packages**
-- **plain-English names for policies**
-- **technical detail kept in backend groups, descriptions, and supporting documentation rather than visible titles**
-
-This gives the cleanest model for:
-
-- end users in **My Access**
-- administrators in **Entra ID Governance**
-- entitlement aggregation and search in **SailPoint**
+- **Catalogs:** always coded
+- **Access Packages:** always `AP-` plus friendly role-based name
+- **Policies:** choose coded or simple naming based on whether the policy is likely to be user-facing
