@@ -1,90 +1,118 @@
-### **Summary – Multi-Region / Lab & Change Status Call**
+## High-level multi-region standup summary
 
-**Key takeaways (quick view):**
+- DR/failover activities are moving into evidence capture and operational readiness phases rather than infrastructure build work.
+- Observability and SRE participation is missing or inconsistent and needs tightening, especially around alert visibility and troubleshooting ownership.
+- Testing evidence for completed scenarios has been uploaded and several teams are closing outstanding actions.
+- Focus is shifting toward operational validation: DNS, alerting, SIEM ingestion, log routing, and runbook creation.
+- Production remains the priority; some pre-production deployment issues remain (client ID/configuration dependencies).
+- Security and pen test results are expected next week.
+- You are progressing work to script Conditional Access policy validation to ensure all workload identities are included.
 
-- 🚫 **Change freeze is still active** – blocking all deployments across environments (including lab).
-- 🧪 **Lab testing and validation are the critical path** before any production or landing zone progress.
-- 🔐 **Checkpoint, DMZ, and certificate dependencies** are key blockers.
-- 🏗️ **AKS design adjustments** (private DNS, topology alignment) are in progress.
-- 📊 Most teams are **preparing code, diagrams, and testing plans** while waiting for the freeze to lift.
+## Key workstream updates
 
-* * *
+### Observability / SRE
 
-### **1. Change Freeze Impact**
+- SRE and observability teams need stronger involvement in recurring calls.
+- During failover testing:
+    - Alerts were triggering from infrastructure components.
+    - Operations teams could see alerts.
+    - Observability/Splunk visibility was incomplete.
+- Goal:
+    - Achieve a "single pane of glass" view of infrastructure and application alerts.
+    - Correlate application failures with underlying infrastructure causes.
+- Francesco session planned to troubleshoot alert flow issues.
 
-- A **cross-environment change freeze** is currently in place.
-- This is **blocking all deployments**, including lab work.
-- Teams are limited to:
-    - Code preparation
-    - Design updates
-    - Planning/testing readiness
-- No clear timeline yet for when the freeze will be lifted.
+### Infrastructure / DR
 
-* * *
+- Failover test evidence has been collected and uploaded to Wiki.
+- Remaining actions from some infrastructure teams are now largely complete.
+- DNS activities and lab teardown planning are underway.
+- There is work to move paths away from global routing and align to region-specific routing.
 
-### **2. Lab Environment Status (Critical Path)**
+### Security
 
-- Strong agreement across the team:
-    - **All connectivity and identity changes must be fully tested in lab first**
-    - Only then can work progress to **landing zones / production**
-- Lab readiness is currently **blocked by dependencies**, not effort.
+- Pen test/security configuration results expected next week.
+- Lessons learned from failover testing are being consolidated.
 
-* * *
+### Application / Deployment
 
-### **3. Key Technical Blockers**
+- Production has priority over pre-production.
+- Deployment issues exist related to missing client IDs/configuration dependencies.
 
-- 🔐 **Checkpoint deployments**
-    - Code prepared for both lab and production
-    - Waiting for approval due to change freeze
-- 🧩 **DMZ lab setup**
-    - Code ready but dependent on other changes
-- 🔑 **Key Vault & certificate dependencies**
-    - Identified as **critical blockers**
-    - Work ongoing (including collaboration with you previously)
-- ⚠️ Overall: **Sequencing issue** – one blocked change is holding up multiple downstream activities
+### Architecture / Design
 
-* * *
-
-### **4. AKS / Architecture Updates**
-
-- Adjustments being made to:
-    - **Topology diagrams**
-    - **Private DNS configuration (required for AKS builds)**
-- Plan:
-    - Retest in lab once possible
-    - Proceed with implementation after dependencies are resolved
+- Revised networking connectivity LLD still needs ISEF review.
 
 * * *
 
-### **5. Team Updates (Condensed)**
+# Detailed requirements for Entra ID logs (important section)
 
-- **Kate**: Finalising lab testing + updating topologies
-- **Neil**: Checkpoint work ready, awaiting green light
-- **Infrastructure team**: Reviewing pending changes and dependencies
-- **AKS workstream**: Retesting lab, refining design (DNS focus)
-- **Sashin**: Back from leave, catching up, aiming to contribute shortly
-- **Others**: No major updates
+This appeared to be one of the more significant action areas from the call.
 
-* * *
+### Current design
 
-### **6. Overall Situation**
+The environment currently has:
 
-- The programme is currently in a **holding pattern**:
-    - Good progress on **preparation and design**
-    - **Execution blocked** by governance (change freeze)
-- Once lifted:
-    - Expect **rapid movement**, but risk of:
-        - Bottlenecks in lab validation
-        - Dependency clashes
+- Entra ID logs flowing into:
+    - North Europe (NEU)
+    - Sweden Central (SDC)
+- Logs are delivered into:
+    - Event Hub
+    - QRadar SIEM
+- Event Hub retention:
+    - **7 days**
 
 * * *
 
-### **Strategic Observations (worth considering)**
+### DR / Failover requirement
 
-- **Risk**: Lab becomes a bottleneck when freeze lifts  
-→ Consider pre-aligning **test plans, ownership, and sequencing now**
-- **Dependency management**:  
-→ The Key Vault / certificate chain appears critical  
-→ Worth isolating and prioritising as a **“release enabler” workstream**
-- **Parallelisation opportunity**:  
-→ Can any **non-dependent AKS or identity components** be pre-validated offline?
+During a regional failover:
+
+1. **SOC team must stop QRadar consumption from North Europe**
+    - QRadar should stop reading from the NEU Event Hub endpoint.
+2. **SOC team must switch QRadar to Sweden Central**
+    - QRadar should begin consuming from the SDC Event Hub endpoint.
+3. **Consumption endpoint switch must be tested**
+    - This does not require a full regional failover.
+    - It can be tested independently.
+4. **SOC team needs a documented operational playbook**
+    - Clear switchover steps:
+        - Stop NEU feed
+        - Enable SDC feed
+        - Validate ingestion
+        - Verify events are arriving
+        - Rollback procedure if needed
+5. **Validation required**
+    - Accenture SOC team needs to confirm:
+        - They can see logs in the Sweden Central Event Hub.
+        - QRadar successfully consumes them.
+        - Alerts continue functioning after switchover.
+
+* * *
+
+### Retention requirement
+
+The discussion confirmed:
+
+- **7-day Event Hub retention exists**
+- No expected log loss during switchover
+- Retention acts as a buffer while QRadar changes consumption endpoints
+
+Operationally this means:
+
+- Short interruptions during endpoint switching should not lose security events.
+- QRadar can catch up on backlog after reconnection.
+
+* * *
+
+### Actions captured
+
+| Action | Owner |
+| --- | --- |
+| Confirm SOC can see SDC Event Hub logs | Razmi / Accenture SOC |
+| Test QRadar endpoint switch NEU → SDC | SOC team |
+| Create operational playbook/runbook | SOC team |
+| Verify alert continuity after switchover | Observability/SOC |
+| Validate no data loss using Event Hub retention | Security/Operations |
+
+Given your earlier multi-region discussions, this aligns with your broader architecture pattern of **dual Event Hub ingestion with manual SOC-controlled QRadar failover**, rather than active-active SIEM consumption.
